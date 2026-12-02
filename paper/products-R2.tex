@@ -1,0 +1,96 @@
+\section{Products of centered onsite observables}\label{sec:products}
+
+We use the original-frame Holstein Hamiltonian and bare oscillator Galerkin
+cutoff, on a finite simple even periodic $d$-torus with $d\geq 2$,
+$\beta,\omega>0$, real $g,t$, and $X=2(g/\omega)^2\geq 2$. The trace is
+ grand canonical on the entire spinful electron Fock space, with no chemical
+
+\paragraph{Detailed estimates and theorem statements.}
+Write $\rho_x$ and $\sigma_{x,N}$ for the normalized onsite full Gibbs density and the zero-extended normalized onsite bare-cutoff density. Put
+\[
+ t_3=\frac1{4\beta(144G+1)},\qquad
+ t_6=\frac1{4\beta(4096G+1)}.
+\]
+The product results, including their exact hypotheses and proofs, are given in Appendices~\ref{sec:products} and~\ref{sec:clustering}.
+
+The interacting cutoff expectation $\langle\cdot\rangle_N^{\mathrm{bare}}$
+is the expectation $\langle\cdot\rangle_N$ defined above: it uses the
+compression of the observable and the Gibbs density of the compressed
+Hamiltonian, not a projection of the full Gibbs density. All observables
+below may be non-self-adjoint.
+
+\begin{theorem}\label{thm:products}
+Let $S$ consist of $k\geq 1$ distinct sites. At each $x\in S$ choose a
+bounded even onsite operator $A_x$ that changes sign under interchange of the
+two electron spin modes, with the oscillator unchanged. Put
+$B=\prod_{x\in S}A_x$. For every $N\geq 0$, every allowed volume and
+$|t|\leq t_3$,
+\[
+ \bigl|\langle B\rangle_N^{\mathrm{bare}}-\langle B\rangle\bigr|
+ \leq \frac{512}{15}\sqrt{k}\,\|B\|\sqrt{r_N}
+ \leq \frac{512}{15}k\,\|B\|\sqrt{r_N}.
+\]
+The sites need not be separated, and $\|B\|=\prod_{x\in S}\|A_x\|$.
+\end{theorem}
+
+\begin{theorem}\label{thm:centered}
+Let $S$ and $B$ be as above, but replace spin antisymmetry by the hypotheses
+that each $A_x$ is bounded, onsite and even, and that
+\begin{equation}\label{eq:prod-two-means}
+ \operatorname{Tr}(\rho_x A_x)=\operatorname{Tr}(\sigma_{x,N}A_x)=0
+ \qquad (x\in S).
+\end{equation}
+Then for every $N$ for which these hypotheses hold, every allowed volume
+and $|t|\leq t_3$,
+\[
+ \bigl|\langle B\rangle_N^{\mathrm{bare}}-\langle B\rangle\bigr|
+ \leq \frac{512}{15}\,\|B\|r_N.
+\]
+The factors may depend on $N$. Along any sequence satisfying the hypotheses,
+$\|B\|r_N\to 0$ suffices for the difference to tend to zero.
+\end{theorem}
+
+
+\paragraph{Examples and scope.}
+Theorem~\ref{thm:centered} contains the spin-odd class, and also includes
+products of the spin-even charges $n_{x,\uparrow}+n_{x,\downarrow}-1$.
+The onsite charges $+1$ and $-1$ have equal electronic scalar weights and
+oscillator Hamiltonians related by phonon parity, which commutes with
+$p_N$. They have opposite contributions to the mean, and the charge-zero
+sector contributes zero. Thus the charge factors obey
+\eqref{eq:prod-two-means} for every $N$.
+
+For adjacent $x,y$, the product of their spin densities
+$n_{x,\uparrow}-n_{x,\downarrow}$ and $n_{y,\uparrow}-n_{y,\downarrow}$
+is not symmetry-forced to vanish. Its full-state numerator has zero
+constant and first-order Taylor coefficients at $t=0$. A traced
+second-order term must return to the original electronic configuration;
+the second hop must reverse the first on the same bond and for the same
+spin. On any bond other than $xy$ one marked site remains untouched and
+gives zero. The diagonal product is nonzero only if $x$ and $y$ are both
+singly occupied. Parallel spins cannot hop, whereas each opposite-spin
+configuration allows two hops, to an empty and a doubly occupied site.
+The return gives a positive squared hopping matrix element times the
+original spin-density value $-1$. In the interior of the ordered time
+simplex, cyclicity combines the initial and final oscillator heats in
+the original electronic sector. The oscillator trace then has the form
+$\operatorname{Tr}(UV)$ for two positive faithful heat operators $U,V$;
+it is strictly positive by positivity of $U^{1/2}VU^{1/2}$ and its trace.
+The numerator's second-order coefficient is therefore strictly negative.
+Since the zeroth-order denominator is positive, the expectation has a
+strictly negative $t^2$ coefficient as well.
+
+For arbitrary even factors the two onsite means need not agree, and this
+argument does not give a size-independent comparison for uncentered
+products. General-observable clustering is established separately in
+Theorem~\ref{thm:general-clustering}. In particular, the
+small onsite trace distance cannot be replaced by a small bounded
+relative defect. For a single site write $\rho=\rho_x$ and
+$\sigma_N=\sigma_{x,N}$. If a bounded $D_N$ satisfies
+$\sigma_N-\rho=\rho^{1/2}D_N\rho^{1/2}$, choose a unit $\phi$ in the
+discarded subspace. Faithfulness of $\rho$ implies that
+$\psi=\rho^{1/2}\phi/\|\rho^{1/2}\phi\|$ is defined, and
+$\langle\psi,D_N\psi\rangle=-1$ by $\sigma_N\phi=0$. Thus
+$\|D_N\|\geq1$ for every finite $N$ even though
+$\|\sigma_N-\rho\|_1\to0$. This obstructs a small bounded-defect estimate,
+not a comparison that uses cancellations or trace-norm data directly.

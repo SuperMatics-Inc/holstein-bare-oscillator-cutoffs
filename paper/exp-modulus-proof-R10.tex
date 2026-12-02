@@ -1,0 +1,229 @@
+\section{Proof of the exponential bare-cutoff modulus}\label{sec:exp-modulus-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:exp-modulus}]
+We use the constants of the theorem throughout, with $s=|S|$. All
+onsite paths below are in the original oscillator-number frame. The
+cutoff is imposed on the Hamiltonian before exponentiation, and the
+observable is compressed only at the physical endpoint.
+
+\paragraph{Domination of an onsite path.}
+For a fixed site $x$ and electronic occupation put
+\[
+ h_q=\omega n+gq(b_x+b_x^*),\qquad q\in\{-1,0,1\},\qquad
+ h_*=\omega n-|g|(b_x+b_x^*).
+\]
+Let $K(v,u)$ be the time-ordered product of the heat evolutions for a
+piecewise constant occupation $q(\tau)$ on $[u,v]$. Let $K_0(v,u)$
+be the corresponding product after severing the oscillator link between
+$N$ and $N+1$ in every $h_q$. For either path, matrix entries in the
+number basis satisfy
+\begin{equation}\label{eq:exp-domination}
+ |K(v,u)_{ij}|,\ |K_0(v,u)_{ij}|
+ \le (\ee^{-(v-u)h_*})_{ij}.
+\end{equation}
+To prove this, first compress all number operators to a finite initial
+segment. Expanding each heat factor about $\omega n$, its diagonal
+heat factors are nonnegative, and the absolute value of each
+oscillator off-diagonal insertion is bounded entrywise by the
+corresponding nonnegative insertion for $h_*$. The same holds when the
+single link is removed. Multiplying the resulting inequalities and
+using the semigroup property gives \eqref{eq:exp-domination} in finite
+dimension. The number-form approximation and strong heat convergence
+proved in the fixed-region argument in Appendix~\ref{sec:local-modulus-proof}
+pass the entries to the limit. In particular, the right side is
+entrywise nonnegative. Completing the square gives
+$h_q\ge-g^2/\omega$; its two compressions after severing a link obey
+the same lower bound. Hence both paths have operator norm at most
+$\ee^\gamma$ on every interval of length at most $\beta$.
+
+For $u\in[\beta/2,\beta]$, let $T$ be either
+$\mathbf 1_{\{n=N,N+1\}}$ or $\mathbf 1_{\{n>N\}}$. Splitting a path
+into two equal-time pieces, the Hilbert-Schmidt product inequality and
+\eqref{eq:exp-domination} give
+\begin{equation}\label{eq:exp-path-tail}
+ \norm{T K(u,0)}_1,\ \norm{K(u,0)T}_1
+ \le\sqrt{\Tr(T\ee^{-u h_*})\Tr(\ee^{-u h_*})}
+ \le\sqrt{DF}\,\ee^{-bN/8}.
+\end{equation}
+The first inequality follows by summing squared matrix entries of the
+two pieces; symmetry of $\ee^{-u h_*/2}$ identifies the sums with the
+indicated diagonal traces. It also holds for $K_0$. The unweighted
+trace is at most $F$, since
+$\Tr\ee^{-u h_*}=\ee^{u g^2/\omega}/(1-\ee^{-u\omega})$.
+For the weighted trace set $z=\ee^{b/4}$. The number-basis Markov
+inequality gives
+\[
+ \Tr(T\ee^{-u h_*})\le z^{-N}\Tr(z^n\ee^{-u h_*}).
+\]
+Put $u_0=\beta/2$. Since
+$\ee^{-(u-u_0)h_*}\le\ee^\gamma I$, positive trace pairing after
+splitting the remaining heat factor symmetrically gives
+$\Tr(z^n\ee^{-u h_*})\le\ee^\gamma
+ \Tr(z^n\ee^{-u_0 h_*})$.
+The displaced-oscillator generating function derived in
+Appendix~\ref{sec:local-modulus-proof}, at $u_0$ and $z$, equals
+\[
+ \ee^{\gamma/2}Z_{1/2}(1+\ee^{-b/4})
+ \exp[\alpha^2(\ee^{b/4}-\ee^{-b/4})].
+\]
+It is at most $D\ee^{-bN/4}$ after the Markov factor, establishing
+\eqref{eq:exp-path-tail}. This argument also applies to the two-point
+projection $T$ because it is bounded by $z^{n-N}$ on its range.
+
+\paragraph{Cutting one link.}
+Let $P=\mathbf 1_{\{n\le N\}}$ and
+$W_q=gq\sqrt{N+1}(|N\rangle\langle N+1|+|N+1\rangle\langle N|)$.
+Telescoping Duhamel's formula over the occupation intervals gives a
+single integral over their union:
+\[
+ K(\beta,0)-K_0(\beta,0)
+ =-\int_0^\beta K(\beta,u)W_{q(u)}K_0(u,0)\,du.
+\]
+Here $\norm{W_q}\le |g|\sqrt{N+1}$ and $W_q=T W_q T$ for
+$T=\mathbf 1_{\{n=N,N+1\}}$. Of the two arcs in the integrand, one
+has length at least $\beta/2$; use \eqref{eq:exp-path-tail} on that
+arc and the operator-norm bound $\ee^\gamma$ on the other. Also $K_0$
+commutes with $P$, so the discarded block is bounded by
+\eqref{eq:exp-path-tail} with $T=1-P$. Thus, uniformly in the number
+and positions of occupation changes,
+\begin{align}
+ \norm{K(\beta,0)-P K_0(\beta,0)P}_1
+ &\le E_N:=B[1+\beta|g|\sqrt{N+1}]\ee^{-bN/8},\label{eq:exp-path-diff}\\
+ \norm{K(\beta,0)}_1,\ \norm{P K_0(\beta,0)P}_1&\le F.
+ \label{eq:exp-path-size}
+\end{align}
+The second line follows by the same Hilbert-Schmidt split without $T$.
+The integral has total length $\beta$, independent of the number of
+occupation intervals. Bounded-perturbation Duhamel on each interval
+justifies the identity; the inserted link itself is bounded.
+
+Let $Z_1,Z_{1,N}$ be the one-site full and bare-cutoff partition
+functions. Both are at least $4$: for each of the four electron basis
+states, Jensen's inequality applied to the oscillator vacuum gives a
+diagonal heat entry at least one. The four fixed-occupation cases of
+\eqref{eq:exp-path-diff} give $|Z_1-Z_{1,N}|\le4E_N$. Consequently,
+for each path, normalizing the full and retained operators by their
+respective one-site partition functions gives trace norms at most $F/4$
+and a trace-norm difference at most $(1+F)E_N/4$. Define
+\[
+ \delta_N=A_0\ee^{-bN/16}.
+\]
+The difference is at most $\delta_N/4$: indeed
+$\sqrt{N+1}\le N+1$ and
+$(N+1)\ee^{-bN/16}\le1+16/b$, by $\ee^x\ge1+x$.
+These are bounds on complete paths, not on individual heat gaps.
+
+\paragraph{Common polymers and activity differences.}
+Use the occupied-edge representation and the shuffle and surjection
+identities proved in Appendix~\ref{sec:product-proofs}. The two models
+have the same ordinary connected edge-set types and the same marked
+edge sets $F$ for $O$; the edge letters act only on fermions and thus
+preserve the oscillator projection. The onsite factors are the
+original-frame paths just bounded, not displaced heat factors. Divide
+by the corresponding one-site partition function at every site. Sites
+outside the word and source support cancel their spectator partition
+factors exactly, separately at each endpoint.
+
+For a fixed word on $v$ sites, expand each hopping into its four
+spin-directed monomials, of magnitude $|t|$. Once the initial electron
+basis configuration and the monomials are fixed, the electron paths
+and their fermion signs are fixed. There are at most $4^v$ initial
+configurations. For a marked word, the electron block of $O$ is a
+single operator $O_{\rm block}$ on all source oscillator sites, with
+$\norm{O_{\rm block}}\le\norm O$; it is not factored into onsite
+operators. Cut the whole trace at the source seam. Cyclicity moves the
+pre-seam factors past the trace boundary, giving a trace of
+$O_{\rm block}$ against the tensor product of the complete cyclically
+ordered onsite paths. Each local path remains a piecewise-occupation
+path of total length $\beta$, so the preceding trace-norm bounds apply.
+Trace duality for the whole source tensor product and tensor
+telescoping then give the absolute marked-word majorants
+\[
+ \text{either endpoint: }\norm O\,C_0^v,\qquad
+ \text{endpoint difference: }\norm O\,v\delta_N C_0^v.
+\]
+For an unmarked word the same bounds hold with the factor $\norm O$
+omitted. The estimates include the triangle inequality over paths.
+For example, the factor $4^v$ from electronic configurations is
+absorbed by $C_0=4(1+F)$, and the $v$ possible replacements include the
+normalization changes. The zero-extension of the cutoff paths implements
+the compressed source even when it acts on several sites at once.
+
+Put
+\[
+ x=4\beta|t|,\qquad L=16C_0^2(\ee^x-1),\qquad
+ \eta=2(s+1)C_0^s\delta_N.
+\]
+For a root with $n$ occupied edges, $v\le s+2n$; for an ordinary
+connected polymer, $v\le2n$. The simplex volume and surjection sum give
+$(\ee^x-1)^n$ after summing the words using all $n$ edges. Since
+$s+2n\le2(s+1)2^n$ for $n\ge0$, the endpoint activities $z,z_N$
+and marked activities $r,r_N$ satisfy
+\begin{align}
+ |z|,|z_N|&\le (L/16)^n,& |z_N-z|&\le\eta L^n
+ &&(n\ge1),\label{eq:exp-polymer-bound}\\
+ |r|,|r_N|&\le C_0^s\norm O(L/16)^n,&
+ |r_N-r|&\le\eta\norm O L^n
+ &&(n\ge0).\label{eq:exp-root-bound}
+\end{align}
+The $n=0$ root is included; there is no empty ordinary polymer. These
+are absolute activity bounds, not relative estimates on an activity
+that may cancel.
+
+\paragraph{Rooted analytic comparison.}
+The threshold gives
+\[
+ y:=G\ee^2L\le\frac1{16}.
+\]
+The counting argument in Appendix~\ref{sec:product-proofs} works also
+for $\Delta=2$: there are at most $G^n$ ordinary $n$-edge polymers
+through a specified vertex, and at most $2^{\Delta s+1}G^n$ marked
+$n$-edge roots for $n\ge1$, obtained by padding the deterministic
+edge-exploration encoding. For complex ordinary activities bounded by
+$L^n$, assigning $a(\gamma)=|V(\gamma)|\le2n$ gives the one-site sum
+\[
+ \sup_v\sum_{\gamma\ni v}|z_\gamma|\ee^{a(\gamma)}
+ \le\sum_{n\ge1}y^n\le\frac1{15}.
+\]
+Thus the criterion \eqref{eq:kp-criterion} holds, and the rooted
+estimate \eqref{eq:kp-root-bound} gives a factor at most
+$\exp(|S\cup V(F)|/15)$ for the gas attached to a root. In particular,
+if marked activities are bounded by $2C_0^s\norm O L^n$, summing the
+empty root separately and the nonempty roots with
+$|S\cup V(F)|\le s+2n$ yields
+\begin{equation}\label{eq:exp-root-sum}
+ |f|\le D_s\norm O,\qquad
+ D_s=2C_0^s\ee^s\left(1+\frac{2^{\Delta s+1}}{15}\right).
+\end{equation}
+Here $f$ is the normalized marked sum. The rooted identity
+\eqref{eq:kp-mark-ratio} and its absolute locally uniform convergence
+also establish this bound for complex activities and identify the
+physical endpoints without any thermodynamic partition-function ratio.
+
+If $\eta\le1/8$, interpolate every ordinary and marked activity
+affinely as $z(w)=z+w(z_N-z)$ and $r(w)=r+w(r_N-r)$, and set
+$R=1/(4\eta)\ge2$. On $|w|\le R$,
+\eqref{eq:exp-polymer-bound} bounds each ordinary activity by
+$(1/16+1/4)L^n\le L^n$. Equation \eqref{eq:exp-root-bound} bounds
+each marked activity by $2C_0^s\norm O L^n$, including $n=0$.
+The finite-volume marked sum is analytic on this disk, with the two
+physical expectations at $w=0,1$, and satisfies
+\eqref{eq:exp-root-sum}. Cauchy's derivative estimate at points of
+$[0,1]$, integrated along the segment, gives
+\[
+ |f(1)-f(0)|\le\frac{D_s\norm O}{R-1}
+ \le8D_s\eta\norm O
+ =K(s,d)\norm O\,\ee^{-bN/16}.
+\]
+This proves the interpolated rooted Cauchy estimate used here. If
+$\eta>1/8$, the difference of two normalized positive-state
+expectations is at most $2\norm O$, while
+$8D_s\eta\norm O>D_s\norm O\ge2\norm O$, so the same bound holds.
+At $t=0$ the positive-edge activities vanish and the same argument
+applies with the empty root alone.
+
+The finite-volume estimate is uniform in the torus. Theorem~\ref{thm:volume-limit}
+constructs the even-torus limit at each finite cutoff and in full Fock
+space on the larger $t_*$ window. Since $t_9\le t_*$, taking those
+limits with fixed $O$ preserves the bound. A scalar observable on empty
+support has identical expectations. This completes the proof.
+\end{proof}

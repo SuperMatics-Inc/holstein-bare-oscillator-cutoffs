@@ -1,0 +1,289 @@
+\section{Proofs for the thermodynamic limit}\label{sec:thermodynamic-proofs}
+
+\input{thermodynamic-R2.tex}
+
+\begin{proof}[Proof of Lemma~\ref{lem:two-time}]
+In the full oscillator space, in each sector of the electron occupation
+\(q_x\) the onsite term is unitarily equivalent to an oscillator shifted in
+energy by \(-g^2q_x^2/\omega\), by completing the square in \(b_x\).
+Consequently the onsite sum has compact resolvent and trace-class heat at
+all positive times. Each single-spin edge hopping without its coefficient
+acts as a swap in the one-particle sector of the two modes and is zero in
+the zero- and two-particle sectors. Thus \(\norm{V_e}\le 2|t|\). Bounded
+hopping preserves compact resolvent (by the resolvent identity) and
+trace-class heat (by eigenvalue comparison). At finite cutoff the same
+heat-trace properties follow from finite dimensionality.
+
+Write \(H_0\) for the onsite sum. For a vertex set \(U\), let \(W=U^c\),
+\(Z_0(U)=\operatorname{Tr}\ee^{-\beta H_0(U)}\), and
+\(Z(W)=\operatorname{Tr}\ee^{-\beta H(W)}\), where \(H(W)\) has just the
+onsite and internal hopping terms on \(W\). The norm of the hopping terms
+deleted in passing from \(H\) to \(H_0(U)+H(W)\) is at most
+\(2|t|\Delta |U|\). Min-max comparison and factorization of the decoupled
+trace give, with \(p=4\beta |t|\),
+\begin{equation}\label{eq:thermo-partition-ratio}
+ \left(\frac{Z_0(U)Z(W)}{Z}\right)^2
+ \le \ee^{p\Delta |U|}\le \ee^{2|U|/15}.
+\end{equation}
+Here \(\Delta^2\le G\) follows from \(\Delta\le 2^\Delta\), and
+\(p\Delta\le\Delta/(256G+1)\le 1/256<2/15\).
+
+In two replicas write \(\mathcal H=H^{(1)}+H^{(2)}\),
+\(\mathcal H_0=H_0^{(1)}+H_0^{(2)}\), and
+\(D_X=X^{(1)}-X^{(2)}\), \(D_Y=Y^{(1)}-Y^{(2)}\). Direct expansion yields
+\begin{equation}\label{eq:thermo-replica}
+ K_s(X,Y)=\frac{1}{2Z^2}\operatorname{Tr}
+       (\ee^{-(\beta-s)\mathcal H}D_X\ee^{-s\mathcal H}D_Y).
+\end{equation}
+Disjoint even factors commute in the graded tensor product. The sitewise
+replica exchange is implemented by permuting the fermion modes between
+copies and exchanging the corresponding boson factors. Expand only
+hopping about \(\mathcal H_0\) in each of the two heat intervals, with edge
+letter \(F_e=V_e^{(1)}+V_e^{(2)}\) of norm at most \(4|t|\). The expansions
+are absolutely summable under the trace: for a word on an interval of
+length \(\ell>0\), Schatten H\"older with exponent \(\beta/u\) for each onsite
+heat segment of length \(u\) and exponent \(\infty\) for each letter bounds
+its integrand in Schatten \(\beta/\ell\) norm by the product of letter
+norms times \((\operatorname{Tr}\ee^{-\beta\mathcal H_0})^{\ell/\beta}\).
+Zero-length heat segments use exponent \(\infty\). The simplex volumes give
+an exponential majorant for each finite graph, and the two interval
+exponents have reciprocals summing to one.
+
+Call an edge occupied if it occurs in either interval. If no component of
+the occupied graph meets both supports, exchange copies on \(A\) and every
+occupied component meeting \(A\). This set misses \(B\); each letter has
+both endpoints exchanged or neither. Both time-ordered words and all
+onsite heat factors are invariant, whereas \(D_X\) changes sign and \(D_Y\)
+does not. Thus the trace vanishes for such a pair of words, at any source
+times. For a pair with \(m\) components meeting both supports, use
+\[
+ \mathbf 1_{\{m\ge 1\}}=
+ \sum_{\varnothing\ne I\subseteq\{1,\ldots,m\}}(-1)^{|I|+1}.
+\]
+For a selected family of crossing components \(\gamma_1,\ldots,\gamma_k\),
+let \(U\) be the union of their disjoint vertex sets. Each edge of each
+\(\gamma_i\) must occur at least once across the two intervals; no other
+letter incident on \(U\) occurs. Letters wholly in \(W=U^c\) are
+unrestricted, including those in any further crossing component. The
+alternating sum is exact before taking norms.
+
+To bound a selected family, in each interval fix an internal ordered word
+on each \(\gamma_i\). Within that interval, sum over the shuffles of these
+words and the complementary word. The corresponding ordered regions
+partition the product of the internal simplices, and even operators on
+separate factors commute. Thus each interval kernel is the tensor product
+of the integrated word kernels on the selected components and, after
+summing the unrestricted complementary word, the complementary heat
+\(\ee^{-\ell(H(W)^{(1)}+H(W)^{(2)})}\). The two interval kernels remain
+separated by \(D_X\) in \eqref{eq:thermo-replica}; neither source is
+split over the factors. The norm of the complementary kernel in Schatten
+\(\beta/\ell\) is \(Z(W)^{2\ell/\beta}\). If a word on \(\gamma\) has \(j\)
+letters, its integrated kernel has Schatten \(\beta/\ell\) norm at most
+\[
+ Z_0(V(\gamma))^{2\ell/\beta}\frac{(4|t|\ell)^j}{j!}
+\]
+by the same H\"older estimate. At \(\ell=0\) only the empty word remains,
+with operator norm one. By multiplicativity of these norms on tensor
+products and H\"older across the two intervals, the whole sources cost at
+most \(\norm{D_X}\norm{D_Y}\le 4\norm{X}\norm{Y}\).
+
+For any named edge of a selected component, write \(a,b\) for its
+multiplicities in the intervals of lengths \(\beta-s,s\), respectively.
+Counting internal orders cancels the word factorials in favor of the
+individual edge factorials. The sum for one edge, subject to \(a+b\ge 1\),
+is therefore
+\[
+ \sum_{a+b\ge 1}
+ \frac{(4|t|(\beta-s))^a(4|t|s)^b}{a!b!}=\ee^p-1.
+\]
+The onsite norm factors from the two intervals multiply to
+\(Z_0(U)^2\), and the complementary factors to \(Z(W)^2\).
+Using \eqref{eq:thermo-partition-ratio} and
+\(|U|\le\sum_i(|\gamma_i|+1)\), where \(|\gamma_i|\) counts edges,
+the family contribution is bounded by
+\(2\norm{X}\norm{Y}\prod_i w(\gamma_i)\), with
+\[
+ w(\gamma)=\ee^{2(|\gamma|+1)/15}(\ee^p-1)^{|\gamma|}.
+\]
+If \(M\) is the sum of \(w(\gamma)\) over all connected edge sets meeting
+both supports, the sum over unordered \(k\)-element families is at most
+\(M^k/k!\). In particular,
+\( |K_s(X,Y)|\le 2\norm{X}\norm{Y}(\ee^M-1)\).
+
+Every such edge set has at least \(r\) edges and touches the exterior
+boundary of each support. The number of \(n\)-edge connected sets through a
+fixed vertex is at most \(\Delta^{2n}\): double each edge, choose a
+canonical Euler tour from that vertex, and record the \(2n\) successive
+choices of incident edge. The walk determines the edge set. With
+\(b_0=\min\{|\partial_\Gamma A|,|\partial_\Gamma B|\}\), root on the
+smaller boundary. Since \(\ee^x\le (1-x)^{-1}\) for \(0\le x<1\), we have
+\(\ee^p-1\le 2p\), \(\ee^{4/15}\le15/11\), and \(\ee^{2/15}\le 15/13\).
+Thus \(\alpha=\Delta^2(15/11)2p\le 30/(11\cdot 256)<1/2\), giving for finite
+\(r\ge 1\)
+\[
+ M\le b_0(15/13)\sum_{n\ge r}\alpha^n\le 3b_0\,2^{-r}.
+\]
+If \(M\le 1\), convexity gives \(\ee^M-1\le 2M\); if \(M\ge 1\), the
+single-copy Schatten H\"older bound on the two-time trace and the product
+of expectations give \(|K_s(X,Y)|\le 2\norm{X}\norm{Y}\le
+2M\norm{X}\norm{Y}\). Hence in both cases \(|K_s|\le 4M\norm{X}\norm{Y}\),
+which proves \eqref{eq:thermo-two-time}. When no connecting path exists,
+there are no crossing components. A scalar source gives zero directly
+by cyclicity of the trace.
+\end{proof}
+\begin{proof}[Proof of Lemma~\ref{lem:boundary-shell}]
+For each such edge choose one nearest endpoint \(y\) and a shortest path
+of length \(k\) from the image of \(S\) to \(y\). The first step leaves the
+image of \(S\), for otherwise the remaining path would be shorter. Its
+first exterior vertex \(z\) belongs to the torus exterior boundary, and
+\(y\) lies in the radius-\((k-1)\) torus ball about \(z\). Every vertex of
+that ball is the reduction of a lattice displacement with coordinates
+in \([-(k-1),k-1]\), by lifting a path from \(z\). The ball therefore has
+at most \((2k-1)^d\) vertices, independently of wrapping. Each torus
+exterior boundary vertex is the reduction of an exterior neighbour of a
+site of \(S\): lift one incident edge starting at that site, and note that
+the lifted endpoint cannot lie in \(S\) since its image is outside.
+Thus the torus exterior boundary has size at most \(|\partial S|\).
+Counting at most \(\Delta\) incident edges per possible \(y\) proves the
+bound, without a connectivity or shape assumption on \(S\).
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:volume-limit}]
+Put \(m=\lfloor L/4\rfloor\) and \(Q=[-m,m]^d\cap\mathbb Z^d\).
+This box embeds in either torus with precisely its lattice internal edges:
+coordinate differences within \(Q\) are at most \(2m<L-1\). On each torus
+interpolate the hopping across every edge with exactly one endpoint in
+\(Q\) by multiplying the corresponding \(V_e\) by \(\lambda\in[0,1]\).
+Both endpoints of such an edge have representatives in
+\([-m-1,m+1]^d\), and in a coordinate crossing a face their absolute
+coordinates are \(m\) and \(m+1\). Against any site of \(S\), the difference
+in that coordinate is at least \(m-a\) and at most \(m+1+a<L/2\). Thus
+wrapping cannot shorten this coordinate distance in either torus, and
+each cut edge has distance at least \(R\ge 1\) from \(S\).
+
+The normalized Duhamel derivative on either torus is
+\[
+ \frac{d}{d\lambda}\langle O\rangle_\lambda
+ =-\sum_{e\,\mathrm{cut}}\int_0^\beta K_{s,\lambda}(O,V_e)\,ds.
+\]
+Indeed differentiating the heat operator gives the insertion of \(-V_e\)
+while the partition function derivative subtracts the disconnected term.
+Cyclicity and changing \(s\) to \(\beta-s\) put the sources in the displayed
+order. The derivative in full Fock space is justified by the bounded
+perturbation expansion about the interpolated Hamiltonian at the given
+\(\lambda\): Schatten H\"older with reciprocal exponents equal to the heat
+interval lengths divided by \(\beta\) makes the series trace-norm summable
+and bounds all terms of degree at least two by a constant times the square
+of the perturbation parameter. Each interpolated coupling remains bounded
+by \(|t|\), so Lemma~\ref{lem:two-time} applies on the fixed torus graph.
+The exterior boundary of the edge support has size at most \(2\Delta\).
+With \(\norm{V_e}\le 2|t|\), its integrated contribution is bounded by
+\(48\beta |t|\Delta\norm{O}\,2^{-\operatorname{dist}(S,e)}\).
+
+At \(\lambda=0\) the Hamiltonian splits into even parts on \(Q\) and its
+complement. In the graded tensor decomposition the normalized expectation
+of \(O\) is exactly that in the same free-boundary box \(Q\) at the same
+cutoff and parameters in either torus. Integrate the derivative from zero
+to one. Using Lemma~\ref{lem:boundary-shell} and the weaker bound
+\((2k+1)^d\) in place of \((2k-1)^d\), each torus-to-box difference is at most
+\[
+ 48\beta |t|\Delta^2 |\partial S|\norm{O}
+                    \sum_{k\ge R}(2k+1)^d 2^{-k}.
+\]
+For \(k\ge R\), \((2k+1)^d\le3^d(k+1)^d\) and
+\(2^{-k}\le 2^{-R/2}2^{-k/2}\). Also
+\((k+1)^d\le d!\binom{k+d}{d}\) and \(2^{-1/2}<3/4\). The binomial series
+\(\sum_{k\ge0}\binom{k+d}{d}(3/4)^k=4^{d+1}\) bounds the sum by
+\(3^d d!4^{d+1}2^{-R/2}\). Adding the two torus-to-box errors and using
+\(\beta |t|\le1/4\) proves \eqref{eq:thermo-volume-cauchy}.
+
+At each fixed cutoff the Cauchy bound gives a limit on every even local
+operator. Positivity, normalization, and the norm bound pass to the
+limit. Isometric inclusions of local algebras by tensoring with the
+identity are compatible with these limits, so norm continuity defines a
+state on their even quasi-local closure. Translation invariance follows
+from the torus states and the consistent embeddings of any fixed finite
+support and its translate. For fixed disjoint supports, torus distances
+and exterior boundaries stabilize to their lattice values: when the two
+supports lie in a fixed box, a sufficiently large side makes all their
+coordinate differences less than half the side and embeds the nearest
+neighbours without identifications. Taking limits for both observables
+and their product proves the asserted clustering. At finite cutoff one
+can also evaluate the state on the full local algebra by compression:
+compression to the bare occupations on a support is a positive unital
+map into the cutoff algebra, is compatible with the local inclusions,
+and is multiplicative on products of even operators of disjoint support.
+Thus the same clustering applies to such compressed sources, whose
+norms are no larger than the original norms.
+
+It remains to justify the cutoff limit at fixed finite volume. Write
+\(\mathcal N=\sum_x b_x^*b_x\) on this volume, \(P_N\) for the projection
+onto occupations at most \(N\) at every site, and \(H_N\) for the form
+compression of the full Hamiltonian \(H\) to \(\operatorname{ran}P_N\).
+If \(v\) is the number of sites, the displacement form on
+\(D(\mathcal N^{1/2})\) obeys, for any \(\eta>0\),
+\[
+ \left|\left\langle\psi, g\sum_x q_x(b_x+b_x^*)\psi\right\rangle\right|
+ \le 2|g|\sqrt{v}\,\norm{\psi}\norm{\mathcal N^{1/2}\psi}
+ \le \eta\norm{\mathcal N^{1/2}\psi}^2+\frac{g^2v}{\eta}\norm{\psi}^2.
+\]
+The first inequality uses \(\norm{q_x}\le 1\) and the adjoint relation
+in the form. Hopping is bounded at this volume. With \(\eta=\omega/2\),
+a common scalar shift \(\kappa\) makes the Hamiltonian form coercive with
+form norm equivalent to that of \((\mathcal N+1)^{1/2}\), and gives
+\(H+\kappa\ge 1\) and \(H_N+\kappa\ge 1\). In particular the form is closed.
+The number-basis truncations \(P_N\psi\) converge in the number form norm
+for every \(\psi\) in the form domain, since the squared coefficient sum
+weighted by total occupation plus one has vanishing tails. The nested
+ranges therefore have dense union in the shifted Hamiltonian form norm.
+
+For \(f\) in the full Hilbert space, \((H_N+\kappa)^{-1}P_N f\) is the
+orthogonal projection of \((H+\kappa)^{-1}f\) in the shifted form inner
+product onto \(\operatorname{ran}P_N\): both solve the same form equation
+against that finite-dimensional subspace. Thus the extended resolvents
+converge strongly by form density. They are positive contractions;
+polynomial approximation of the continuous function equal to
+\(\ee^{\beta\kappa-\beta/u}\) for \(0<u\le 1\) and zero at \(u=0\)
+shows that \(A_N=\ee^{-\beta H_N}P_N\) converges strongly to
+\(A=\ee^{-\beta H}\). The extensions here are by zero, not by a heat
+operator on the excluded occupation space.
+
+The number form domain embeds compactly in the finite-volume Hilbert
+space because there are only finitely many configurations below each
+total occupation. Hence \(H\) has compact resolvent. Its form bound by
+\((\omega/2)\mathcal N\) minus a constant gives, by min-max comparison, a
+summable heat eigenvalue sequence: the number heat trace is
+\(4^v(1-\ee^{-\beta\omega/2})^{-v}\). In increasing order with
+multiplicities, the cutoff eigenvalues \(\lambda_j^{(N)}\) decrease to the
+full eigenvalues \(\lambda_j\). In fact the min-max quotients are minimized
+over nested subspaces, and approximating the span of the first \(j\)
+full eigenvectors by their \(P_N\) images gives convergence of both the
+form and the Hilbert Gram matrices on that span. Assigning missing
+cutoff eigenvalues \(+\infty\), we have
+\(\ee^{-\beta\lambda_j^{(N)}}\le\ee^{-\beta\lambda_j}\); dominated summation
+gives \(\operatorname{Tr}A_N\to\operatorname{Tr}A\).
+
+For completeness, positivity upgrades this strong convergence with
+trace convergence to trace-norm convergence. For any finite-rank
+projection \(P\) and positive trace-class \(B\), the diagonal tail
+\(\delta=\operatorname{Tr}((1-P)B)\) bounds the trace norm of the tail
+diagonal block by \(\delta\), and each off-diagonal block has trace norm
+at most \(\sqrt{\delta\operatorname{Tr} B}\) by factoring through
+\(B^{1/2}\) and using Schatten H\"older. Choose \(P\) to make the tail of
+\(A\) arbitrarily small. The \(P\) blocks converge in trace norm by finite
+dimensionality, and the traces of the tails converge by the trace
+convergence just proved. This shows \(\norm{A_N-A}_1\to0\), and
+normalizing the traces gives trace-norm convergence of the densities.
+Consequently the fixed-volume cutoff expectations converge for every
+fixed bounded operator, with its compression used at finite cutoff.
+
+For a fixed even local \(O\), let \(L'\) tend to infinity in
+\eqref{eq:thermo-volume-cauchy}, using for each \(N\) the same compression
+of \(O\) in each volume. The resulting tail is bounded by the right-hand
+side with the full \(\norm{O}\), independently of \(N\). Fixing a large
+\(L\), the difference \(|\omega_N(O)-\omega_\infty(O)|\) is bounded by
+two such tails and the fixed-volume cutoff difference, which tends to
+zero. Since the tails can be made arbitrarily small, this proves
+both stated iterated limits. The finite-volume states commute with
+fermion parity and so annihilate odd operators, which proves the parity
+extension in the statement.
+\end{proof}

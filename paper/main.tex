@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage{array,amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model},
+ pdfauthor={Davis Rens}
+}
+\emergencystretch=2em
+\definecolor{safeBlue}{HTML}{0072B2}
+\definecolor{safeOrange}{HTML}{D55E00}
+\definecolor{safeGreen}{HTML}{009E73}
+\definecolor{safeGray}{HTML}{5B6573}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\makeatletter
+\newcommand{\HolsteinAppendixLabel}[1]{%
+  \ifnum#1>26
+    \HolsteinAppendixLabel{\number\numexpr(#1-1)/26\relax}%
+    \@Alph{\numexpr#1-26*((#1-1)/26)\relax}%
+  \else
+    \@Alph{#1}%
+  \fi}
+\makeatother
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ee}{\mathrm e}
+\title{Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model}
+\author{Davis Rens\thanks{Email: \href{mailto:davisrens@gmail.com}{davisrens@gmail.com}.}\\
+SuperMatics Inc., Berkeley, California, United States\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID: 0000-0001-5839-5197}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study what a finite bare oscillator basis does to local thermal predictions in the spinful Holstein model. At each site we retain number states only through $N$ before exponentiating the Hamiltonian, and compare this Gibbs state with the full-Fock state. Under theorem-specific hopping conditions, we prove volume-uniform local cutoff estimates, cutoff-uniform exponential clustering, and thermodynamic-limit statements for bounded even observables. For nonzero coupling, every real hopping has a volume-uniform lower bound on the worst local cutoff error at scale $F_N=N^{-1/8}\ee^{-\beta\omega N+h\sqrt N}$, where $h=2|g/\omega|\sinh(\beta\omega)$. Explicit hopping and graph-degree regions yield matching volume-uniform upper bounds. On each fixed finite simple graph, at arbitrary hopping, the same power has an exact positive leading cavity coefficient; this fixed-graph asymptotic is not uniform in graph size. Separate results treat centered and weakly biased onsite products and compare a cutoff imposed after the full-Fock Lang--Firsov transformation.
+\end{abstract}
+\medskip
+\noindent\textbf{Keywords:} Holstein model, bare oscillator cutoff, Gibbs states, exponential clustering, thermodynamic limit, Lang--Firsov transformation.
+
+\section{Introduction}
+\subsection{Why control a local phonon cutoff?}
+This paper asks how much a local thermal prediction can change when every phonon site is restricted to number states through $N$. The question matters for finite-temperature calculations that use a bare local oscillator basis: a small discarded weight at one site need not control a local observable in a large interacting system. In words, we prove explicit volume-uniform cutoff comparisons in stated hopping regions, identify the cutoff scale and theorem-specific matching-scale upper bounds, and establish separate correlation and thermodynamic-limit results under their printed hypotheses.
+
+The Holstein model assigns an unbounded oscillator to every lattice site. Numerical calculations often replace each local oscillator by a finite set of number states: this is the standard finite local space used in exact diagonalization and in many density-matrix renormalization calculations. Some quantum Monte Carlo formulations handle phonons in a different representation, so their approximation is not necessarily a number-basis cutoff. Whenever a finite local oscillator space is used, however, the same practical question arises: how much can the omitted states change a thermal prediction?
+
+ A small discarded weight at one site is not by itself a uniform error estimate for a normalized local expectation in a large interacting system. The issue addressed here is therefore local and volume-uniform: compare the full Gibbs state with the state obtained by compressing the bare Hamiltonian to $n_x\le N$ at every site and only then exponentiating. This is not the same operation as projecting the already exponentiated heat kernel, and it is not the cutoff obtained after a full-Fock Lang--Firsov displacement. Figure~\ref{fig:cutoff-schematic} illustrates the lattice coupling and local number-state truncation; the theorem statements below specify the state, observables, and hypotheses precisely.
+
+
+\begin{figure}[tbp]
+\centering
+\resizebox{0.94\linewidth}{!}{\input{figures/cutoff-schematic.tex}}
+\caption{Schematic of the physical setup and bare cutoff (conceptual illustration, not data or measurement): lattice sites carry spin-up and spin-down electrons together with one local oscillator each; the right panel shows the retained number states and discarded tail. The picture is based on the Hamiltonian and bare projection in Eqs.~\eqref{eq:holstein-hamiltonian} and~\eqref{eq:bare-cutoff}.}
+\label{fig:cutoff-schematic}
+\end{figure}
+
+The earlier Holstein results cited below concern correlation bounds for the untruncated oscillator Hamiltonian; they do not compare a bare number cutoff with the full Gibbs state. Our results keep that distinction explicit. They show both what can be certified uniformly in volume in stated hopping regions and what lower-bound obstruction remains at arbitrary hopping.
+
+\subsection{Results in plain language}
+\begin{equation}\label{eq:cutoff-scale}
+ F_N=N^{-1/8}\exp\{-\beta\omega N+h\sqrt N\},
+ \qquad h=2|g/\omega|\sinh(\beta\omega).
+\end{equation}
+This is the cutoff-error scale in the sharp estimates. Figure~\ref{fig:error-scale} shows the exact formula scale, theorem bounds, and effective rate for one illustrative parameter slice; none of these curves is a numerical simulation. Table~\ref{tab:results-map} summarizes the conclusions, their scope, and where their proofs appear, without merging their distinct hypotheses.
+
+\begin{table}[tbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.18\linewidth}|>{\raggedright\arraybackslash}p{0.44\linewidth}|>{\raggedright\arraybackslash}p{0.32\linewidth}|}
+\hline
+\textbf{Result} & \textbf{Scope} & \textbf{Where proved} \\
+\hline
+Local cutoff comparison & Fixed support; bounded even observables; volume-uniform bounds in theorem-specific small-hopping regions; the Lang--Firsov-frame comparison is separate. & Appendices~\ref{sec:machinery}, \ref{sec:local-modulus-proof}, and \ref{sec:exp-modulus-proof}; Lang--Firsov statement in Section~\ref{sec:main-results} and proof in Appendix~\ref{sec:machinery}. \\
+
+\hline
+Sharp cutoff scale & For nonzero $g$, the lower bound holds for every real hopping; matching upper bounds require explicit windows. The fixed-graph leading coefficient is not uniform over graph size. & Appendices~\ref{app:all-hopping-proof}, \ref{sec:cmp-proof}, \ref{app:cmp-two-copy-window}, and \ref{app:fg-proof}. \\
+\hline
+Correlations and limits & Separate small-hopping and symmetry or mean hypotheses apply to the product, clustering, and thermodynamic results. & Appendices~\ref{sec:product-proofs}, \ref{sec:bias-proofs}, \ref{sec:general-clustering-proof}, and \ref{sec:thermodynamic-proofs}. \\
+\hline
+\end{tabular}
+\caption{A map of the main results. The theorem statements contain the full hypotheses and constants; the final column points to complete proofs.}
+\label{tab:results-map}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.50\textheight,keepaspectratio]{figures/cutoff-error-scale.pdf}
+\caption{Formula-derived cutoff scale, theorem bounds, and rate for $\beta=1$, $\omega=1$, $g=4$, $t=0$, degree $\Delta=4$, and one-site support. Panel (a) plots $F_N$ from Eq.~\eqref{eq:cutoff-scale}; panel (b) plots the theorem bounds from Theorems~\ref{thm:all-hopping} and~\ref{thm:sqrt-correction}; panel (c) plots the exact effective rate $-N^{-1}\log F_N$ and its limit $\beta\omega$. Data source: Eq.~\eqref{eq:cutoff-scale} and the formulas in those theorems. This is a formula/bound illustration, not a certificate or measurement; the plotted bound curves are proved theorem bounds, not measured errors or predictions.}
+\label{fig:error-scale}
+\end{figure}
+
+\subsection{Where the hypotheses apply}
+The small-hopping statements use several different dimensionless windows. Put $u=\beta|t|$, $b=\beta\omega$, and $\alpha=|g|/\omega$. Theorem~\ref{thm:local} ($u\le\beta t_1$) and the product, weak-bias, and product-clustering results (Theorems~\ref{thm:products}--\ref{thm:clustering}, with their stated $t_3$ or $t_6$ windows) assume $X=2\alpha^2\ge2$. By contrast, the Lang--Firsov comparison (Theorem~\ref{thm:lf}, $u\le\beta t_1$), the general local modulus, general clustering, and thermodynamic-limit results (Theorems~\ref{thm:local-modulus}, \ref{thm:general-clustering}, and~\ref{thm:volume-limit}, $u\le\beta t_*$), and the exponential bare-cutoff estimate (Theorem~\ref{thm:exp-modulus}, $u\le\beta t_9(b,\alpha,\Delta)$) hold for all real $g$. For $g\ne0$, the sharp upper bounds require $q_{\rm par}<1$ (Theorem~\ref{thm:sqrt-correction}), or $Q(u)<1$ for maximum degree at most two / $Q_\Delta<1$ for maximum degree $\Delta\ge3$ (Theorem~\ref{thm:two-copy-window}); the lower bound holds at every real $t$. The formal statements retain the exact definitions.
+
+
+\par\medskip
+\subsection{Strategy of proof}
+Heat-kernel tails and linked-cluster bounds yield volume-uniform local comparisons. The occupation tail gives the square-root correction; parity and charge flow sharpen upper bounds, and an off-diagonal witness gives the all-hopping lower bound. Cavity and replica estimates extend results to graph asymptotics, products, clustering, and thermodynamic limits. The appendices give complete proofs.
+
+
+\subsection{Reader's guide}
+Section~1 introduces the question and results; Section~2 fixes the model and states the bare-cutoff local comparison; Section~3 presents the headline theorems and limitations. The statement appendices give supplementary results and estimates, while the proof appendices contain the complete arguments.
+
+
+\subsection{Relation to previous work and scope}
+Quantum-contour and Duhamel polymer expansions for small quantum perturbations of classical systems \cite{datta}, abstract polymer cluster expansions \cite{kp}, and weighted polymer correlation bounds \cite{ueltschi} are standard. The bounded-interaction assumptions of \cite{datta} do not directly treat the unbounded oscillator and linear displacement here. Our explicit small-hopping thresholds are sufficient, not optimal.
+
+The nearest numerical context is more specific than a blanket “phonon truncation” claim. Zhang, Jeckelmann, and White build optimized local phonon spaces from reduced density matrices and report finite-system energy comparisons; those are not volume-uniform finite-temperature error bounds for a bare number cutoff \cite{zhang}. Jeckelmann and Fehske's review distinguishes total-occupation exact-diagonalization cutoffs from optimized local DMRG spaces and discusses numerical convergence diagnostics, not a theorem of the type proved here \cite{jeckelmannfehske}. By contrast, Weber, Assaad, and Hohenadler's continuous-time QMC formulation integrates harmonic phonons into a retarded fermionic interaction and avoids a local oscillator-number cutoff \cite{weber}. These are the closest methodological contexts, not an exhaustive literature survey or a priority claim.
+
+For an even number of electrons on a finite graph, \cite{freericks} proves existence of a spin-singlet ground state for a broad class of electron--phonon Hamiltonians; it makes no thermodynamic-limit claim. For its half-filled static binary-nuclei model on hypercubic lattices, \cite{kennedy} proves low-temperature nuclear order in $d\ge2$ and sufficiently high-temperature exponential decay of nuclear correlations. For unbounded-spin systems on $L^2(\mathbb R^d)$ with scalar potentials, \cite{parkyoo} proves high-temperature uniqueness and clustering for bounded local observables; we assert neither a decay rate nor inclusion or exclusion of our model under its hypotheses. For bounded local terms, \cite{kliesch} proves high-temperature exponential clustering with a minimum-boundary prefactor, including a fermionic version, but explicitly excludes bosonic systems. Its norm-dependent estimate degenerates for oscillator cutoffs as the local energy norm grows like $\omega N$; ours is uniform in $N$ for bounded even observables at small hopping.
+
+The earlier Holstein preprints \cite{rensfrequency,rensceiling} treat equal-time onsite electronic pair correlations. At the particle-hole symmetric point (zero chemical potential relative to the half-filled oscillator coupling $q_x=n_{x\uparrow}+n_{x\downarrow}-1$, matching $\mu=0$ in \cite{rensfrequency,rensceiling}), these observables are even and onsite-centered, so our results include their correlations where our hypotheses hold. The cited theorems concern the original, untruncated oscillator Hamiltonian; neither establishes a comparison between oscillator cutoffs. Their detailed parameter regions and observables are distinct from the general even-observable cutoff, clustering, and thermodynamic conclusions proved here.
+
+The model and full-Fock displacement are associated with \cite{holstein,langfirsov}. The abstract weighted correlation estimates of \cite{ueltschi} require model-specific convergence and source-insertion bounds in an application; we supply those bounds below. No physical ordering conclusion follows from the present estimates.
+
+For applications, the cutoff-error supremum controls every parity-even thermal prediction on a chosen support after multiplication by the observable norm. The fixed-graph all-hopping result identifies an exact leading cavity coefficient, but its constants do not certify a practical onset of the asymptotic regime. The factorial majorant that extends the cavity coefficient to arbitrary hopping is a fixed-graph argument; it does not extend the windowed volume-uniform upper bound. The explicit constants in the small-hopping regions certify sufficiency, not optimality.
+
+\section{Model and main estimates}
+Let $\Lambda$ be a finite simple even $d$-dimensional torus, $d\ge2$, of side at least four, with nearest-neighbor edge set $E$ and degree $\Delta=2d$. On the fermion Fock space with spin $\uparrow,\downarrow$ at each site and one boson Fock space per site, write $n_x=b_x^*b_x$ for the oscillator number and $q_x=n_{x\uparrow}+n_{x\downarrow}-1$. For $\beta,\omega>0$, real $g,t$, take the grand-canonical Hamiltonian without chemical potential
+\begin{equation}\label{eq:holstein-hamiltonian}
+ H=\sum_x\bigl(\omega b_x^*b_x+gq_x(b_x+b_x^*)\bigr)
+ -t\sum_{\{x,y\}\in E}\sum_{\sigma}
+ (c_{x\sigma}^*c_{y\sigma}+c_{y\sigma}^*c_{x\sigma}).
+\end{equation}
+Its onsite parts are self-adjoint and bounded below, and its hopping is bounded in finite volume. The bare cutoff is applied before exponentiation:
+\begin{equation}\label{eq:bare-cutoff}
+ p_{N,x}=\mathbf1_{[0,N]}(b_x^*b_x),\qquad P_N=\prod_xp_{N,x},\qquad H_N=P_NHP_N.
+\end{equation}
+For a generic oscillator with annihilator $\mathfrak a$, write $p_N=\mathbf1_{[0,N]}(\mathfrak a^*\mathfrak a)$. We write $\langle B\rangle$ for the full Gibbs expectation and $\langle B\rangle_N$ for that of $P_NBP_N$ under $H_N$. Products of even operators on disjoint sites are identified with their graded tensor products. Unless otherwise stated, our model results assume $X=2(g/\omega)^2\ge2$.
+
+We use $h:=2|g/\omega|\sinh(\beta\omega)$ below. Precise hypotheses and constants follow; longer estimates appear in the appendices.
+
+Put $G=2^{3\Delta+2}$, $M=N+1$, $m=\lfloor M^{1/4}\rfloor$, $K=(\sqrt m+|g|/\omega)^2+1$, $D_N=1-(K/M)^2$, and $b=\beta\omega$. If $D_N>0$ define
+\[
+ z_N=\frac{(\sqrt{m-1}+K/\sqrt M)^2}{D_N}-(m-1),\qquad
+ h_N=bz_N-\log(1-\ee^{-bm}),\qquad v_N=\min\{2,\sqrt{2h_N}\}.
+\]
+If $D_N\le0$ put $v_N=2$. For $0<v_N<1$ set $L_N=\log(1/v_N)$, $\ell_N=\lfloor\sqrt{L_N}\rfloor$ and
+\[
+ \eta_{N,k}=\frac{4(k+2\ell_N+2)}{L_N}+2^{1-\ell_N},\qquad
+ r_N=\min\left\{1,\frac{4(2\ell_N+3)}{L_N}+2^{1-\ell_N}\right\}.
+\]
+For $v_N\ge1$ put $r_N=1$; use the limiting value $r_N=0$ if $v_N=0$. Define $\epsilon_{N,k}=\eta_{N,k}$ if $0<v_N<1$ and $\eta_{N,k}\le1/8$, and $\epsilon_{N,k}=1$ otherwise, with the obvious limiting convention at $v_N=0$. Then $r_N\to0$ and $\epsilon_{N,k}\to0$ for each fixed $k,\beta,\omega,g$.
+
+\begin{theorem}[Bare-cutoff local comparison]\label{thm:local}
+Let $B$ be bounded and supported on $k\ge1$ sites, and set
+\[
+ t_1=\frac{\log(1+1/(16G\ee^2))}{4\beta},\quad
+ C_k=\frac{512}{15}\ee^{19k/60}.
+\]
+For $|t|\le t_1$, all $N$, and every allowed finite torus,
+\[
+ |\langle B\rangle_N-\langle B\rangle|
+ \le C_k\norm B\epsilon_{N,k},
+ \qquad
+ |\langle B\rangle_N-\langle B\rangle|
+ \le 8k C_k\norm B\,r_N.
+\]
+\end{theorem}
+\medskip
+\noindent\emph{The proof combines the onsite cutoff-tail estimate with a convergent hopping expansion; full details are in Appendix~\ref{sec:machinery}.}
+
+
+\section{Headline results}\label{sec:main-results}
+The results map in Table~\ref{tab:results-map} separates conclusions with different hypotheses. The following statements give the headline results; their theorem statements are reproduced verbatim, and complete proofs are in the cited appendices.
+
+\subsection{Fixed-volume bridges and local cutoff control}
+\begin{theorem}[Fixed-volume trace-norm bridge]\label{thm:bridge}
+For finite $v$, $\omega,\beta>0$, $U\ge0$, and any bounded self-adjoint $W$, let $H=H_0+W$ and $H_N=P_NH_0P_N+P_NWP_N$ on the retained space. Set
+\[
+ T=\left[\frac{2(1+\ee^{-\beta U/2})}{1-\ee^{-\beta\omega}}\right]^v,\quad
+ a=1-(1-\ee^{-\beta\omega(N+1)})^v,\quad x=\beta\norm W.
+\]
+Then, with the cutoff heat kernel extended by zero,
+\[
+ \norm{\ee^{-\beta H_N}P_N-\ee^{-\beta H}}_1
+ \le T\left[a+\frac{\ee^x(x^2+2x)}{\log(1/a)}\right].
+\]
+Thus all bounded-observable expectations converge at fixed volume.
+\end{theorem}
+\noindent Proof in Appendix~\ref{app:bridge-lf}.
+
+\begin{theorem}[Local comparison in the LF frame]\label{thm:lf}
+Let $g$ be any real number, $A$ be bounded and supported on $k\ge1$ sites, and $|t|\le t_1$. Set $M=N+1$, $\ell=\lfloor\sqrt M\rfloor$, $h=\ee^{-\beta\omega M}$ and
+\[
+ \eta^{\rm LF}_{N,k}=(k+2\ell+2)h+\frac8{\beta\omega M}+2^{1-\ell}.
+\]
+If $\log(k+2\ell+2)\le\beta\omega M/2$ and $\eta^{\rm LF}_{N,k}\le1/8$, let $\epsilon^{\rm LF}_{N,k}=\eta^{\rm LF}_{N,k}$; otherwise set it to $1$. Then
+\[
+ |\langle A\rangle_N^{\rm LF}-\langle A\rangle^{\rm LF}|
+ \le32\ee^k\left(1+\frac{2^{\Delta k+1}}{15}\right)\norm A\epsilon^{\rm LF}_{N,k}.
+\]
+The bound is uniform in volume and all real $g$, and its rate tends to zero for fixed $k,\beta,\omega$.
+\end{theorem}
+The Lang--Firsov comparison concerns a transformed cutoff, separate from the bare-cutoff results; its proof uses the polymer estimates in Appendix~\ref{sec:machinery}.
+
+\begin{theorem}[Local bare-cutoff modulus]\label{thm:local-modulus}
+Let $d\ge1$ be an integer, $\Delta=2d$, and $G=2^{3\Delta+2}$. Fix
+$\beta,\omega>0$ and $g,t\in\mathbb R$ with
+\[
+ |t|\le t_*:=\frac{1}{4\beta(256G+1)}.
+\]
+On a finite simple nearest-neighbor torus $T$ of even side, use the
+spinful Holstein Hamiltonian with onsite term
+$h_x=\omega n_x+gq_x(b_x+b_x^*)$, where $n_x=b_x^*b_x$ and
+$q_x=n_{x\uparrow}+n_{x\downarrow}-1$, and edge term
+$V_e=-t\sum_\sigma(c_{x\sigma}^*c_{y\sigma}+c_{y\sigma}^*c_{x\sigma})$
+for $e=\{x,y\}$. Use the grand-canonical trace without chemical potential.
+For finite $N$, the Hamiltonian is compressed to $n_x\le N$ at all sites
+before exponentiation, and observables are compressed to the same space.
+
+Let $S\subset\mathbb Z^d$ be finite and nonempty, with injective reduction
+into $T$, and let $O$ be a bounded even observable supported on $S$.
+Write $s=|S|$ and let $\partial S$ be the exterior nearest-neighbor vertex
+boundary in $\mathbb Z^d$. For integer $N\ge1$, set
+\begin{align*}
+ h&=\beta\omega/2, &\alpha&=g/\omega,\\
+ a&=1+\left\lceil 2\alpha^2(\ee^h-\ee^{-h})\right\rceil,
+ & B_1&=2\left\lceil 4\beta|t|\Delta+\beta g^2/\omega\right\rceil,\\
+ \kappa&=\max\{1,\lceil 2/h\rceil\}, & B&=\lceil\beta|g|\rceil,\\
+ r&=\left\lfloor N^{1/(2d)}\right\rfloor, & M&=s(2r+1)^d,\\
+ m&=\max\{0,\lfloor N/\kappa\rfloor-a-B_1M\},
+ & C_d&=24\Delta^2 3^d d!4^{d+1}.
+\end{align*}
+Then, with $\langle\cdot\rangle_{T,\infty}$ denoting the full-Fock
+expectation,
+\begin{align}
+ \epsilon(N,S)&=\min\bigl\{2,\ C_d|\partial S|2^{-\lfloor r/2\rfloor}
+       +2BM(N+1)2^{-\lfloor m/2\rfloor}+2M2^{-m}\bigr\},
+ \label{eq:local-modulus-epsilon}\\
+ \bigl|\langle O\rangle_{T,N}-\langle O\rangle_{T,\infty}\bigr|
+     &\le \epsilon(N,S)\norm O.\label{eq:local-modulus-finite}
+\end{align}
+The same estimate holds for the even-torus limit states
+$\omega_N$ and $\omega_\infty$. For fixed $S$ and model parameters the
+modulus tends to zero at a stretched-exponential rate in $N$, with power
+$1/(2d)$. For empty support the observable is scalar and the difference
+is zero.
+\end{theorem}
+The volume-uniform local modulus is proved by cutting oscillator links on a finite region and using a two-time covariance bound to choose that region; see Appendix~\ref{sec:local-modulus-proof}.
+
+\begin{theorem}[Exponential bare-cutoff modulus]\label{thm:exp-modulus}
+Under the model, cutoff and compressed-observable convention of
+Theorem~\ref{thm:local-modulus}, let $d\ge1$, $g\in\mathbb R$,
+$\beta,\omega>0$, $\Delta=2d$ and $G=2^{3\Delta+2}$. Put
+\begin{align*}
+ b&=\beta\omega, & \alpha&=g/\omega, & \gamma&=\beta g^2/\omega,\\
+ Z_{1/2}&=(1-\ee^{-b/2})^{-1}, & F&=\ee^\gamma Z_{1/2},\\
+ D&=\ee^{2\gamma+\alpha^2(\ee^{b/4}-\ee^{-b/4})}
+       Z_{1/2}(1+\ee^{-b/4}),&
+ B&=\ee^\gamma\sqrt{DF},\\
+ C_0&=4(1+F),&
+ A_0&=(1+F)B(1+\beta|g|)(1+16/b).
+\end{align*}
+For a nonempty finite support $S$ with $s=|S|$, define
+\[
+ K(s,d)=32(s+1)A_0C_0^{2s}\ee^s
+       \left(1+\frac{2^{\Delta s+1}}{15}\right),\qquad
+ t_9=\frac{\log(1+(256G\ee^2C_0^2)^{-1})}{4\beta}.
+\]
+For every bounded even $O$ supported on $S$, every integer $N\ge0$,
+and $|t|\le t_9$,
+\[
+ \bigl|\langle O\rangle_{T,N}-\langle O\rangle_{T,\infty}\bigr|
+ \le K(s,d)\norm O\,\ee^{-\beta\omega N/16}.
+\]
+The same estimate holds for the even-torus limit states; for empty
+support the difference is zero. The threshold satisfies $t_9\le t_*$:
+indeed $\log(1+x)\le x$ and
+$256G\ee^2C_0^2\ge256G+1$.
+\end{theorem}
+The exponential modulus uses onsite path estimates and linked-cluster control; see Appendix~\ref{sec:exp-modulus-proof}.
+
+\subsection{Sharp cutoff scale and all-hopping lower bound}
+\begin{theorem}[Exact coefficient and power on an explicit region]
+\label{thm:sqrt-correction}
+Use the model and cutoff conventions of Theorem~\ref{thm:local-modulus},
+with $d\ge1$, $\beta,\omega>0$ and arbitrary real $g,t$. Let
+$S$ be nonempty, put $s=|S|$, $b=\beta\omega$, $\alpha=g/\omega$,
+$\gamma=\beta g^2/\omega$ and $r=\ee^{-b}$.
+
+For $g\ne0$, define
+\[
+ a=\alpha^2(1-r)^2/r,\quad v=\alpha^2(1-r)/r,\quad
+ h=2|\alpha|\sinh b.
+\]
+Further put
+\begin{align*}
+ \delta_{\rm sh}&=h-2\sqrt a,\quad
+ \lambda_0=2\delta_{\rm sh}/\beta,\quad
+ A_{\min}=4\alpha^2\sinh^2(b/2),\\
+ E_{\rm sh}&=\tfrac12\pi^{1/4}A_{\min}^{-1/8},\quad
+ J_{\rm sh}=(4\ee\delta_{\rm sh})^{-1/4},\\
+ T_{\rm b}&=\frac{\ee^{\gamma+a-v}r\ee^{2\sqrt a}}{1-\ee^{-b/2}},\\
+ W_{\rm b}&=\frac{4\sqrt2|g|E_{\rm sh}\ee^{\gamma+h^2+h}}{\lambda_0}
+ +J_{\rm sh}T_{\rm b},\quad
+ N_{\rm b}=\max\{1,\lceil4a/b^2\rceil-1\}.
+\end{align*}
+Set $u=\beta|t|$ and define
+\[
+ B_2=1,\qquad
+ B_\Delta=\frac{(\Delta-1)^{\Delta-1}}{(\Delta-2)^{\Delta-2}}
+ \quad(\Delta\ge3),\qquad
+ q_{\rm new}=B_\Delta\ee^{4\Delta u}(\ee^{8u}-1),\qquad
+ q_{\rm par}=\tfrac12q_{\rm new},
+\]
+\[
+ F_2(q)=\frac{1+q}{(1-q)^3},\qquad
+ F_\Delta(q)=\frac{[(\Delta-1)/(\Delta-2)]^\Delta}{1-q}
+ \quad(\Delta\ge3).
+\]
+If $q_{\rm par}<1$, let
+\[
+ K_{\rm all}=\max\left\{2^{9/8}s\ee^{4\Delta u}
+ F_\Delta(q_{\rm par})W_{\rm b},
+ 2(N_{\rm b}+1)^{1/8}\ee^{bN_{\rm b}}\right\}.
+\]
+Then, for every integer $N\ge0$, uniformly in allowed finite volumes
+and in any paired local limits,
+\[
+ L_{\rm all}(t)(N+1)^{-1/8}\ee^{-bN+h\sqrt N}
+ \le D_N(S)\le K_{\rm all}(N+1)^{-1/8}\ee^{-bN+h\sqrt N},
+\]
+where the explicit positive $L_{\rm all}(t)$ is given in
+Theorem~\ref{thm:all-hopping}. More precisely, for $N\ge N_{\rm b}$,
+\[
+ D_N(S)\le\min\left\{2,\,
+ 2s\ee^{4\Delta u}F_\Delta(q_{\rm par})W_{\rm b}
+ N^{-1/8}\ee^{-bN+h\sqrt N}\right\}.
+\]
+The proof is unconditional and uses neither a polymer convergence
+hypothesis nor existence of local limits. Thus $h$ is the exact
+square-root coefficient and $-1/8$ the exact two-sided power on the
+region. The upper bound also holds on every finite simple graph of
+maximum degree at most $\Delta\ge2$. The region strictly contains
+$q_{\rm new}<1$ and includes $|t|\le1/(64\beta\Delta^2)$.
+For $\Delta=2$ it is $u<(\log2)/8$; for $\Delta=4,6$ the endpoints
+are approximately $0.023237$ and $0.013878$, respectively.
+An exact rescaled limit on this region is given in
+Theorem~\ref{thm:cavity-asymptotic}.
+
+At $g=0$, for every nonempty $S$ and $N\ge0$,
+\[
+ D_N(S)=2\bigl[1-(1-r^{N+1})^s\bigr].
+\]
+For empty support the difference is zero.
+\end{theorem}
+The statement identifies the exact exponential and polynomial scale within its printed region; the proof is in Appendix~\ref{sec:cmp-proof}.
+\begin{theorem}[Larger upper-bound regions]
+\label{thm:two-copy-window}
+Use the constants $b,h,u,W_{\rm b},N_{\rm b}$ of
+Theorem~\ref{thm:sqrt-correction}, with $g\ne0$ and $s=|S|\ge1$.
+For $u\ge0$ define the series and $Q$ below, and $\mathcal F$ when $Q<1$:
+\[\begin{gathered}
+ I_m(2u)=\sum_{j\ge0}\frac{u^{2j+m}}{j!(j+m)!},\quad\\
+ Q(u)=\max\{I_0(2u)^4-1,I_1(2u)I_0(2u)^3\},\quad\\
+ \mathcal F(u)=\frac{1+Q}{(1-Q)^3}+\frac{\ee^{8u}}{(1-Q)^2}.
+\end{gathered}\]
+On any finite simple graph of maximum degree at most two, if $Q(u)<1$,
+then for $N\ge N_{\rm b}$, uniformly in the graph,
+\[
+ D_N(S)\le\min\left\{2,\,
+ 2s\,9^{s-1}\mathcal F(u)W_{\rm b}N^{-1/8}\ee^{-bN+h\sqrt N}\right\}.
+\]
+The condition includes $u=2/5$ and is equivalent to $u<u_*$, where
+$u_*\simeq0.42528$ is the unique positive solution of $Q(u_*)=1$.
+On allowed one-dimensional tori the all-hopping lower bound matches
+these powers.
+
+For $\Delta\ge3$ and $u>0$ define
+\[
+ Z=\ee^{8u}-1,\quad \ell=(Q/Z)^{1/\Delta},\quad
+ p=1-\ell,\quad q=\frac{Z\ell^2}{p},\quad
+ Q_\Delta=\max\{2u,q\},\quad
+ \mathcal F_\Delta=\frac{Z/Q}{1-q}.
+\]
+At $u=0$ use the continuous limits $Q_\Delta=0$ and
+$\mathcal F_\Delta=8$. If $Q_\Delta<1$, then on every finite simple
+graph of maximum degree at most $\Delta$ and $N\ge N_{\rm b}$,
+\[
+ D_N(S)\le\min\left\{2,\,
+ 2s\,9^{s-1}\mathcal F_\Delta W_{\rm b}
+ N^{-1/8}\ee^{-bN+h\sqrt N}\right\}.
+\]
+Both bounds extend to any paired local limits that exist. For every
+$\Delta\ge3$ the second condition strictly contains $q_{\rm par}<1$.
+First-crossing numerical estimates for $\Delta=4,6$ are $0.12441$
+and $0.06675$, respectively; these numbers are observations, not
+certified endpoints. The exact cavity-weight limit below holds on these
+same regions, with an explicit conservative $O(N^{-1/16})$ rescaled remainder
+and a positive leading $N^{-1/4}$ correction whose little-o is not quantified.
+\end{theorem}
+The proof is in Appendix~\ref{app:cmp-two-copy-window}.
+
+\begin{theorem}[All-hopping off-diagonal lower bound]\label{thm:all-hopping}
+Use the model and cutoff conventions of Theorem~\ref{thm:local-modulus},
+but allow every real $t$, and fix $g\ne0$ and nonempty $S$. Put
+$b=\beta\omega$, $r=\ee^{-b}$, $\alpha=g/\omega$,
+$\gamma=\beta g^2/\omega$, $c_0=|\alpha|(1-r)$,
+$a=c_0^2/r$, $h=2|\alpha|\sinh b$, $x_0=c_0/r$ and
+$y_0=c_0(1/r-1)$, and define
+\begin{align*}
+ B_{\rm h}&=2\Delta|t|,\quad I_{\rm h}=4\Delta|t|,\quad
+ \eta_{\rm h}=|g|r/c_0,\\
+ \theta_{\rm h}&=\frac{4I_{\rm h}(\ee^{\beta I_{\rm h}}-1)}
+ {\eta_{\rm h}y_0},\\
+ R_{\rm h}&=\max\{4,16/x_0^2,64/c_0^2,2(x_0+1),2/y_0,\theta_{\rm h}\},\\
+ M_{\rm h}&=\lceil R_{\rm h}^2\rceil,\quad
+ S_{\rm h}=\gamma-\alpha^2(1-r),\quad
+ Z_1=\frac{2(1+\ee^\gamma)}{1-r},\\
+ L_{\rm h,0}&=\frac{2\ee^{S_{\rm h}}}{Z_1}\,r
+ \frac{\exp[-2-2(x_0+1)^2-4/x_0-16/c_0]}{\sqrt{(x_0+1)(c_0+2)}},\\
+ L_{\rm h}&=\frac12\ee^{-\beta B_{\rm h}}L_{\rm h,0},\quad
+ L_{\rm all}=L_{\rm h}r^{M_{\rm h}-1}M_{\rm h}^{-1/8}.
+\end{align*}
+For $N\ge M_{\rm h}-1$, uniformly in allowed finite volumes and paired
+local limits,
+\[
+ D_N(S)\ge L_{\rm h}(N+1)^{-1/8}
+ \ee^{-bN+h\sqrt{N+1}}.
+\]
+For all $N\ge0$ the bound
+\[
+ D_N(S)\ge L_{\rm all}(N+1)^{-1/8}\ee^{-bN+h\sqrt N}
+\]
+holds with the same uniformity. In particular $h$ is a lower
+square-root coefficient at every hopping. No matching volume-uniform
+all-hopping upper bound is asserted.
+\end{theorem}
+The all-hopping lower bound uses an off-diagonal witness; its proof is in Appendix~\ref{app:all-hopping-proof}.
+
+\subsection{Fixed graphs, clustering, and thermodynamic limits}
+Let $\Lambda=(X,E)$ be a finite simple graph with $|X|\ge1$, and let
+$\emptyset\ne S\subseteq X$. Here $X$ denotes the vertex set (overriding the standing $X=2(g/\omega)^2\ge2$ and torus assumptions). Use the
+centered charge, zero chemical potential, full fermion Fock space and
+bare compression convention of the model above, with no lower bound on
+$|g|/\omega$ other than $g\ne0$. Let $D_N^\Lambda(S)$ be the supremum
+of $|\langle A\rangle_\emptyset-\langle A\rangle_X|$ over even operators
+$A$ supported on $S$ with $\|A\|\le1$, as in
+Theorem~\ref{thm:cavity-asymptotic}. The subscripts here indicate which
+sites have their oscillator Hamiltonians compressed before exponentiation:
+none or all, respectively. The retained heat operators are extended by zero.
+
+Use $b=\beta\omega$, $r=\ee^{-b}$, $h=2|g/\omega|\sinh b$ and
+$F_N=N^{-1/8}\ee^{-bN+h\sqrt N}$ for $N\ge1$, so $F_N$ is the
+$\varphi_N$ of Theorem~\ref{thm:cavity-asymptotic}. Let $C_1=C_\infty(1)>0$
+be the one-site coefficient of Theorem~\ref{thm:zero-limit}. Write
+$w_{\Lambda,x}=d_{\Lambda,x}=Z_1Z_{\Lambda-x}/Z_\Lambda$ for the cavity
+partition ratio of Definition~\ref{def:cavity-ratio}. It compares the
+partition function with site $x$ decoupled to that with all edges present;
+both are uncut, and $Z_{\Lambda-x}=1$ if $X=\{x\}$. At zero hopping all
+these ratios are one.
+
+\begin{theorem}[Fixed-graph cutoff asymptotics]\label{thm:fg-asymptotic}
+Fix $\Lambda$, $S$, $\beta,\omega>0$, $g\in\mathbb R\setminus\{0\}$ and
+any $t\in\mathbb R$. For every integer $N\ge N_{0,\mathrm{fg}}$,
+\begin{equation}\label{eq:fg-rate}
+ \left|\frac{D_N^\Lambda(S)}{F_N}-C_1\sum_{x\in S}w_{\Lambda,x}\right|
+ \le K_{\mathrm{fg}}N^{-1/16},
+\end{equation}
+with explicit $N_{0,\mathrm{fg}}$ and $K_{\mathrm{fg}}$ in
+\eqref{eq:fg-constants}. In particular, $D_N^\Lambda(S)/F_N$ converges to
+$C_1\sum_{x\in S}w_{\Lambda,x}$. With the graph, support and parameters
+fixed, the expansion is
+\begin{equation}\label{eq:fg-sharp}
+ \frac{D_N^\Lambda(S)}{F_N}
+ = C_1\bigl(1+\mathsf A_1N^{-1/4}\bigr)\sum_{x\in S}w_{\Lambda,x}
+      +o(N^{-1/4}),
+\end{equation}
+where $\mathsf A_1=\sqrt{\mathsf V/(2h)}>0$ and
+$\mathsf V=2r^2(1+r^4)/[(1-r^2)^2(1+r^2)^2]$ as in
+Theorem~\ref{thm:cavity-asymptotic}.
+\end{theorem}
+The fixed-graph result identifies the exact asymptotic coefficient without volume uniformity; its proof is in Appendix~\ref{app:fg-proof}.
+
+For a vertex set $S\subseteq\Lambda$ in a graph $(\Lambda,E)$, define its
+exterior vertex boundary by
+\[
+  \partial S=\{y\in\Lambda\setminus S:\ \{x,y\}\in E\text{ for some }x\in S\}.
+\]
+For nonempty sets $S_1,S_2$, $\operatorname{dist}(S_1,S_2)$ is the least
+number of edges in a graph path from any vertex of $S_1$ to any vertex of $S_2$.
+Paths are taken in the underlying graph, not in a graph of hopping terms
+that have been retained in an expansion.
+
+Each vertex has two fermionic modes, with annihilation operators
+$c_{x,\uparrow},c_{x,\downarrow}$, and one oscillator, with annihilation
+operator $b_x$. The fermion number operators are
+$n_{x,\sigma}=c_{x,\sigma}^*c_{x,\sigma}$. Support on $S$ means belonging to
+the local fermionic algebra tensored with the bounded operators on the
+combined oscillator space of $S$. Even means commuting with fermion parity.
+
+\begin{theorem}[Minimum exterior boundary clustering]
+\label{thm:general-clustering}
+Let $(\Lambda,E)$ be a finite connected graph of maximum degree $\Delta\ge 1$.
+Let $g,t\in\mathbb R$ and $\beta,\omega>0$. Use the grand canonical trace,
+without a chemical potential, for the Hamiltonian
+\[
+  H=H_0+\sum_{e\in E}V_e,\qquad H_0=\sum_{x\in\Lambda}h_x,
+  \qquad h_x=\omega b_x^*b_x+gq_x(b_x+b_x^*),\qquad
+  q_x=n_{x,\uparrow}+n_{x,\downarrow}-1,
+\]
+where $V_{\{x,y\}}=-t\sum_{\sigma=\uparrow,\downarrow}
+(c_{x,\sigma}^*c_{y,\sigma}+c_{y,\sigma}^*c_{x,\sigma})$.
+At each finite cutoff $N\in\{0,1,\ldots\}$, compress $H$ to bare oscillator
+occupations $0,\ldots,N$ at every site before exponentiating it; $N=\infty$
+denotes the full Fock space. Let $O_i$ be bounded even observables supported
+on disjoint nonempty vertex sets $S_i$ ($i=1,2$). If
+\[
+  |t|\le t_*:=\frac{1}{4\beta(256G+1)},\qquad G=2^{3\Delta+2},
+\]
+then for every such $N$,
+\begin{equation}
+  \big|\langle O_1O_2\rangle-\langle O_1\rangle\langle O_2\rangle\big|
+  \le 12\min\{|\partial S_1|,|\partial S_2|\}\,
+       \norm{O_1}\norm{O_2}\,2^{-\operatorname{dist}(S_1,S_2)}.
+\label{eq:gc-bound}
+\end{equation}
+Here the expectation and the operator norms use the respective cutoff space
+and its Gibbs state. An observable supported on the empty set is scalar and
+has zero covariance with every observable.
+\end{theorem}
+The exterior boundary factor measures the local interface, while distance gives the stated geometric decay; the proof is in Appendix~\ref{sec:general-clustering-proof}.
+
+\begin{theorem}[Volume limit and interchange of cutoffs]\label{thm:volume-limit}
+Fix an integer \(d\ge 1\), \(\beta,\omega>0\), \(g,t\in\mathbb R\), and the
+grand-canonical ensemble without chemical potential. Use the onsite and
+bare cutoff conventions of Lemma~\ref{lem:two-time}, with uniform hopping
+\(t\) on simple nearest-neighbour periodic tori of even side. Set
+\[
+ \Delta=2d,\qquad G=2^{3\Delta+2},\qquad
+ t_*=\frac{1}{4\beta(256G+1)},\qquad C_d=24\Delta^2 3^d d!\,4^{d+1}.
+\]
+Assume \(|t|\le t_*\). Fix \(N\in\mathbb Z_{\ge 0}\cup\{\infty\}\) and a
+bounded even observable \(O\) on a fixed finite support
+\(S\subset[-a,a]^d\cap\mathbb Z^d\), where \(a\) is a nonnegative integer.
+Use the same local operator under the lattice embeddings in each volume.
+If \(L'\ge L\ge 8(a+2)\) are even, and \(R=\lfloor L/4\rfloor-a-1\), then
+\begin{equation}\label{eq:thermo-volume-cauchy}
+ |\langle O\rangle_{L,N}-\langle O\rangle_{L',N}|
+ \le C_d|\partial S|\norm{O}\,2^{-R/2}.
+\end{equation}
+Here the ensemble, parameters, cutoff, support, and operator on the two
+tori are held fixed; the constant is uniform in the cutoff, including
+full Fock space. For empty support the difference is zero.
+
+For each such \(N\), the expectations converge along even tori to a
+translation-invariant state \(\omega_N\) on the even quasi-local algebra.
+The clustering estimate of Theorem~\ref{thm:general-clustering} holds in
+\(\omega_N\) with the same constant and lattice distances and boundaries.
+For the cutoff comparison, take a fixed bounded local operator \(O\) in
+the full local algebra, using its bare compression in the finite cutoff
+expectations and in \(\omega_N(O)\). Then
+\[
+ \lim_{N\to\infty}\omega_N(O)=\omega_\infty(O),\qquad
+ \lim_{N\to\infty}\lim_{L\to\infty}\langle O\rangle_{L,N}
+ =\lim_{L\to\infty}\lim_{N\to\infty}\langle O\rangle_{L,N}
+ =\omega_\infty(O),
+\]
+where the volume limits are along even tori. Odd parts of local operators
+have zero expectation by parity; the assertion for general local
+operators is read with that extension of the even states.
+\end{theorem}
+The thermodynamic result controls volume limits at fixed cutoff and interchanges the cutoff and volume limits under its hypotheses; see Appendix~\ref{sec:thermodynamic-proofs}.
+
+\paragraph{Limitations and open questions.} The cutoff rate bounds concern the fixed-support observable supremum, not every individual observable. For nonzero coupling a polynomial-prefactor endpoint upper bound fails at every real hopping. A matching upper bound uniformly in volume at all hopping remains open, including in one dimension; charge-flow methods give explicit larger regions in every dimension, not an optimal window. Theorem~\ref{thm:fg-asymptotic} resolves the exact rescaled limit for each fixed finite simple graph at every real hopping. Volume-uniform exact rescaled asymptotics outside the charge-flow regions remain open, as do a quantitative modulus for the little-o after the leading correction and the next correction term. A quantitative modulus would follow from sufficiently rapid bounds on the corresponding one-site singular-value and localization errors; such one-site bounds remain open. At zero hopping the rescaled supremum has the explicit limit in Theorem~\ref{thm:zero-limit} and the positive leading correction in Theorem~\ref{thm:zero-rate}. The limit on each fixed graph is given by cavity weights; the optimal parameter-specific all-hopping quadratic deficit coefficient remains open. The positive-insertion comparison does not cover the off-diagonal witness. A support-independent cutoff comparison for arbitrary uncentered products is not established, and neither is a uniform positive-hopping cutoff estimate in an additional companion frame. No long-range-order, phase or uniqueness conclusion is claimed. All conclusions concern the stated Gibbs ensembles and explicitly described limits.
+
+\section*{Use of large language models}
+D.R.\ directed the research and is responsible for the final work. Large-language-model agents were used to develop proofs, write auxiliary finite-arithmetic verification and replay scripts, audit citations, and draft and edit the manuscript. Inputs included the research questions, mathematical hypotheses, working drafts, and auxiliary verification artifacts. Model agreement was not used as proof, and no independent human rederivation of every argument is claimed. No AI tool is an author. The proofs are presented in full in the text and appendices and do not rely on finite-truncation or numerical outputs.
+
+\section*{Statements and Declarations}
+\paragraph{Funding.}
+This work was supported by SuperMatics Inc., which employs the author and provided computing resources; no external grant was received.
+\paragraph{Competing interests.}
+The author is a founder of SuperMatics Inc., which develops software and computational intelligence for superconductivity and materials research.
+\paragraph{Data availability.}
+No experimental data were generated. Auxiliary finite-arithmetic checks and finite-cutoff numerical outputs are not inputs to the analytic proofs and are not included with this submission.
+\paragraph{Code availability.}
+The manuscript \TeX{} sources accompany this submission. Auxiliary Python replay, matrix-check, and finite-cutoff observation scripts are not included with this submission.
+\paragraph{Author contribution.}
+Davis Rens directed the research and is responsible for the final work. The Use of large language models section discloses the substantive use of LLM-based agents.
+\paragraph{Use of AI.}
+The Use of large language models section describes the substantive use of these tools and the author's responsibility for the manuscript.
+
+\appendix
+\renewcommand{\thesection}{\HolsteinAppendixLabel{\value{section}}}
+
+
+\section{A fixed-volume bridge and the transformed cutoff}\label{app:bridge-lf}
+Let $\lambda=g/\omega$, $U=2g^2/\omega$, and $\mathcal U=\prod_x\exp[\lambda q_x(b_x^*-b_x)]$. The Weyl relation gives, with $v=|\Lambda|$,
+\[
+ \mathcal U H\mathcal U^*+Uv/2=H_0+T_{\rm LF},\quad
+ H_0=\sum_x\left(\omega b_x^*b_x+\tfrac U2(1-q_x^2)\right).
+\]
+Conjugating an edge hopping term gives norm at most $2|t|$, since each of the two spin hopping terms has norm $|t|$. The oscillator-linear perturbation is infinitesimally number-operator bounded; the Weyl transform preserves the number-operator domain, so the identity extends from finite-particle vectors by self-adjointness. The LF cutoff compresses $H_0+T_{\rm LF}$, not $H$.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:bridge}]
+Let $E(s)=\ee^{-sH_0}$. Bounded perturbation theory expresses both kernels as trace-norm convergent sums of time-ordered products of $W$ and factors $E(s_j)$, with $\sum_j s_j=\beta$. In the truncated product replace each heat factor by $P_NE(s_j)$; these projections commute with $E(s_j)$. Compare corresponding products one heat factor at a time. Schatten Hölder bounds a replacement at gap $s_j>0$ by $T\norm W^m a^{s_j/\beta}$; zero gaps follow by continuity. In an order-$m$ simplex, a gap fraction $u=s_j/\beta$ has density $m(1-u)^{m-1}$ for $m\ge1$, so the mean of $a^u$ is at most $m/\log(1/a)$. There are $m+1$ gaps, and summing the ordered integrals gives $\sum_{m\ge1}m(m+1)x^m/m!=\ee^x(x^2+2x)$. The term without $W$ contributes $Ta$. For unnormalized kernels $A_N,A$ and $Z=\Tr A$, positivity yields $\norm{A_N/\Tr A_N-A/Z}_1\le2\norm{A_N-A}_1/Z$ by inserting $A_N/Z$. Trace duality then proves convergence of bounded-observable expectations.
+\end{proof}
+
+
+
+Appendix~\ref{sec:local-modulus} gives bare-cutoff estimates in every dimension and
+for every real $g$, including a sharp two-sided estimate on an explicit
+hopping region, its volume-uniform cavity-weight asymptotics and a
+quantitative zero-hopping limit. Appendix~\ref{sec:cavity-weights} establishes
+the general cavity-weight bounds and their cutoff comparison consequences.
+Appendix~\ref{sec:all-hopping-fg} then develops the all-hopping bounds and,
+in Appendix~\ref{sec:fg-asymptotic} (Theorem~\ref{thm:fg-asymptotic}),
+gives the exact cavity-weight asymptotics and an explicit leading-order
+rate at arbitrary hopping on any fixed finite simple graph.
+
+\input{local-modulus-R24.tex}
+\input{cavity-weights-R22.tex}
+\input{all-hopping-R22.tex}
+\input{fixed-graph-R22.tex}
+\input{products-R2.tex}
+\input{clustering-R2.tex}
+
+\section{Obstructions and open questions}\label{sec:obstructions}
+A global comparison can fail to be useful even when local marginals converge. At zero hopping and $g/\omega=1$, the oscillator ground state in the vacuum-electron sector is a coherent state. Its one-site retained probability is $p=\ee^{-1}\sum_{j=0}^{N}1/j!<1$; for $v$ sites the pure-state trace distance from its normalized product projection is $2\sqrt{1-p^v}\to2$ at fixed $N$. This does not contradict a local theorem.
+
+\begin{proposition}[Obstruction to a generic absolute source sum]\label{prop:obstruction}
+There are finite commuting spin systems with a single onsite swap and a norm-one source on $k+1$ sites for which the absolute normalized connected-source sum is at least $|\varepsilon|\theta^r(1+q^2)^{k/2}/\sqrt3$, where $r\ge1$ and $q,\theta\in(0,1)$ are fixed. This is not a counterexample to the Holstein local bound.
+\end{proposition}
+\begin{proof}
+Take a path from $y$ to $x_0$ of length $r$ and $k$ disjoint edges $(x_i,z_i)$. Use Ising spins, product reference means zero except $\mathbb E z_i=m\in(0,1)$, and interaction $-h s_vs_w$ on the displayed edges. Set $\theta=\tanh(\beta h)$ and $q=m\theta$, and change the mean at $y$ from zero to $\varepsilon$, where $|\varepsilon|\le1$. For $B=s_{x_0}f(s_{x_1},\ldots,s_{x_k})$ with $f$ a sign function, define the Fourier coefficients
+\[
+ \widehat f(A)=2^{-k}\sum_{s\in\{-1,1\}^k}f(s)\chi_A(s),
+ \qquad \chi_A(s)=\prod_{i\in A}s_i.
+\]
+Exact normalization gives $x_0$ mean $\varepsilon\theta^r$ and each $x_i$ mean $q$, independently across the disconnected components. Thus the difference of normalized expectations is
+\[
+ \Delta_y\langle B\rangle
+ =\varepsilon\theta^r\sum_{A\subseteq[k]}q^{|A|}\widehat f(A).
+\]
+This is the normalized marked-source expansion: the common source mark joins $x_0$ and all $x_i$, the path joins the defect at $y$ to that mark, and the selected spectator edges are indexed by $A$. Its terms after exact denominator cancellation are precisely $\varepsilon\theta^r q^{|A|}\widehat f(A)$. In contrast, the signed physical response obeys $|\Delta_y\langle B\rangle|\le|\varepsilon|\theta^r$ because $|f|\le1$.
+
+Choose independent random signs $a_A$ and put $P_a(s)=\sum_Aa_Aq^{|A|}\chi_A(s)$. Then $\mathbb E_aP_a^2=(1+q^2)^k$ and $\mathbb E_aP_a^4\le3(\mathbb E_aP_a^2)^2$. Hölder interpolation gives $\mathbb E_a|P_a|\ge(1+q^2)^{k/2}/\sqrt3$. Some choice of signs has the same lower bound after averaging over $s$. Setting $f=\operatorname{sign}P_a$, with $\operatorname{sign}0=1$, gives the duality
+\[
+ \sum_A q^{|A|}|\widehat f(A)|
+ \ge\sum_Aa_Aq^{|A|}\widehat f(A)
+ =2^{-k}\sum_s|P_a(s)|
+ \ge \frac{(1+q^2)^{k/2}}{\sqrt3}.
+\]
+Consequently the termwise absolute sum grows exponentially in $k$, while the signed physical response remains bounded by $|\varepsilon|\theta^r$. Cancellations are essential for this expansion; the example is not a counterexample to a model-specific bound.
+\end{proof}
+
+\paragraph{A relative-density obstruction.}
+Let $\rho$ be the faithful single-site full Gibbs density and $\sigma_N$ its zero-extended bare-cutoff density, with $Q_N=I-P_N$. Even though $\|\rho-\sigma_N\|_1\to0$, any bounded $D_N$ satisfying $\sigma_N-\rho=\rho^{1/2}D_N\rho^{1/2}$ obeys $\|D_N\|\ge1$. Indeed, for a unit vector $\phi\in Q_N\mathcal H$, faithfulness gives $\psi=\rho^{1/2}\phi/\|\rho^{1/2}\phi\|$, and the cutoff support gives $\langle\psi,D_N\psi\rangle=-1$. Hence the relative defect cannot be bounded by a cutoff-independent constant times the vanishing trace distance. This blocks that bounded-defect argument, not every possible trace-norm response method.
+
+\input{machinery-R11.tex}
+\input{products-proof-R11.tex}
+\input{clustering-proof-R2.tex}
+\input{general-clustering-proof-R2.tex}
+\input{thermodynamic-proof-R2.tex}
+\input{local-modulus-proof-R11.tex}
+\input{exp-modulus-proof-R10.tex}
+\input{two-sided-proof-R11.tex}
+\input{exact-rate-proof-R12.tex}
+\input{components-proof-R16.tex}
+\input{onsite-construction-R13.tex}
+\input{path-volume-proof-R12.tex}
+\input{zero-order-proof-R23.tex}
+\input{zero-rate-proof-R23.tex}
+\input{cavity-asymptotic-proof-R22.tex}
+\input{cavity-weights-proof-R22.tex}
+\input{fixed-graph-proof-R22.tex}
+\input{all-sharp-proof-R12.tex}
+\input{appendix-R2.tex}
+\input{analysis-R3.tex}
+\begingroup\raggedright
+\bibliographystyle{plain}
+\bibliography{refs-R6}
+\endgroup
+\end{document}

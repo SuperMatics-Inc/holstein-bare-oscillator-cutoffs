@@ -1,0 +1,72 @@
+\section{Weakly biased products and clustering}\label{sec:clustering}
+
+\begin{theorem}\label{thm:biased}
+In the original-frame grand-canonical model above, take a finite simple even
+$d$-torus with $d\ge2$, $\beta,\omega>0$, real $g,t$ and $X=2(g/\omega)^2\ge2$.
+Fix a bare Galerkin cutoff $N\ge0$ and a set $S$ of $k\ge1$ distinct sites.
+Let $B=\prod_{x\in S}A_x$, where each $A_x$ is a bounded, even onsite operator,
+not necessarily self-adjoint. Suppose that, for all $x\in S$,
+\begin{equation}\label{eq:bias-hypothesis}
+ \abs{\Tr(\rho_x A_x)}\le \frac{\norm{A_x}}{64},\qquad
+ \abs{\Tr(\sigma_{x,N}A_x)}\le \frac{\norm{A_x}}{64}.
+\end{equation}
+The two means need not agree. If $|t|\le t_3$, then
+\[
+ \abs{\langle B\rangle_N-\langle B\rangle}
+ \le \frac{65536}{15}\norm B\,r_N.
+\]
+The constant does not depend on $N$, the torus, $d$ or $k$. The factors may
+vary with $N$; in particular, the difference tends to zero along sequences
+for which \eqref{eq:bias-hypothesis} holds and the product norms stay bounded.
+\end{theorem}
+
+
+The weak-bias condition contains the simultaneously centered class of
+Theorem~\ref{thm:centered}, including the spin-antisymmetric factors of
+Theorem~\ref{thm:products}. It also allows genuinely different means. To see
+this, let $q_x=n_{x\uparrow}+n_{x\downarrow}-1$. The two sectors $q_x=\pm1$
+have equal scalar terms, and their oscillator Hamiltonians are exchanged
+by oscillator parity $b_x\mapsto-b_x$, which commutes with $p_{N,x}$.
+Their full and compressed onsite heat traces are therefore equal; the
+$q_x=0$ sectors contribute zero to the trace with $q_x$. Both onsite means
+of $q_x$ vanish. For real $0<|c|\le1/64$, the even factor $q_x+c\mathbf1$
+has both means $c$ and norm $1+|c|$, and satisfies
+\eqref{eq:bias-hypothesis}. For unequal means take $A_x=q_x+p_{N,x}/128$.
+The commuting factors have joint eigenvalues giving $\norm{A_x}=129/128$.
+Writing $\mu_N=\Tr(\rho_xp_{N,x})$, faithfulness and the nonzero range and
+complement of $p_{N,x}$ give $0<\mu_N<1$. The means are respectively
+$\mu_N/128$ and $1/128$, both at most $\norm{A_x}/64$. They are different,
+so this factor cannot be written as a scalar plus a simultaneously
+centered factor.
+
+\begin{theorem}\label{thm:clustering}
+Use the same original-frame model and parameter restrictions as in
+Theorem~\ref{thm:biased}. Let $\langle\cdot\rangle_*$ denote either the full
+Gibbs expectation or the bare cutoff expectation at any $N\ge0$, and let
+$\tau_x$ be the corresponding onsite reference density ($\rho_x$ or
+$\sigma_{x,N}$). Let $S_1,S_2$ be nonempty disjoint site sets, with graph
+distance $D=\operatorname{dist}_\Lambda(S_1,S_2)$, and set
+$B_i=\prod_{x\in S_i} A_x$ with bounded, even onsite factors. Assume
+$\abs{\Tr(\tau_x A_x)}\le\norm{A_x}/64$ on $S_1\cup S_2$. If $|t|\le t_6$,
+then the equal-time correlation satisfies
+\[
+ \abs{\langle B_1B_2\rangle_*-
+           \langle B_1\rangle_*\langle B_2\rangle_*}
+ \le 10000\norm{B_1}\norm{B_2}\,2^{-D}.
+\]
+The constant is independent of cutoff, torus, dimension and support
+sizes. Only the means in the chosen ensemble are constrained; the factors
+may depend on $N$. For fixed model parameters, a fixed choice of ensemble
+(full or cutoff, with $N$ fixed in the cutoff case), and fixed local
+operators $A_x$ on fixed finite lattice supports $S_1,S_2$, the connected
+correlation converges along tori whose periods all tend to infinity.
+More generally, for fixed supports the estimate passes to any existing
+limit under the uniform hypotheses, using uniform bounds on the product
+norms if the operators vary. This does not assert convergence for
+arbitrarily $N$-dependent operators along growing tori.
+\end{theorem}
+
+
+The cutoff comparison above does not cover arbitrary uncentered products.
+Theorem~\ref{thm:general-clustering} gives minimum-boundary clustering
+for general bounded even observables, without weak-bias assumptions.

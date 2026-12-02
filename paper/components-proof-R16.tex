@@ -1,0 +1,703 @@
+\section{Proof of the square-root correction}\label{sec:cmp-proof}
+
+This section proves the two-sided bound and the region statement of
+Theorem~\ref{thm:sqrt-correction} for $g\ne0$; the zero-coupling identity is
+proved with the statement and is not used. Lemma~\ref{lem:onsite-construction}
+supplies the finite-volume operators, their trace estimates and the Dyson
+expansion, Lemma~\ref{lem:rank-two-path} the one-site gain, and
+Theorem~\ref{thm:all-hopping} the lower bound. Everything else is proved here.
+Lemma~\ref{lem:cmp-resolved} is also the input of
+Appendix~\ref{app:cmp-two-copy-window}.
+
+\subsection*{Conventions}
+Fix $\beta,\omega>0$, $g\ne0$ and $t\in\mathbb R$, and use the notation of
+Theorem~\ref{thm:sqrt-correction}; thus $h=2|\alpha|\sinh b>0$ and $u=\beta|t|$.
+The one-oscillator operators $h_{gq}$, $q\in\{-1,0,1\}$, are the $h_\kappa$ of
+Lemma~\ref{lem:onsite-construction} with $\kappa=gq$ (called $h_q$ in
+Lemma~\ref{lem:rank-two-path}); they are not the number $h$. Put
+\[
+ \varepsilon_N=W_{\rm b}N^{-1/8}\ee^{-bN+h\sqrt N},\quad
+ \xi=\ee^{4\Delta u},\quad
+ \zeta=\ee^{8u}-1,\quad
+ \varpi=\xi\zeta,\quad
+ A_\Delta=\Bigl(\frac{\Delta-1}{\Delta-2}\Bigr)^{\Delta}\ (\Delta\ge3),
+\]
+so that $q_{\rm new}=B_\Delta\varpi$ and $q_{\rm par}=q_{\rm new}/2=B_\Delta\xi\zeta/2$. The function $F_\Delta$ is
+that of Theorem~\ref{thm:sqrt-correction}: $F_2(q)=(1+q)(1-q)^{-3}$ and $F_\Delta(q)=A_\Delta(1-q)^{-1}$ for $\Delta\ge3$.
+
+Let $(X,E)$ be a finite simple graph with at most $\Delta\ge2$ edges at every
+vertex. Every allowed finite volume is of this form with $\Delta=2d$, and
+nothing else about it is used. Let $\mathfrak f=\mathbb C^{X\times\{\uparrow,\downarrow\}}$
+with basis $e_{y\sigma}$, $\mathfrak F(\mathfrak f)$ its fermionic Fock space,
+$c_{y\sigma}=c(e_{y\sigma})$, $\pi=(-1)^{\mathsf F}$ the fermion parity, and
+$\mathcal B=(\ell^2)^{\otimes X}$ with oscillators $\mathfrak a_y$,
+$\mathfrak n_y=\mathfrak a_y^*\mathfrak a_y$. Then $\mathcal H=\mathcal B\otimes\mathfrak F(\mathfrak f)$,
+and an operator is \emph{even} if it commutes with $\pi$. For $Y\subset X$ let
+$\mathfrak A_Y$ be the bounded operators $\sum_mB_m\,m$ (finite sums) with $B_m$ bounded
+on $(\ell^2)^{\otimes Y}$ and $m$ monomials in $c_{y\sigma},c_{y\sigma}^*$, $y\in Y$;
+$\mathfrak A_Y^{\rm ev}$ is its even part. A bounded even observable supported on $S$ is an
+element of $\mathfrak A_S^{\rm ev}$. With $q_y=\sum_\sigma c^*_{y\sigma}c_{y\sigma}-1$ put
+\[
+ \mathfrak h_y=\omega\mathfrak n_y+gq_y(\mathfrak a_y+\mathfrak a_y^*),\qquad
+ V_e=-t\sum_\sigma(c^*_{x\sigma}c_{y\sigma}+c^*_{y\sigma}c_{x\sigma})
+ \ (e=\{x,y\}),\qquad V_F=\sum_{e\in F}V_e .
+\]
+Since $T=c^*_{x\sigma}c_{y\sigma}+c^*_{y\sigma}c_{x\sigma}$ satisfies
+$T^2=(n_{x\sigma}-n_{y\sigma})^2\le1$, we have $\|V_e\|\le2|t|$.
+
+Let $N\ge0$, $p_y=\mathbf 1_{\{\mathfrak n_y\le N\}}$ and, for $U\subset X$,
+$P_U=\prod_{y\in U}p_y$, $\mathcal H_U=P_U\mathcal H$. The operator $V_F$ involves only
+fermions, so it commutes with every $P_U$. Let $B_U$ be the operator of
+Lemma~\ref{lem:onsite-construction}(vi) with $\Gamma=X$, $\mathcal K=\mathfrak F(\mathfrak f)$, the
+commuting charges $q_y$, $\mathcal V=0$ and cutoff $N$ at the sites of $U$, and let
+$H_U=B_U+V_E$ (the operator $H_U$ of that lemma for $\mathcal V=V_E$). By
+Lemma~\ref{lem:onsite-construction}(vi)(a),(b), $H_U=P_UHP_U$ on finite vectors, $H_U$
+is self-adjoint with compact resolvent, and $\ee^{-\beta'H_U}$ is trace class for every
+$\beta'>0$. Put $Z_U=\Tr\ee^{-\beta H_U}$, extend $\ee^{-\beta H_U}$ by zero to
+$\mathcal H_U^\perp$, and
+\[
+ \langle A\rangle_U=Z_U^{-1}\Tr[A\ee^{-\beta H_U}] .
+\]
+Then $U=\emptyset$ is the full Gibbs state and $U=X$ the cutoff state; compressing $A$ by $P_X$
+changes nothing since $\ee^{-\beta H_X}=P_X\ee^{-\beta H_X}P_X$. So in a fixed finite volume
+$D_N(S)=\sup|\langle A\rangle_\emptyset-\langle A\rangle_X|$ over $A\in\mathfrak A_S^{\rm ev}$,
+$\|A\|\le1$.
+
+By the construction in Lemma~\ref{lem:onsite-construction}(vi) the fermion space splits into the
+occupation eigenspaces $\vec\eta\in\{0,1\}^{X\times\{\uparrow,\downarrow\}}$, on which $B_U$ is
+the tensor sum over $y$ of $P_Nh_{gq(\eta_y)}P_N$ ($y\in U$) or $h_{gq(\eta_y)}$ ($y\notin U$),
+$q(\eta)=\eta_\uparrow+\eta_\downarrow-1$. Hence
+\begin{equation}\label{eq:cmp-ons}
+ \Tr\ee^{-\beta B_U}=\prod_{y\in X}z_y^U,\qquad
+ z_y^U=\sum_{\eta\in\{0,1\}^2}\Tr\ee^{-\beta P_Nh_{gq(\eta)}P_N}\ (y\in U),\quad
+ z_y^U=\sum_\eta\Tr\ee^{-\beta h_{gq(\eta)}}\ (y\notin U),
+\end{equation}
+and the same holds for every vertex subset in place of $X$ (also for several copies, below). Since
+$\langle0|h_{gq}|0\rangle=0$, Peierls' inequality gives $\Tr\ee^{-\beta P_Nh_{gq}P_N}\ge1$, so
+\begin{equation}\label{eq:cmp-zcut}
+ z_{\rm cut}:=z_y^U\ (y\in U)\ \ge4 .
+\end{equation}
+For $Y\subset X$ put $Z_{\rm ons}(Y;U)=\prod_{y\in Y}z_y^U$.
+
+\subsection*{Duhamel words}
+\begin{lemma}[Duhamel words]\label{lem:cmp-words}
+Let $B$ be self-adjoint and bounded below with $\Tr\ee^{-\tau B}<\infty$ for all $\tau>0$. Let
+$\mathcal L$ be a finite set with an involution $\lambda\mapsto\lambda^\dagger$ and let
+$\Lambda_\lambda$ be contractions with $\Lambda_{\lambda^\dagger}=\Lambda_\lambda^*$. For a word
+$w=(\lambda_1,\dots,\lambda_m)$ in $\mathcal L$ put $T_\emptyset=\ee^{-\beta B}$ and
+\[
+ T_w=t^m\int\ee^{-s_0B}\Lambda_{\lambda_1}\ee^{-s_1B}\cdots
+ \Lambda_{\lambda_m}\ee^{-s_mB}\,ds_1\cdots ds_m,\qquad
+ s_j\ge0,\ s_0+\dots+s_m=\beta .
+\]
+Then $\|T_w\|_1\le\dfrac{(\beta|t|)^m}{m!}\Tr\ee^{-\beta B}$. For every $\Xi\subset\mathcal L$ with
+$\Xi^\dagger=\Xi$ and $\mathsf V_\Xi=-t\sum_{\lambda\in\Xi}\Lambda_\lambda$,
+\[
+ \ee^{-\beta(B+\mathsf V_\Xi)}=\sum_{m\ge0}\sum_{w\in\Xi^m}T_w,
+\]
+absolutely convergent in trace norm.
+\end{lemma}
+\begin{proof}
+For $\tau>0$ and $p\ge1$, $\ee^{-\tau B}\in\mathcal S_p$ with $\|\ee^{-\tau B}\|_p=(\Tr\ee^{-p\tau B})^{1/p}$,
+and $\tau\mapsto\ee^{-\tau B}\in\mathcal S_p$ is continuous on $(0,\infty)$ (dominated convergence in the
+eigenvalue sum). If all $s_j>0$, H\"older's inequality with exponents $p_j=\beta/s_j$ gives
+\[
+ \bigl\|\ee^{-s_0B}\Lambda_{\lambda_1}\cdots\ee^{-s_mB}\bigr\|_1\le\prod_j\|\ee^{-s_jB}\|_{\beta/s_j}=\Tr\ee^{-\beta B}.
+\]
+The integrand, a product of $m+1$ factors continuous in $\mathcal S_{m+1}$ and of contractions, is
+continuous into $\mathcal S_1$ on the open simplex, which has volume $\beta^m/m!$ and a null boundary.
+This is the first claim.
+
+By Lemma~\ref{lem:onsite-construction}(iv)(a) with $V=\mathsf V_\Xi$,
+$\ee^{-\beta(B+\mathsf V_\Xi)}=\sum_m(-1)^mT_m(\beta;B,\mathsf V_\Xi)$ in operator norm, where
+\[
+ (-1)^mT_m=\int_{\Sigma_m(\beta)}\ee^{-\tau_mB}(-\mathsf V_\Xi)\ee^{-\tau_{m-1}B}\cdots(-\mathsf V_\Xi)\ee^{-\tau_0B}\,d\tau_1\cdots d\tau_m,
+ \qquad-\mathsf V_\Xi=t\sum_{\lambda\in\Xi}\Lambda_\lambda .
+\]
+Expand each of the $m$ factors $-\mathsf V_\Xi$ separately and let $\lambda_k$ be the letter chosen in the $k$th
+factor from the left. This gives
+\[
+ \sum_{w\in\Xi^m}t^m\int\ee^{-\tau_mB}\Lambda_{\lambda_1}
+ \ee^{-\tau_{m-1}B}\cdots\Lambda_{\lambda_m}\ee^{-\tau_0B}\,d\tau.
+\]
+Substitute $s_j=\tau_{m-j}$, $0\le j\le m$. The exponentials become $\ee^{-s_0B}\Lambda_{\lambda_1}\ee^{-s_1B}\cdots\Lambda_{\lambda_m}\ee^{-s_mB}$
+with $s_0+\dots+s_m=\beta$, and the map
+$(\tau_1,\dots,\tau_m)\mapsto(s_1,\dots,s_m)=(\tau_{m-1},\dots,\tau_1,\beta-\sum_i\tau_i)$ is affine of determinant
+modulus one and carries $\Sigma_m(\beta)$ onto $\{s_j\ge0,\ \sum_{j\ge1}s_j\le\beta\}$. Hence the
+integral over $\Sigma_m(\beta)$ of the $w$-term is exactly $T_w$, and $(-1)^mT_m=\sum_{w\in\Xi^m}T_w$. Since
+$\sum_m|\Xi|^m(\beta|t|)^m/m!<\infty$, the series converges in trace norm, and the two limits agree.
+\end{proof}
+
+\subsection*{Two copies, exchange, rotations}
+Let $\mathcal D=\mathcal B\otimes\mathcal B\otimes\mathfrak F(\mathfrak f\oplus\mathfrak f)$, with oscillators
+$\mathfrak a^{(i)}_y$ on the $y$th site of the $i$th factor $\mathcal B$, basis $e^{(i)}_{y\sigma}$ of
+$\mathfrak f\oplus\mathfrak f$, and $c^{(i)}_{y\sigma}=c(e^{(i)}_{y\sigma})$, $i\in\{1,2\}$, $\bar1=2$, $\bar2=1$.
+
+\begin{lemma}[Two copies]\label{lem:cmp-copies}
+\begin{enumerate}
+\item[(a)] There is a unitary $\Theta:\mathcal H\otimes\mathcal H\to\mathcal D$ with
+$\Theta(\mathfrak a_y\otimes1)\Theta^{-1}=\mathfrak a_y^{(1)}$, $\Theta(1\otimes\mathfrak a_y)\Theta^{-1}=\mathfrak a_y^{(2)}$,
+$\Theta(c_{y\sigma}\otimes1)\Theta^{-1}=c^{(1)}_{y\sigma}$ and $\Theta(\pi\otimes c_{y\sigma})\Theta^{-1}=c^{(2)}_{y\sigma}$.
+For an even operator $O$ on $\mathcal H$ put $O^{(1)}=\Theta(O\otimes1)\Theta^{-1}$ and
+$O^{(2)}=\Theta(1\otimes O)\Theta^{-1}$. If $O=\sum_mB_mm$ with even monomials $m$, then
+$O^{(i)}=\sum_mB_m^{(i)}m^{(i)}$, the superscript replacing every $\mathfrak a_y,c_{y\sigma}$ by
+$\mathfrak a^{(i)}_y,c^{(i)}_{y\sigma}$. For even trace-class $O,O'$,
+$O^{(1)}O'^{(2)}=\Theta(O\otimes O')\Theta^{-1}$, hence $\Tr[O^{(1)}O'^{(2)}]=\Tr O\,\Tr O'$ and
+$\|O^{(1)}O'^{(2)}\|_1=\|O\|_1\|O'\|_1$.
+\item[(b)] For $Y\subset X$ let $R_Y=J_Y\otimes\Gamma(\mathsf T_Y)$, where $J_Y$ exchanges the oscillator
+factors $(y,1)$ and $(y,2)$ for $y\in Y$ and $\mathsf T_Y$ exchanges $e^{(1)}_{y\sigma}$ and
+$e^{(2)}_{y\sigma}$ for $y\in Y$ and fixes the other basis vectors. Then $R_Y$ is a unitary involution,
+$R_Y\mathfrak a_y^{(i)}R_Y^{-1}=\mathfrak a_y^{(\bar i)}$ and $R_Yc^{(i)}_{y\sigma}R_Y^{-1}=c^{(\bar i)}_{y\sigma}$
+for $y\in Y$, and all generators at sites outside $Y$ are fixed. Consequently $R_Y$ relabels copies inside
+any expression built from the generators, and $R_YO^{(1)}R_Y^{-1}=O^{(2)}$, $R_YO^{(2)}R_Y^{-1}=O^{(1)}$ for
+$O\in\mathfrak A_Y^{\rm ev}$.
+\item[(c)] For $Y\subset X$ and $Y^c=X\setminus Y$ there are unitaries $\mathcal D\cong\mathbb D_Y\otimes\mathbb D_{Y^c}$
+and $\mathcal H\cong\mathbb K_Y\otimes\mathbb K_{Y^c}$ (the oscillators and Fock spaces of the modes at $Y$ and
+$Y^c$) under which every even operator generated by the modes at $Y$ becomes $\tilde O\otimes1$ and every even
+operator generated by the modes at $Y^c$ becomes $1\otimes\tilde O'$. In particular such operators commute,
+exponentials of sums factor, and $\|\tilde O\otimes\tilde O'\|_1=\|\tilde O\|_1\|\tilde O'\|_1$.
+\item[(d)] For $\theta\in\mathbb R^{X\times\{\uparrow,\downarrow\}}$ let
+$\phi(\theta)=\exp\bigl(\mathrm i\sum_{y,\sigma}\theta_{y\sigma}c^*_{y\sigma}c_{y\sigma}\bigr)$, an even unitary on
+$\mathcal H$ commuting with every $\mathfrak a_y$, $P_U$ and $B_U$, and put $\phi^{(j)}(\theta)=\phi(\theta)^{(j)}$.
+Then $\phi^{(j)}(\theta)$ commutes with $P_U^{(1)}P_W^{(2)}$, with $B_U^{(1)}+B_W^{(2)}$ and with $O^{(\bar j)}$
+for every bounded even $O$;
+$\phi^{(j)}(\theta)c^{(j)}_{y\sigma}\phi^{(j)}(\theta)^{-1}=\ee^{-\mathrm i\theta_{y\sigma}}c^{(j)}_{y\sigma}$ and
+$\phi^{(j)}(\theta)c^{(\bar j)}_{y\sigma}\phi^{(j)}(\theta)^{-1}=c^{(\bar j)}_{y\sigma}$; and
+$\phi^{(j)}(\theta)O^{(j)}\phi^{(j)}(\theta)^{-1}=(\phi(\theta)O\phi(\theta)^{-1})^{(j)}$ for even $O$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Take $\Theta=\mathrm{id}\otimes\theta$ after reordering factors, where
+$\theta:\mathfrak F(\mathfrak f)\otimes\mathfrak F(\mathfrak f)\to\mathfrak F(\mathfrak f\oplus\mathfrak f)$ is the standard unitary of the
+exponential law, $\theta(c(\xi)\otimes1)\theta^{-1}=c(\xi\oplus0)$, $\theta(\pi\otimes c(\xi))\theta^{-1}=c(0\oplus\xi)$.
+For an even monomial $m=c^\#_1\cdots c^\#_{2k}$ we have $1\otimes m=\prod_j(\pi\otimes c^\#_j)$ because
+$\pi^2=1$, which gives the formula for $O^{(2)}$; the case $i=1$ is immediate. The rest concerns $O\otimes O'$.
+
+(b) $\Gamma(\mathsf T_Y)c(\xi)\Gamma(\mathsf T_Y)^{-1}=c(\mathsf T_Y\xi)$, and $J_Y$ exchanges the two oscillator
+factors at each $y\in Y$, so $J_YB^{(1)}J_Y^{-1}=B^{(2)}$ for bounded $B$ on $(\ell^2)^{\otimes Y}$. The identities
+for generators, and then for $O=\sum B_mm$, follow from (a).
+
+(c) This is the exponential law $\mathfrak F(\mathfrak g_1\oplus\mathfrak g_2)\cong\mathfrak F(\mathfrak g_1)\otimes\mathfrak F(\mathfrak g_2)$,
+$c(\xi_1\oplus0)\mapsto c(\xi_1)\otimes1$, $c(0\oplus\xi_2)\mapsto\pi\otimes c(\xi_2)$, together with the product
+structure of the oscillator factors; an even product of operators $\pi\otimes c$ equals $1\otimes$(the product of
+the $c$).
+
+(d) $\phi(\theta)$ is a function of the occupation numbers, so it commutes with the oscillators, with $P_U$ and
+with $B_U$ (which is diagonal in the occupation eigenspaces, Lemma~\ref{lem:onsite-construction}(vi)), and it
+commutes with $\pi$. Now $\phi^{(1)}=\Theta(\phi\otimes1)\Theta^{-1}$ and $\phi^{(2)}=\Theta(1\otimes\phi)\Theta^{-1}$; by
+(a), conjugating $c^{(1)}=\Theta(c\otimes1)\Theta^{-1}$ by $\phi^{(1)}$ gives $\Theta(\phi c\phi^{-1}\otimes1)\Theta^{-1}
+=\ee^{-\mathrm i\theta}c^{(1)}$, and conjugating $c^{(2)}=\Theta(\pi\otimes c)\Theta^{-1}$ by $\phi^{(1)}$ gives
+$\Theta(\phi\pi\phi^{-1}\otimes c)\Theta^{-1}=c^{(2)}$. The case of $\phi^{(2)}$ is symmetric
+($\phi^{(2)}c^{(2)}\phi^{(2)-1}=\Theta(\pi\otimes\phi c\phi^{-1})\Theta^{-1}$), and the remaining claims follow from the
+tensor structure in (a).
+\end{proof}
+
+\subsection*{Clusters, parity and counting}
+A \emph{cluster} is a pair $\varkappa=(V,C)$ where $C\subset E$ is a nonempty connected set of edges and $V$ its
+set of endpoints, or $C=\emptyset$ and $V=\{v\}$ for a vertex $v$. Write $v=|V|$ and $n=|C|$; then $v\le n+1$. Let
+$E^{\rm out}_\varkappa$ be the set of edges with both endpoints outside $V$; every other edge meets $V$. The number
+$L(\varkappa)$ of edges meeting $V$ satisfies
+\begin{equation}\label{eq:cmp-edges}
+ L(\varkappa)\le\Delta v-n,
+\end{equation}
+since the degree sum over $V$ is at most $\Delta v$ and counts each of the at least $n$ edges inside $V$ twice. For $x\in X$ and
+$S\subset X$ let $\mathcal C(x,S)$ be the set of clusters with $x\in V$ and $V\cap S\ne\emptyset$.
+
+For a cluster put $\partial:\{0,1\}^C\to\{0,1\}^V$, $(\partial\nu)(z)=\sum_{e\in\nu,\,e\ni z}1\pmod2$, where $\nu\subset C$ is
+identified with its indicator, and $Z(C)=\ker\partial$ (the cycle space of $(V,C)$).
+
+\begin{lemma}[Parity]\label{lem:cmp-parity}
+Let $\varkappa=(V,C)$ be a cluster.
+\begin{enumerate}
+\item[(a)] The image of $\partial$ is the set of even-weight vectors of $\{0,1\}^V$, so $|Z(C)|=2^{n-v+1}$, and every
+nonempty fibre of $\partial$ is a coset of $Z(C)$ of that size.
+\item[(b)] No bridge of $(V,C)$ belongs to an element of $Z(C)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Each edge contributes weight $2$, so $\operatorname{im}\partial$ consists of even-weight vectors. For $y,y'\in V$ the
+set of edges of a path in $C$ from $y$ to $y'$ has boundary $e_y+e_{y'}$, and these vectors span the even-weight
+vectors, of dimension $v-1$ (also for $v=1$, $n=0$). So $\operatorname{rank}\partial=v-1$ and $|\ker\partial|=2^{n-v+1}$.
+(b) If $e$ is a bridge, removing it splits $V=V_1\sqcup V_2$ with $e$ the only edge between them. For $\nu\in Z(C)$ summing the
+equations $(\partial\nu)(z)=0$ over $z\in V_1$ counts every edge of $\nu$ inside $V_1$ twice and $e$ once if $e\in\nu$,
+so $[e\in\nu]\equiv0$.
+\end{proof}
+
+\begin{lemma}[Rooted sums]\label{lem:cmp-count}
+Let $y\in X$ and let $\mu(\varkappa)=2^{1-v}\xi^v\zeta^n$ for a cluster $\varkappa$ with $v=|V|$, $n=|C|$.
+\begin{enumerate}
+\item[(a)] For every graph with degrees at most $\Delta$ and every $0<p<1$, $\ell=1-p$,
+\[
+ \sum_{\varkappa:\,y\in V}p^{n}\ell^{\Delta v-2n}\le1 .
+\]
+\item[(b)] Let $\Delta\le2$. For every $n\ge0$ there are at most $n+1$ clusters with $y\in V$ and $|C|=n$, all of them with
+$v=n+1$, unless $y$ lies in a cycle component of length $n\ge3$; then there is exactly one such cluster (the whole
+cycle, $v=n$), and no other cluster through $y$ has $n$ edges.
+\item[(c)] If $q_{\rm par}<1$, then $\sum_{\varkappa:\,y\in V}|V|\,\mu(\varkappa)\le\xi F_\Delta(q_{\rm par})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Declare every edge independently open with probability $p$ and closed with probability $\ell$. For a cluster
+$\varkappa$ with $y\in V$ let $\mathsf E_\varkappa$ be the event that the open component of $y$ has vertex set $V$ and edge set $C$. It holds iff
+the edges of $C$ are open and all other edges meeting $V$ are closed; its probability is $p^n\ell^{L-n}$, and by
+\eqref{eq:cmp-edges}, $L-n\le\Delta v-2n$, so $P(\mathsf E_\varkappa)\ge p^n\ell^{\Delta v-2n}$. The events are disjoint.
+
+(b) The components are isolated vertices, paths, and cycles of length $L\ge3$. A cluster through $y$ with $n\ge1$ edges lies in
+the component of $y$. In a path it is a window of $n+1$ consecutive vertices containing $y$, so there are at most $n+1$. In a cycle
+with $n\le L-1$ it is an arc of $n$ consecutive edges, determined by its first vertex, which is one of the $n+1$ vertices at or before
+$y$ within distance $n$; for $n=L$ it is the whole cycle, which is then the only cluster with $n$ edges, and for $n>L$ there is none.
+For $n=0$ there is one cluster.
+
+(c) Let $\Delta=2$ and $q=q_{\rm par}=\xi\zeta/2$ ($B_2=1$). By (b) a path-type cluster has $\mu=2^{-n}\xi^{n+1}\zeta^n=\xi q^n$ and
+$v=n+1$, so these clusters contribute at most $(n+1)^2\xi q^n$ for each $n$; a cycle has $\mu=2^{1-n}\xi^n\zeta^n=2q^n$ and
+contributes $2nq^n\le(n+1)^2\xi q^n$, and at each $n$ only one of the two kinds occurs. Hence the sum is at most
+$\xi\sum_{n\ge0}(n+1)^2q^n=\xi(1+q)(1-q)^{-3}$.
+
+Let $\Delta\ge3$, $\delta=1/(\Delta-1)$, $\bar\delta=1-\delta=(\Delta-2)/(\Delta-1)$; then $A_\Delta=\bar\delta^{-\Delta}$,
+$B_\Delta=(\delta\bar\delta^{\Delta-2})^{-1}$, and $A_\Delta>2$ since $A_\Delta>(1+\tfrac1{\Delta-2})^{\Delta-2}\ge2$. By (a) with $p=\delta$ it suffices to
+bound $\mu/(\delta^n\bar\delta^{\Delta v-2n})$. Put $H=\xi/(2\bar\delta^\Delta)=\xi A_\Delta/2>1$. Then
+\[
+ \frac{\mu}{\delta^n\bar\delta^{\Delta v-2n}}=2H^v\Bigl(\frac{\zeta\bar\delta^2}{\delta}\Bigr)^n\le2H^{n+1}\Bigl(\frac{\zeta\bar\delta^2}{\delta}\Bigr)^n
+ =\xi A_\Delta\Bigl(\frac{\xi\zeta}{2\delta\bar\delta^{\Delta-2}}\Bigr)^n=\xi A_\Delta q_{\rm par}^n,
+\]
+using $v\le n+1$ and $H>1$. With $v\le n+1$ and $(n+1)q^n\le\sum_{j\le n}q^j\le(1-q)^{-1}$, multiplying by $v\,P(\mathsf E_\varkappa)$ and summing
+over the disjoint events of (a) gives $\sum|V|\mu\le\xi A_\Delta(1-q_{\rm par})^{-1}$.
+\end{proof}
+
+\subsection*{Two-copy expansion}
+Let $U\subset X$, $x\in X\setminus U$ and $W=U\cup\{x\}$. Put $A^-=A^{(1)}-A^{(2)}$ for $A\in\mathfrak A^{\rm ev}_S$, so $\|A^-\|\le2\|A\|$, and
+$\mathsf M_{U,W}=\ee^{-\beta H_U^{(1)}}\ee^{-\beta H_W^{(2)}}=\Theta(\ee^{-\beta H_U}\otimes\ee^{-\beta H_W})\Theta^{-1}$.
+By Lemma~\ref{lem:cmp-copies}(a),
+\begin{equation}\label{eq:cmp-two-copy}
+ \langle A\rangle_U-\langle A\rangle_W=\frac{\Tr[A^-\mathsf M_{U,W}]}{Z_UZ_W}.
+\end{equation}
+For $U'\in\{U,W\}$ work on the projected two-copy space
+$\mathcal D_{U,U'}=P_U^{(1)}P_{U'}^{(2)}\mathcal D$, with
+$\mathsf B=B_U^{(1)}+B_{U'}^{(2)}$ the self-adjoint tensor sum of Lemma~\ref{lem:onsite-construction}(vi).
+Each copy has oscillator factor $P_N\ell^2$ at its cut sites and $\ell^2$ at the other sites.
+Only after exponentiation are heat and word operators extended by zero to $\mathcal D$.
+The corresponding traces and trace norms are taken on $\mathcal D_{U,U'}$ before this extension, which preserves them.
+In particular $\Tr\ee^{-\tau\mathsf B}=\Tr\ee^{-\tau B_U}\Tr\ee^{-\tau B_{U'}}<\infty$ by Lemma~\ref{lem:cmp-copies}(a). A
+\emph{letter} is $\lambda=(i,z,z',\sigma)$ with $\{z,z'\}\in E$, with $\Lambda_\lambda=c^{(i)*}_{z\sigma}c^{(i)}_{z'\sigma}$
+(a contraction commuting with the cutoff projections; it moves a particle from $z'$ to $z$), $\lambda^\dagger=(i,z',z,\sigma)$
+and $e(\lambda)=\{z,z'\}$; there are eight letters per edge, and $V_F^{(1)}+V_F^{(2)}=-t\sum_{e(\lambda)\in F}\Lambda_\lambda$.
+For a word $w$ let $E(w)$ be its set of edges and $T_w^{U,W}$ its word operator of Lemma~\ref{lem:cmp-words} with $B=\mathsf B$. Since
+$H_U^{(1)}+H_W^{(2)}=\mathsf B+V_E^{(1)}+V_E^{(2)}$, Lemma~\ref{lem:cmp-words} gives, in trace norm,
+\[
+ \mathsf M_{U,W}=\sum_wT_w^{U,W},\qquad\mathsf M_{U,U}=\sum_wT_w^{U,U},
+\]
+the second with $\mathsf B=B_U^{(1)}+B_U^{(2)}$ on $\mathcal D_{U,U}\supset\mathcal D_{U,W}$.
+
+For a word $w$ let $\mathcal G(w)=(X,E(w))$ and let $\varkappa(w)=(V,C)$ be the cluster of the component of $x$ in
+$\mathcal G(w)$ ($C=\emptyset$ and $V=\{x\}$ if $x$ is isolated). Then $\varkappa(w)=(V,C)$ iff
+$C\subset E(w)\subset C\cup E^{\rm out}_\varkappa$. Put $G_\varkappa^{U,W}=\sum_{\varkappa(w)=\varkappa}T_w^{U,W}$, and likewise
+$G^{U,U}_\varkappa$; then $\mathsf M_{U,W}=\sum_{\varkappa\ni x}G_\varkappa^{U,W}$, and the same for $(U,U)$.
+
+\subsection*{Resolved clusters}
+Fix $U$, $x$, $W$ as above and a cluster $\varkappa=(V,C)$ with $x\in V$. Orient every edge $e\in C$ as $e=(e^-\to e^+)$ and
+let $\mathsf{Ch}=C\times\{1,2\}\times\{\uparrow,\downarrow\}$ (the \emph{channels}). For a word $w$ with $E(w)\subset C\cup E^{\rm out}_\varkappa$ define its
+\emph{flow} $f(w)\in\mathbb Z^{\mathsf{Ch}}$ by
+\[
+ f_{j\sigma e}(w)=\#\{\text{letters }(j,e^+,e^-,\sigma)\text{ in }w\}-\#\{\text{letters }(j,e^-,e^+,\sigma)\text{ in }w\},
+\]
+and for $f\in\mathbb Z^{\mathsf{Ch}}$ the divergences
+$(\operatorname{div}f_{j\sigma})(z)=\sum_{e:\,e^+=z}f_{j\sigma e}-\sum_{e:\,e^-=z}f_{j\sigma e}$, $z\in V$. Thus
+$\operatorname{div}f_{j\sigma}(z)$ is the net number of copy-$j$, spin-$\sigma$ particles that the word moves into $z$. The
+\emph{parity pattern} of $w$ is $\nu(w)=(\nu_1,\nu_2)$, $\nu_j\subset C$ the set of edges carrying an odd number of copy-$j$ letters;
+since the number of letters on $e$ in a channel has the parity of its signed count, $\nu_j\ni e$ iff $\sum_\sigma f_{j\sigma e}$ is odd.
+Let $\mathcal W_C$ be the set of words in the letters of the edges of $C$ with $E(w)=C$ and put $\omega(f)=\sum_{w\in\mathcal W_C,\,f(w)=f}u^{|w|}/|w|!$.
+For $\mathfrak F\subset\mathbb Z^{\mathsf{Ch}}$ put $\omega(\mathfrak F)=\sum_{f\in\mathfrak F}\omega(f)$, and
+\[
+ G_\varkappa^{\mathfrak F;U,W}=\sum_{\varkappa(w)=\varkappa,\ f(w)\in\mathfrak F}T_w^{U,W},\qquad
+ \Phi^{\mathfrak F;U,W}=\sum_{w\in\mathcal W_C,\ f(w)\in\mathfrak F}T_w^{V;U,W},
+\]
+where $T^{V;U,W}_w$ is built with $\mathsf B^V$ below; likewise for $(U,U)$, and $D^{\mathfrak F}_\varkappa=G^{\mathfrak F;U,W}_\varkappa-G^{\mathfrak F;U,U}_\varkappa$,
+$D^f_\varkappa=D^{\{f\}}_\varkappa$.
+
+\begin{lemma}[Resolved clusters]\label{lem:cmp-resolved}
+Let $g\ne0$, $N\ge N_{\rm b}$, and fix $\varkappa=(V,C)\ni x$, $v=|V|$, $\mathfrak F\subset\mathbb Z^{\mathsf{Ch}}$. Then $\mathcal D\cong\mathbb D_V\otimes\mathbb D_{V^c}$ as in
+Lemma~\ref{lem:cmp-copies}(c), and:
+\begin{enumerate}
+\item[(i)] (Factorisation.) For $Y=V,V^c$ define
+$\mathbb D_Y^{U,U'}=P_{U\cap Y}^{(1)}P_{U'\cap Y}^{(2)}\mathbb D_Y$.
+On $\mathbb D_V^{U,U'}\otimes\mathbb D_{V^c}^{U,U'}$,
+$\mathsf B=\mathsf B^V\otimes1+1\otimes\mathsf B^{\rm out}$ is a tensor sum of generators, with the same outside projected space and $\mathsf B^{\rm out}$ for $(U,W)$ and $(U,U)$.
+The heat and word operators below are extended by zero only after they are formed on their projected spaces, and
+$G_\varkappa^{\mathfrak F;U,W}=\Phi^{\mathfrak F;U,W}\otimes\mathcal E$ and $G_\varkappa^{\mathfrak F;U,U}=\Phi^{\mathfrak F;U,U}\otimes\mathcal E$, where
+$\mathcal E=\ee^{-\beta H^{\rm out(1)}}\ee^{-\beta H^{\rm out(2)}}$ and $H^{\rm out}$ is the operator $H_{U\setminus V}$ of the graph $(X\setminus V,E^{\rm out}_\varkappa)$. Hence
+$\|\mathcal E\|_1=(Z^{\rm out})^2$, $Z^{\rm out}=\Tr\ee^{-\beta H^{\rm out}}$, and
+\begin{equation}\label{eq:cmp-factor}
+ \|D^{\mathfrak F}_\varkappa\|_1=\|\Phi^{\mathfrak F;U,W}-\Phi^{\mathfrak F;U,U}\|_1\,(Z^{\rm out})^2 .
+\end{equation}
+\item[(ii)] (Gain.) $\|\Phi^{\mathfrak F;U,W}-\Phi^{\mathfrak F;U,U}\|_1\le\varepsilon_N\,\omega(\mathfrak F)\,Z_{\rm ons}(V;U)Z_{\rm ons}(V;W)$.
+\item[(iii)] (Partition comparison.) $Z_{\rm ons}(V;U)Z_{\rm ons}(V;W)(Z^{\rm out})^2\le\xi^{v}Z_UZ_W$. Consequently
+\begin{equation}\label{eq:cmp-cluster}
+ \|D^{\mathfrak F}_\varkappa\|_1\le\varepsilon_N\,\xi^{v}\,\omega(\mathfrak F)\,Z_UZ_W .
+\end{equation}
+\item[(iv)] (Number rotations.) Let $O$ be a bounded even operator, $i\in\{1,2\}$ and $f\in\mathbb Z^{\mathsf{Ch}}$.
+(a) If $\Tr[O^{(i)}D^f_\varkappa]\ne0$, then $\operatorname{div}f_{\bar i\sigma}=0$ for $\sigma=\uparrow,\downarrow$.
+(b) If $q\in\mathbb Z^{V\times\{\uparrow,\downarrow\}}$ and $\phi(\theta)O\phi(\theta)^{-1}=\ee^{\mathrm i\langle\theta,q\rangle}O$ for all
+$\theta\in\mathbb R^{V\times\{\uparrow,\downarrow\}}$ (extended by $0$ to $X$), and $\Tr[O^{(i)}D^f_\varkappa]\ne0$, then
+$\operatorname{div}f_{i\sigma}(z)=-q_{z\sigma}$ for all $z\in V$, $\sigma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Every edge of $C$ lies in $V$, every edge of $E^{\rm out}_\varkappa$ in $V^c$, and $U\setminus V=W\setminus V$ because $x\in V$; so the cutoff projections and $\mathsf B$ split
+as stated. For $\varphi\in\mathbb T^{\mathsf{Ch}}$, $\mathbb T=\mathbb R/2\pi\mathbb Z$, define the twisted letters $\Lambda^\varphi_\lambda=\ee^{\mathrm i\,s\,\varphi_{j\sigma e}}\Lambda_\lambda$ for a letter
+$\lambda$ of copy $j$, spin $\sigma$ on $e\in C$, with $s=+1$ if $\lambda=(j,e^+,e^-,\sigma)$ and $s=-1$ otherwise, and $\Lambda^\varphi_\lambda=\Lambda_\lambda$ on $E^{\rm out}_\varkappa$. They are
+contractions with $\Lambda^\varphi_{\lambda^\dagger}=(\Lambda^\varphi_\lambda)^*$, and the corresponding word operators are $T^\varphi_w=\ee^{\mathrm i\langle\varphi,f(w)\rangle}T_w$. For $C'\subset C$,
+Lemma~\ref{lem:cmp-words} with $\Xi$ the letters of $C'\cup E^{\rm out}_\varkappa$ gives
+\[
+ \sum_{E(w)\subset C'\cup E^{\rm out}_\varkappa}T^\varphi_w=\ee^{-\beta(\mathsf B+\mathbb V^\varphi_{C'}+\mathbb V_{E^{\rm out}_\varkappa})}
+ =\ee^{-\beta(\mathsf B^V+\mathbb V^\varphi_{C'})}\otimes\ee^{-\beta(\mathsf B^{\rm out}+\mathbb V_{E^{\rm out}_\varkappa})},
+\]
+where $\mathbb V_F=V_F^{(1)}+V_F^{(2)}$ and $\mathbb V^\varphi$ is its twisted version, by Lemma~\ref{lem:cmp-copies}(c). Since
+$\varkappa(w)=\varkappa$ iff $C\subset E(w)\subset C\cup E^{\rm out}_\varkappa$, inclusion-exclusion over the edges of $C$ gives
+\[
+ \sum_{\varkappa(w)=\varkappa}\ee^{\mathrm i\langle\varphi,f(w)\rangle}T_w=\Bigl[\sum_{C'\subset C}(-1)^{|C\setminus C'|}\ee^{-\beta(\mathsf B^V+\mathbb V^\varphi_{C'})}\Bigr]\otimes\mathcal E
+ =\Bigl[\sum_{w\in\mathcal W_C}\ee^{\mathrm i\langle\varphi,f(w)\rangle}T^V_w\Bigr]\otimes\mathcal E,
+\]
+the second equality being the same inclusion-exclusion on $\mathbb D_V^{U,U'}$; only the resulting heat and word operators are extended by zero to the ambient $\mathbb D_V$ (Lemma~\ref{lem:cmp-words} with $B=\mathsf B^V$). Both series converge absolutely in trace norm,
+uniformly in $\varphi$, so multiplying by $\ee^{-\mathrm i\langle\varphi,f\rangle}$ and integrating over $\mathbb T^{\mathsf{Ch}}$ (normalised Haar measure) gives
+$G^{f;U,W}_\varkappa=\Phi^{f;U,W}\otimes\mathcal E$; summing over $f\in\mathfrak F$ gives the claim, and the same for $(U,U)$. Finally $\|\mathcal E\|_1=(Z^{\rm out})^2$ by Lemma~\ref{lem:cmp-copies}(a),
+and \eqref{eq:cmp-factor} follows from the tensor-product norm identity.
+
+(ii) Let $w=(\lambda_1,\dots,\lambda_m)\in\mathcal W_C$. Write the ambient
+$\mathbb D_V=\ell^2\otimes\mathbb D'$, where $\ell^2$ carries $\mathfrak a^{(2)}_x$.
+The common projected remaining space is
+$\mathbb D'_\star=P_{U\cap V}^{(1)}P_{U\cap(V\setminus\{x\})}^{(2)}\mathbb D'$,
+where the second projection acts only on the remaining oscillator factors.
+Thus $\mathbb D_V^{U,U}=\ell^2\otimes\mathbb D'_\star$ and
+$\mathbb D_V^{U,W}=P_N\ell^2\otimes\mathbb D'_\star$.
+Let $\Pi_\eta$, $\eta\in\{0,1\}^2$, project onto the occupations of
+$c^{(2)}_{x\uparrow},c^{(2)}_{x\downarrow}$ on $\mathbb D'_\star$. Then, on these respective projected spaces,
+\[
+ \mathsf B^V=\sum_\eta h_{gq(\eta)}\otimes\Pi_\eta+1\otimes\mathsf B'\quad\text{for }(U,U),
+\]
+and for $(U,W)$ the same with $h_{gq}$ replaced by $P_Nh_{gq}P_N$ acting on $P_N\ell^2$. The common self-adjoint $\mathsf B'$ acts on $\mathbb D'_\star$ and commutes with $\Pi_\eta$; neither generator is extended by zero. Heat and word operators are formed on these spaces, with trace norms taken there, and only then extended by zero to the ambient space. Every letter acts on $\mathbb D'_\star$ and satisfies
+$\Lambda\Pi_\eta=\Pi_{\eta'}\Lambda\Pi_\eta$ with $\eta'$ determined by $(\Lambda,\eta)$ (or $\Lambda\Pi_\eta=0$). Given
+$\eta$ put $\eta^m=\eta$ and define $\eta^{j-1}$ by $\Lambda_{\lambda_j}\Pi_{\eta^j}=\Pi_{\eta^{j-1}}\Lambda_{\lambda_j}\Pi_{\eta^j}$; the
+terms for which the chain breaks vanish. Inserting $1=\sum_\eta\Pi_\eta$ at the right of the word integrand gives
+\[
+ \ee^{-s_0\mathsf B^V}\Lambda_{\lambda_1}\cdots\Lambda_{\lambda_m}\ee^{-s_m\mathsf B^V}=\sum_\eta\Omega_\eta(s)\otimes R_\eta(s),
+\]
+\[
+ \Omega_\eta=\ee^{-s_0h_{gq(\eta^0)}}\cdots\ee^{-s_mh_{gq(\eta^m)}},\qquad R_\eta=\ee^{-s_0\mathsf B'}\Pi_{\eta^0}\Lambda_{\lambda_1}\Pi_{\eta^1}\ee^{-s_1\mathsf B'}\Pi_{\eta^1}\cdots
+ \Lambda_{\lambda_m}\Pi_{\eta^m}\ee^{-s_m\mathsf B'}\Pi_{\eta^m},
+\]
+and for $(U,W)$ the same with $\Omega_\eta$ replaced by $\Omega_\eta^{\rm cut}$, each $\ee^{-s_jh_{gq}}$ replaced by
+$\ee^{-s_jP_Nh_{gq}P_N}P_N$. For all $s_j>0$, $\Omega_\eta$ is the ordered product of the oscillator path with charge
+$q(\eta^{m-j+1})$ on an interval of length $s_{m-j+1}$ (later times to the left, neighbouring pieces of equal charge
+merged), of total duration $\beta$; by Lemma~\ref{lem:onsite-construction}(i), $\Omega_\eta^{\rm cut}=P\Omega^{(0)}_\eta P$ with $P=P_N$, where $\Omega^{(0)}_\eta$ is the same path product with the generators $h^{(N)}_{gq}$ (the product $K_0$ of Lemma~\ref{lem:rank-two-path}, and $\Omega_\eta$ is its product $K$). Since
+$N\ge N_{\rm b}$ and $g\ne0$, Lemma~\ref{lem:rank-two-path} gives
+\[
+ \|\Omega_\eta^{\rm cut}-\Omega_\eta\|_1\le\varepsilon_N\quad\text{for every such path}.
+\]
+The operator $\ee^{-\tau\mathsf B'}\Pi_\eta$ equals $|\eta\rangle\langle\eta|\otimes\ee^{-\tau\mathsf B''}$, where $\mathsf B''$ is
+$\mathsf B'$ on the modes other than those of $(x,2)$, so $\|\ee^{-\tau\mathsf B'}\Pi_\eta\|_p=(\Tr\ee^{-p\tau\mathsf B''})^{1/p}$.
+H\"older's inequality with exponents $\beta/s_j$ and $\|\Lambda\|\le1$ gives, by \eqref{eq:cmp-ons},
+\[
+ \|R_\eta(s)\|_1\le\Tr\ee^{-\beta\mathsf B''}=Z_{\rm ons}(V;U)Z_{\rm ons}(V\setminus\{x\};W),
+\]
+because $W\setminus\{x\}=U$. At most four $\eta$ occur, and $4\le z_{\rm cut}=z_x^W$ by \eqref{eq:cmp-zcut}. With the
+volume $\beta^m/m!$ of the simplex, for every $w\in\mathcal W_C$,
+\[
+ \|T_w^{V;U,W}-T_w^{V;U,U}\|_1\le\frac{u^m}{m!}\,\varepsilon_N\,Z_{\rm ons}(V;U)Z_{\rm ons}(V;W).
+\]
+Summing over the words with $f(w)\in\mathfrak F$ gives (ii).
+
+(iii) By Lemma~\ref{lem:cmp-copies}(c) for $\mathcal H$ and \eqref{eq:cmp-ons},
+$Z_{\rm ons}(V;U)Z^{\rm out}=\Tr\ee^{-\beta(B_U+V_{E^{\rm out}_\varkappa})}$. Now
+$B_U+V_{E^{\rm out}_\varkappa}=H_U-V_{E\setminus E^{\rm out}_\varkappa}$ and
+$\|V_{E\setminus E^{\rm out}_\varkappa}\|\le2|t|\Delta v$ (there are at most $\Delta v$ such edges), so Lemma~\ref{lem:onsite-construction}(iv)(b) gives
+$Z_{\rm ons}(V;U)Z^{\rm out}\le\ee^{2\Delta uv}Z_U$. The same for $W$, with the same $Z^{\rm out}$ because
+$W\setminus V=U\setminus V$, gives $Z_{\rm ons}(V;W)Z^{\rm out}\le\ee^{2\Delta uv}Z_W$. Multiplying gives the first claim, and
+\eqref{eq:cmp-cluster} follows from \eqref{eq:cmp-factor} and (ii).
+
+(iv) Let $\theta\in\mathbb R^{V\times\{\uparrow,\downarrow\}}$, extended by $0$ to $X$, and $j\in\{1,2\}$. By Lemma~\ref{lem:cmp-copies}(d), $\phi^{(j)}(\theta)$ commutes with $\mathsf B$ and with the
+cutoff projections, and conjugation multiplies a letter $\lambda=(j,z,z',\sigma)$ by $\ee^{\mathrm i(\theta_{z\sigma}-\theta_{z'\sigma})}$ and a letter of the other copy by $1$. A letter on an edge of $E^{\rm out}_\varkappa$ has
+$\theta=0$ at both endpoints. Summing over the letters of a word $w$ with $\varkappa(w)=\varkappa$ and regrouping by edges, the phase of $\phi^{(j)}(\theta)T_w\phi^{(j)}(\theta)^{-1}$ is
+$\exp\bigl(\mathrm i\sum_{\sigma,e}f_{j\sigma e}(w)(\theta_{e^+\sigma}-\theta_{e^-\sigma})\bigr)=\ee^{\mathrm i\langle\theta,\operatorname{div}f_j(w)\rangle}$, where
+$\langle\theta,\operatorname{div}f_j\rangle=\sum_{\sigma,z}\theta_{z\sigma}\operatorname{div}f_{j\sigma}(z)$. Hence
+$\phi^{(j)}(\theta)D^f_\varkappa\phi^{(j)}(\theta)^{-1}=\ee^{\mathrm i\langle\theta,\operatorname{div}f_j\rangle}D^f_\varkappa$ (for both $(U,W)$ and $(U,U)$), and by the invariance of the trace
+\[
+ \Tr[O^{(i)}D^f_\varkappa]=\ee^{\mathrm i\langle\theta,\operatorname{div}f_j\rangle}\Tr\bigl[\phi^{(j)}(\theta)O^{(i)}\phi^{(j)}(\theta)^{-1}D^f_\varkappa\bigr].
+\]
+For $j=\bar i$ the operator $\phi^{(j)}(\theta)$ commutes with $O^{(i)}$, so $(1-\ee^{\mathrm i\langle\theta,\operatorname{div}f_{\bar i}\rangle})\Tr[O^{(i)}D^f_\varkappa]=0$ for every real $\theta$, which forces
+$\operatorname{div}f_{\bar i\sigma}=0$ if the trace is nonzero. For $j=i$ under the hypothesis of (b), $\phi^{(i)}(\theta)O^{(i)}\phi^{(i)}(\theta)^{-1}=\ee^{\mathrm i\langle\theta,q\rangle}O^{(i)}$, so the trace vanishes unless
+$\ee^{\mathrm i\langle\theta,q+\operatorname{div}f_i\rangle}=1$ for all real $\theta$, i.e.\ $q+\operatorname{div}f_i=0$.
+\end{proof}
+
+\subsection*{One-site comparison}
+\begin{proposition}[One-site comparison]\label{prop:cmp-one-site}
+Let $g\ne0$, $N\ge N_{\rm b}$, $U\subset X$, $x\in X\setminus U$, $W=U\cup\{x\}$, $S\subset X$ and
+$A\in\mathfrak A^{\rm ev}_S$. Then
+\[
+ \bigl|\langle A\rangle_U-\langle A\rangle_W\bigr|
+ \le2\|A\|\,\varepsilon_N\sum_{\varkappa\in\mathcal C(x,S)}
+ 2^{1-|V_\varkappa|}\,\xi^{|V_\varkappa|}\,\zeta^{|C_\varkappa|}.
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1: marked cancellation.} First, $\Tr[A^-G_\varkappa^{U,U}]=0$ for every $\varkappa$: $R_X$ commutes with $\mathsf B=B_U^{(1)}+B_U^{(2)}$, maps
+$T^{U,U}_w$ to $T^{U,U}_{\bar w}$ with the copy label of every letter exchanged, which changes neither $E(w)$ nor
+$\varkappa(w)$, and $R_XA^-R_X^{-1}=-A^-$. So $\Tr[A^-G]=-\Tr[A^-G]$.
+
+Second, let $V\cap S=\emptyset$. For $w$ with $\varkappa(w)=(V,C)$ let $Y(w)$ be the union of the components of
+$\mathcal G(w)$ that meet $S$. Then $S\subset Y(w)$, $x\notin Y(w)$ (the component of $x$ has vertex set $V$), and every
+edge of $E(w)$ lies inside $Y(w)$ or is disjoint from it. Let $w^Y$ exchange the copy label of every letter whose edge
+lies in $Y=Y(w)$. Then $\mathcal G(w^Y)=\mathcal G(w)$, so $Y(w^Y)=Y$ and $\varkappa(w^Y)=\varkappa(w)$, and
+$w\mapsto w^Y$ is an involution on the words with cluster $\varkappa$. Since $x\notin Y$, $U\cap Y=W\cap Y$, so $R_Y$
+fixes $P_U^{(1)}P_W^{(2)}$ and $\mathsf B$ (the onsite term of each $y\in Y$ has the same cutoff status in both copies),
+and $R_YT_w^{U,W}R_Y^{-1}=T_{w^Y}^{U,W}$ by Lemma~\ref{lem:cmp-copies}(b). As $R_YA^-R_Y^{-1}=-A^-$ (here $S\subset Y$),
+$\Tr[A^-T_w^{U,W}]=-\Tr[A^-T_{w^Y}^{U,W}]$, and summing over the words with cluster $\varkappa$ gives
+$\Tr[A^-G_\varkappa^{U,W}]=0$. By \eqref{eq:cmp-two-copy} and trace-norm convergence,
+\begin{equation}\label{eq:cmp-diff}
+ \langle A\rangle_U-\langle A\rangle_W=\frac1{Z_UZ_W}\sum_{\varkappa\in\mathcal C(x,S)}\Tr\bigl[A^-\bigl(G_\varkappa^{U,W}-G_\varkappa^{U,U}\bigr)\bigr].
+\end{equation}
+
+\emph{Step 2: parity classes.} Fix $\varkappa=(V,C)\in\mathcal C(x,S)$, $v=|V|$, $n=|C|$. For $\nu=(\nu_1,\nu_2)$ with $\nu_j\subset C$ let
+$\mathfrak F_\nu\subset\mathbb Z^{\mathsf{Ch}}$ be the set of flows with $\sum_\sigma f_{j\sigma e}\equiv[e\in\nu_j]\pmod2$ for all $j,e$ (the words with $\nu(w)=\nu$), and $D^\nu=D^{\mathfrak F_\nu}_\varkappa$.
+These $2^{2n}$ sets partition $\mathbb Z^{\mathsf{Ch}}$, so $G^{U,W}_\varkappa-G^{U,U}_\varkappa=\sum_\nu D^\nu$ in trace norm, and
+\[
+ \Tr[A^-D_\varkappa]=\sum_{i=1,2}(-1)^{i+1}\sum_\nu\Tr[A^{(i)}D^\nu],\qquad D_\varkappa=G^{U,W}_\varkappa-G^{U,U}_\varkappa .
+\]
+\emph{Vanishing.} If $\partial\nu_{\bar i}\ne0$, then $\Tr[A^{(i)}D^\nu]=0$. Indeed, every $f\in\mathfrak F_\nu$ has $\operatorname{div}f_{\bar i\uparrow}(z)+\operatorname{div}f_{\bar i\downarrow}(z)\equiv\sum_{e\ni z}\sum_\sigma f_{\bar i\sigma e}\equiv(\partial\nu_{\bar i})(z)\pmod2$, so
+some divergence is nonzero and $\Tr[A^{(i)}D^f_\varkappa]=0$ by Lemma~\ref{lem:cmp-resolved}(iv)(a) ($A$ is bounded and even); sum over $f\in\mathfrak F_\nu$. The odd-multiplicity edge set of the spectator copy is therefore
+in the cycle space $Z(C)$, and it contains no bridge (Lemma~\ref{lem:cmp-parity}(b)).
+
+\emph{Counting.} A word in $\mathcal W_C$ with $m_{je}$ copy-$j$ letters on the edge $e$ has $4^{m_{je}}$ choices of letters for the copy-$j$ positions, so with $a_e=[e\in\nu_1]$, $b_e=[e\in\nu_2]$ and $x_0=4u$
+(the weights of the interleavings give $u^m/m!$ per word, i.e.\ $\prod_{e,j}x_0^{m_{je}}/m_{je}!$),
+\[
+ \omega(\mathfrak F_\nu)=\prod_{e\in C}\Bigl[S_{a_e}S_{b_e}-\mathbf 1_{\{a_e=b_e=0\}}\Bigr],\qquad S_0=\cosh x_0,\ S_1=\sinh x_0,
+\]
+where the subtraction removes the configuration without letters on $e$, which is excluded by $E(w)=C$. So the edge factor is $f_{00}=f_{11}=\sinh^2(4u)$ and $f_{01}=f_{10}=\sinh(4u)\cosh(4u)$, whence for every $b\in\{0,1\}$
+$f_{0b}+f_{1b}=\ee^{4u}\sinh(4u)=\zeta/2$. Summing first over $\nu_i$ (unrestricted) and then over $\nu_{\bar i}\in Z(C)$, Lemma~\ref{lem:cmp-parity}(a) gives
+\[
+ \sum_{\nu:\ \partial\nu_{\bar i}=0}\omega(\mathfrak F_\nu)=|Z(C)|\,(\zeta/2)^n=2^{n-v+1}(\zeta/2)^n=2^{1-v}\zeta^n .
+\]
+By \eqref{eq:cmp-cluster}, \[|\Tr[A^{(i)}D^\nu]|\le\|A\|\,\|D^\nu\|_1\le\|A\|\varepsilon_N\xi^v\omega(\mathfrak F_\nu)Z_UZ_W.\] Hence
+$|\Tr[A^-D_\varkappa]|\le2\|A\|\varepsilon_N\,2^{1-v}\xi^v\zeta^n\,Z_UZ_W$, and \eqref{eq:cmp-diff} proves the claim.
+\end{proof}
+
+\subsection*{Regions}
+\begin{lemma}[Comparison of regions]\label{lem:cmp-regions}
+Let $\Delta\ge2$. Then $B_\Delta<\Delta^2$, and the functions $q_{\rm new},q_{\rm par}$ are continuous and strictly increasing in $u\ge0$, vanish at $u=0$ and tend to $\infty$.
+For $B>0$ and $c>0$ the set $\{u\ge0:B\varpi(u)<c\}$ is an interval $[0,u_{B,c})$, $u_{B,c}$ strictly decreasing in $B$ and strictly increasing in $c$; hence
+\[
+ \{q_{\rm par}<1\}=\{q_{\rm new}<2\}\supsetneq\{q_{\rm new}<1\}\supsetneq\{\Delta^2\varpi<1\}.
+\]
+If $u\le1/(64\Delta^2)$ then $q_{\rm new}\le\Delta^2\varpi\le1/2$ and $q_{\rm par}\le1/4$.
+\end{lemma}
+\begin{proof}
+$B_2=1<4$. For $\Delta\ge3$, $B_\Delta=(\Delta-1)(1+\frac1{\Delta-2})^{\Delta-2}<\ee(\Delta-1)<3(\Delta-1)\le\Delta^2$,
+since $\Delta^2-3\Delta+3>0$. The function $\varpi=\ee^{4\Delta u}(\ee^{8u}-1)$ is continuous and strictly increasing with $\varpi(0)=0$ and
+$\varpi\to\infty$, so $u_{B,c}=\varpi^{-1}(c/B)$ has the stated monotonicity; this gives the chain of inclusions since $c=2$ versus $c=1$, and $B_\Delta<\Delta^2$ with $c=1$. Let
+$u\le1/(64\Delta^2)$. Then $8u\le1/32$ and $4\Delta u\le1/(16\Delta)\le1/32$; for $0\le s\le1/2$ we have $\ee^s\le2$ and
+$\ee^s-1\le2s$, so $\varpi\le2\cdot16u=32u$ and $\Delta^2\varpi\le32\Delta^2u\le1/2$.
+\end{proof}
+
+\subsection*{Proof of the theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:sqrt-correction}]
+
+If $g=0$, bosons decouple from the electronic Gibbs state. On $S$ the
+cutoff boson distribution is the product thermal distribution conditioned
+on all occupations being at most $N$. Its retained mass is
+$(1-r^{N+1})^s$, so the trace-norm distance from the full distribution is
+$2[1-(1-r^{N+1})^s]$. The electronic marginal is identical in both
+states. Trace duality gives this as an upper bound, and the even sign
+observable of the difference, depending only on boson numbers in $S$,
+attains it. The same identity holds in paired limits.
+
+For $g\ne0$, the region statements are
+Lemma~\ref{lem:cmp-regions}. Assume $q_{\rm par}<1$.
+
+\emph{Finite volume, $N\ge N_{\rm b}$.} Let $(X,E)$ be an allowed finite volume, $S\subset X$ with $|S|=s$, and
+$A\in\mathfrak A_S^{\rm ev}$, $\|A\|\le1$. Enumerate $X=\{x_1,\dots,x_{|X|}\}$ and put $U_k=\{x_1,\dots,x_k\}$. By
+Proposition~\ref{prop:cmp-one-site} for $U=U_{k-1}$, $x=x_k$, and the telescoping sum,
+\[
+ |\langle A\rangle_\emptyset-\langle A\rangle_X|\le2\varepsilon_N\sum_k\sum_{\varkappa\in\mathcal C(x_k,S)}\mu(\varkappa),\qquad
+ \mu(\varkappa)=2^{1-|V_\varkappa|}\xi^{|V_\varkappa|}\zeta^{|C_\varkappa|}.
+\]
+A cluster $\varkappa$ with $V_\varkappa\cap S\ne\emptyset$ occurs for the $|V_\varkappa|$ indices $k$ with $x_k\in V_\varkappa$, and
+it contains some $y\in S$. By Lemma~\ref{lem:cmp-count}(c),
+\[
+ |\langle A\rangle_\emptyset-\langle A\rangle_X|\le2\varepsilon_N\sum_{y\in S}\ \sum_{\varkappa:\,y\in V_\varkappa}|V_\varkappa|\mu(\varkappa)
+ \le2s\,\xi\,F_\Delta(q_{\rm par})\,\varepsilon_N .
+\]
+Taking the supremum over $A$, and using that two states differ by at most $2$ on observables of norm at most one,
+\[
+ D_N(S)\le\min\bigl\{2,\;2s\,\ee^{4\Delta u}F_\Delta(q_{\rm par})W_{\rm b}N^{-1/8}\ee^{-bN+h\sqrt N}\bigr\}\qquad(N\ge N_{\rm b}),
+\]
+with a constant independent of the volume.
+
+\emph{Paired limits.} Fix $N$ and $A\in\mathfrak A^{\rm ev}_S$ with $\|A\|\le1$. In a paired limit the two expectations are
+limits, along a common sequence of allowed tori into which $S$ is injectively reduced, of the expectations of the
+transported observable in finite volume, and the bound above holds in each, uniformly in the volume; hence it holds for
+the difference of the limits, whenever the limits exist. The supremum over $A$ gives the bound for the paired limit states.
+
+\emph{Envelope for all $N$.} For $N\ge N_{\rm b}\ge1$, $N^{-1/8}\le2^{1/8}(N+1)^{-1/8}$, so the bound above is at most
+$2^{9/8}s\ee^{4\Delta u}F_\Delta(q_{\rm par}) W_{\rm b}(N+1)^{-1/8}\ee^{-bN+h\sqrt N}$. For $0\le N<N_{\rm b}$ use $D_N(S)\le2$: since
+$N+1\le N_{\rm b}+1$, $b>0$ and $h>0$,
+\[
+ 2\le2(N_{\rm b}+1)^{1/8}\ee^{bN_{\rm b}}(N+1)^{-1/8}\ee^{-bN+h\sqrt N}.
+\]
+Both cases are at most $K_{\rm all}(N+1)^{-1/8}\ee^{-bN+h\sqrt N}$, with
+$K_{\rm all}=\max\{2^{9/8}s\,\ee^{4\Delta u}F_\Delta(q_{\rm par})W_{\rm b},\,2(N_{\rm b}+1)^{1/8}\ee^{bN_{\rm b}}\}$.
+
+\emph{Lower bound.} Theorem~\ref{thm:all-hopping} gives the stated lower
+bound uniformly in finite volumes and paired limits. With the upper bound,
+\[
+ \log D_N(S)=-bN+h\sqrt N-\tfrac18\log(N+1)+O(1)
+ \quad\text{on }\{q_{\rm par}<1\}.
+\]
+Thus $h$ is the exact square-root coefficient and $-1/8$ the exact power.
+\end{proof}
+
+\section{Proof of the two-copy window}\label{app:cmp-two-copy-window}
+
+This appendix proves Theorem~\ref{thm:two-copy-window}. It uses the notation of Appendix~\ref{sec:cmp-proof} (in particular $b$, $h$, $u=\beta|t|$, $\zeta=\ee^{8u}-1$, $\varepsilon_N$, $W_{\rm b}$, $N_{\rm b}$, $s=|S|$) and
+Lemma~\ref{lem:cmp-resolved}, but not the parity counting, and no hypothesis $q_{\rm par}<1$ is used. This appendix proves the stated upper bound; the separate exact limit with graph-dependent cavity weights is Theorem~\ref{thm:cavity-asymptotic}.
+Throughout $g\ne0$ and $N\ge N_{\rm b}$, and $u>0$. (For $u=0$ only the clusters $(\{y\},\emptyset)$ occur, with weight $1$, so the sum over the clusters through $y$ is $1$ and every constant $\mathsf F^\flat\ge1$ works; the quantities below then take the values $\mathsf Q=0$, $\varrho_\Delta=8^{-1/\Delta}$, $\mathsf q_\Delta=0$, $\mathsf F^\flat_\Delta=8$, which are the limits as $u\to0^+$ because $\mathsf Q/\zeta\to1/8$, and $\mathsf F^\flat_{\le2}=2$.) For $m\ge0$ put
+\[
+ \mathrm I_m(2u)=\sum_{j\ge0}\frac{u^{2j+m}}{j!\,(j+m)!},\qquad\mathrm I_{-m}=\mathrm I_m,\qquad
+ \mathsf Q=\max\bigl\{\mathrm I_0(2u)^4-1,\ \mathrm I_1(2u)\,\mathrm I_0(2u)^3\bigr\},
+\]
+and, for $\Delta\ge3$,
+\[
+ \varrho_\Delta=\Bigl(\frac{\mathsf Q}{\zeta}\Bigr)^{1/\Delta},\qquad
+ \mathsf q_\Delta=\frac{\zeta\varrho_\Delta^2}{1-\varrho_\Delta},\qquad
+ \mathsf F^\flat_\Delta=\frac{\zeta/\mathsf Q}{1-\mathsf q_\Delta},\qquad
+ \mathsf F^\flat_{\le2}=\frac{1+\mathsf Q}{(1-\mathsf Q)^3}+\frac{\ee^{8u}}{(1-\mathsf Q)^2}.
+\]
+The windows are $\mathsf Q<1$ for graphs of maximum degree at most $2$ and $\max\{2u,\mathsf q_\Delta\}<1$ for maximum degree at most $\Delta\ge3$. The claim is that in the window, for every finite graph $(X,E)$ of maximum degree at most $\Delta$ (at most $2$ in the first case), every nonempty
+$S\subset X$ with $|S|=s$ and $N\ge N_{\rm b}$,
+\begin{equation}\label{eq:cmp-window}
+ D_N(S)\le\min\bigl\{2,\;2s\,9^{s-1}\,\mathsf F^\flat\,\varepsilon_N\bigr\},\qquad
+ \mathsf F^\flat=\mathsf F^\flat_{\le2}\text{ resp.\ }\mathsf F^\flat_\Delta,
+\end{equation}
+and for all $N\ge0$ the error is at most $K^\flat(N+1)^{-1/8}\ee^{-bN+h\sqrt N}$ with
+\[K^\flat=\max\{2^{9/8}s\,9^{s-1}\mathsf F^\flat W_{\rm b},\,2(N_{\rm b}+1)^{1/8}\ee^{bN_{\rm b}}\}.\] This is the content of the proof below.
+
+\subsection*{A scalar cavity comparison}
+\begin{lemma}[Cavity comparison]\label{lem:cmp-cavity}
+Let $U,V\subset X$ and let $E^{\rm out}_V$ be the set of edges with no endpoint in $V$. Then
+$\Tr\ee^{-\beta(B_U+V_{E^{\rm out}_V})}\le Z_U$. Consequently, in Lemma~\ref{lem:cmp-resolved}, $Z_{\rm ons}(V;U)Z_{\rm ons}(V;W)(Z^{\rm out})^2\le Z_UZ_W$, and
+\begin{equation}\label{eq:cmp-cluster-cavity}
+ \|D^{\mathfrak F}_\varkappa\|_1\le\varepsilon_N\,\omega(\mathfrak F)\,Z_UZ_W .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $F\subset E$, $x\in X$, $F_x\subset F$ the edges of $F$ at $x$, $H'=B_U+V_{F\setminus F_x}$ and $H=H'+V_{F_x}$ on $\mathcal H_U$. Both are self-adjoint with $D(H')=D(H)=D(B_U)$,
+compact resolvent and trace-class semigroups (Lemma~\ref{lem:onsite-construction}(iv)(b)). The operator $\pi_x=(-1)^{n_{x\uparrow}+n_{x\downarrow}}$ commutes with $B_U$, $P_U$ and $V_{F\setminus F_x}$, and
+anticommutes with every term $c^*_{x\sigma}c_{y\sigma}+c^*_{y\sigma}c_{x\sigma}$ of $V_{F_x}$. Hence $H'$ has an orthonormal eigenbasis $\{\psi_k\}$ of $\mathcal H_U$ consisting of eigenvectors of $\pi_x$, with eigenvalues $E'_k$, and
+$\langle\psi_k|V_{F_x}\psi_k\rangle=\langle\pi_x\psi_k|V_{F_x}\pi_x\psi_k\rangle=-\langle\psi_k|V_{F_x}\psi_k\rangle=0$. Since $\psi_k\in D(H)$, the spectral measure $\mu_k$ of $H$ at $\psi_k$ is a probability measure with finite first moment
+$\langle\psi_k|H\psi_k\rangle=E'_k$, and Jensen's inequality gives $\langle\psi_k|\ee^{-\beta H}\psi_k\rangle=\int\ee^{-\beta\lambda}d\mu_k(\lambda)\ge\ee^{-\beta E'_k}$. Summing over $k$,
+$\Tr\ee^{-\beta H}\ge\Tr\ee^{-\beta H'}$. This is a scalar comparison; no operator monotonicity is involved. Now remove the edges at the vertices of $V=\{x_1,\dots,x_r\}$ one vertex at a time, starting from $F=E$ and ending at $E^{\rm out}_V$; each step does not increase the trace, which gives the first claim. By
+\eqref{eq:cmp-ons} and Lemma~\ref{lem:cmp-copies}(c), $\Tr\ee^{-\beta(B_U+V_{E^{\rm out}_V})}=Z_{\rm ons}(V;U)Z^{\rm out}$, and the same for $W$ (with the same $Z^{\rm out}$ and the cutoff set $W$). Then
+\eqref{eq:cmp-factor} and Lemma~\ref{lem:cmp-resolved}(ii) give \eqref{eq:cmp-cluster-cavity}.
+\end{proof}
+
+\subsection*{Edge weights}
+\begin{lemma}[Bessel edge weights]\label{lem:cmp-bessel}
+Let $0<u<1$. For $j=(j_1,\dots,j_4)\in\mathbb Z^4$ put $\mathsf w(j)=\prod_{a=1}^4\mathrm I_{j_a}(2u)-\mathbf 1_{\{j=0\}}$.
+\begin{enumerate}
+\item[(a)] $\sum_{j\in\mathbb Z}\mathrm I_j(2u)z^j=\ee^{u(z+1/z)}$ for $z\ne0$; in particular $\mathrm I_j>0$ and $\sum_j\mathrm I_j(2u)=\ee^{2u}$. Hence $\sum_{j\in\mathbb Z^4}\mathsf w(j)=\ee^{8u}-1=\zeta$ and $\mathsf w\ge0$.
+\item[(b)] For a cluster $\varkappa=(V,C)$ and $f\in\mathbb Z^{\mathsf{Ch}}$, $\omega(f)=\prod_{e\in C}\mathsf w(f_e)$, with $f_e=(f_{j\sigma e})_{j,\sigma}\in\mathbb Z^4$.
+\item[(c)] $\mathrm I_{m+1}(2u)\le\frac{u}{m+1}\mathrm I_m(2u)\le\mathrm I_m(2u)$ for $m\ge0$, and $0\le\mathsf w(j)\le\mathsf Q$ for all $j\in\mathbb Z^4$. Moreover $0<\mathsf Q<\zeta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Expanding $\ee^{uz}\ee^{u/z}$, the coefficient of $z^j$ is $\sum_{a-b=j}u^{a+b}/(a!b!)=\mathrm I_j(2u)$ (take $b=k$, $a=k+j$ for $j\ge0$). At $z=1$ we get $\sum_j\mathrm I_j=\ee^{2u}$, and then
+$\sum_{j\in\mathbb Z^4}\prod_a\mathrm I_{j_a}=\ee^{8u}$; the indicator subtracts $1$.
+
+(b) A word in $\mathcal W_C$ has, for each edge $e$, channel $(j,\sigma)$ and direction, a number $m^\pm_{j\sigma e}$ of letters, with $f_{j\sigma e}=m^+-m^-$, and there are $|w|!/\prod m^\pm!$ words with prescribed
+numbers, so these words have total weight $\prod u^{m^\pm}/m^\pm!$. Summing over $m^+-m^-=f_{j\sigma e}$ gives $\mathrm I_{f_{j\sigma e}}(2u)$ for each channel, by (a). The condition $E(w)=C$ excludes, for each edge, only
+the configuration with no letter on that edge, which has weight $1$ and all flows $0$. This gives $\prod_e\mathsf w(f_e)$.
+
+(c) Termwise, $\frac{u^{2j+m+1}}{j!(j+m+1)!}=\frac{u}{j+m+1}\cdot\frac{u^{2j+m}}{j!(j+m)!}\le\frac u{m+1}\frac{u^{2j+m}}{j!(j+m)!}$, and $u<1$. So $\mathrm I_0\ge\mathrm I_1\ge\cdots$ and $\mathrm I_j\le\mathrm I_1$ for $j\ne0$. If all $j_a=0$, $\mathsf w=\mathrm I_0^4-1\le\mathsf Q$; otherwise some $|j_a|\ge1$ and
+$\mathsf w=\prod\mathrm I_{j_a}\le\mathrm I_1\mathrm I_0^3\le\mathsf Q$. Finally $\zeta=\sum\mathsf w\ge\mathsf w(0)+\mathsf w(e_1)+\mathsf w(-e_1)>\mathsf Q$, as $\mathsf w(\pm e_1)=\mathrm I_1\mathrm I_0^3>0$ and $\mathsf w(0)>0$.
+\end{proof}
+
+\subsection*{Component weights}
+\begin{lemma}[Component bound]\label{lem:cmp-component}
+Let $0<u<1$, $g\ne0$, $N\ge N_{\rm b}$, $A\in\mathfrak A^{\rm ev}_S$, $\|A\|\le1$, and let $\varkappa=(V,C)\in\mathcal C(x,S)$ with $v=|V|$, $n=|C|$, $m=|V\cap S|\ge1$. Then
+\[
+ \Bigl|\Tr\bigl[A^-\bigl(G_\varkappa^{U,W}-G_\varkappa^{U,U}\bigr)\bigr]\Bigr|\le2\cdot9^{m-1}\,\varepsilon_N\,Z_UZ_W\,\mathsf Q^{\,v-1}\zeta^{\,n-v+1}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Source charges.} Let $\Sigma=(V\cap S)\times\{\uparrow,\downarrow\}$. For $q\in\{-1,0,1\}^\Sigma$ put \[A_q=3^{-2m}\sum_{r\in\mathbb Z_3^\Sigma}\ee^{-2\pi\mathrm i\langle r,q\rangle/3}\phi(2\pi r/3)A\phi(2\pi r/3)^{-1}.\] Here $r$ is extended by zero outside $\Sigma$. Each $n_{z\sigma}$ has spectrum
+$\{0,1\}$, so writing $A=\sum P_aAP_{a'}$ with $P_a$ the spectral projections of $(n_{z\sigma})_{\Sigma}$, the operator $P_aAP_{a'}$ picks up $\ee^{\mathrm i\langle\theta,a-a'\rangle}$ under $\phi(\theta)$, and $a-a'\in\{-1,0,1\}^\Sigma$ are distinct modulo $3$. Hence $A=\sum_qA_q$,
+$\phi(\theta)A_q\phi(\theta)^{-1}=\ee^{\mathrm i\langle\theta,q\rangle}A_q$ for every $\theta\in\mathbb R^{V\times\{\uparrow,\downarrow\}}$, with $q$ extended by zero on $(V\setminus S)\times\{\uparrow,\downarrow\}$: rotations there commute with $A$ and with the rotations defining $A_q$. Also $A_q$ is bounded and even (conjugation by the even unitary
+$\phi$ preserves evenness), and $\|A_q\|\le\|A\|\le1$, being an average of unitary conjugates of $A$ with unimodular weights. Note that $A_q$ need not factor across $V$ and $V^c$.
+
+\emph{Admissible flows.} By Lemma~\ref{lem:cmp-resolved}(iv)(a),(b) and the splitting $D_\varkappa=\sum_{f\in\mathbb Z^{\mathsf{Ch}}}D^f_\varkappa$ in trace norm, $\Tr[A^{(i)}_qD_\varkappa]=\sum_f\Tr[A^{(i)}_qD^f_\varkappa]$ and only the \emph{admissible} $f$ contribute: those with
+$\operatorname{div}f_{\bar i\sigma}=0$ and $\operatorname{div}f_{i\sigma}(z)=-q_{z\sigma}$ ($0$ for $z\in V\setminus S$) for $\sigma=\uparrow,\downarrow$. Since $\sum_{z\in V}\operatorname{div}f_{i\sigma}(z)=0$ for every flow (each edge contributes $+f-f$), an admissible $f$ exists only if
+$\sum_{z\in V\cap S}q_{z\sigma}=0$ for both spins; choosing $q_{z\sigma}$ arbitrarily at all but the last site of $V\cap S$ leaves at most one value for the last, so at most $3^{m-1}$ vectors per spin and at most $9^{m-1}$ vectors $q$ occur. By
+\eqref{eq:cmp-cluster-cavity},
+\[
+ |\Tr[A^{(i)}_qD_\varkappa]|\le\|A_q\|\sum_{f\ \mathrm{adm}}\|D^f_\varkappa\|_1\le\varepsilon_NZ_UZ_W\sum_{f\ \mathrm{adm}}\omega(f).
+\]
+\emph{Summing the flows.} Fix a spanning tree $T\subset C$ of $(V,C)$. For a channel $(j,\sigma)$ and prescribed divergences, a flow vanishing on $C\setminus T$ with zero divergence vanishes: a leaf edge carries the divergence at its leaf, and one removes leaves
+inductively. So an admissible $f$ is determined by its restriction to $C\setminus T$, an element of $(\mathbb Z^4)^{C\setminus T}$. By Lemma~\ref{lem:cmp-bessel}(b),(c) and (a),
+\[
+ \sum_{f\ \mathrm{adm}}\omega(f)\le\sum_{(f_e)_{e\notin T}}\ \prod_{e\in T}\mathsf Q\prod_{e\notin T}\mathsf w(f_e)=\mathsf Q^{\,v-1}\prod_{e\in C\setminus T}\ \sum_{f_e\in\mathbb Z^4}\mathsf w(f_e)=\mathsf Q^{\,v-1}\zeta^{\,n-v+1}.
+\]
+This bounds all $4(n-v+1)$ independent integer winding currents of the four channels. Summing over the at most $9^{m-1}$ vectors $q$ and over $i=1,2$ (recall $A^-=A^{(1)}-A^{(2)}$ and $A=\sum_qA_q$) gives the claim.
+\end{proof}
+
+\subsection*{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:two-copy-window}]
+Let $(X,E)$, $S$, $A\in\mathfrak A_S^{\rm ev}$, $\|A\|\le1$, $N\ge N_{\rm b}$. In the window, $u<1/2$: for $\Delta\le2$ because $\mathrm I_0(2u)\ge1+u^2$ gives $4u^2\le(1+u^2)^4-1\le\mathrm I_0^4-1\le\mathsf Q<1$; for $\Delta\ge3$ by definition. So
+Lemma~\ref{lem:cmp-bessel} applies, with $0<\mathsf Q<\zeta$. By \eqref{eq:cmp-diff}, Lemma~\ref{lem:cmp-component} and $9^{m-1}\le9^{s-1}$, for $U\subset X$, $x\notin U$, $W=U\cup\{x\}$,
+\[
+ |\langle A\rangle_U-\langle A\rangle_W|\le2\cdot9^{s-1}\varepsilon_N\sum_{\varkappa\in\mathcal C(x,S)}\mathsf W(\varkappa),\qquad\mathsf W(\varkappa)=\mathsf Q^{|V|-1}\zeta^{|C|-|V|+1}.
+\]
+Telescoping over $U_k=\{x_1,\dots,x_k\}$ as before, a cluster $\varkappa$ with $V\cap S\ne\emptyset$ is counted $|V|$ times and contains some $y\in S$, so
+\begin{equation}\label{eq:cmp-flow-sum}
+ |\langle A\rangle_\emptyset-\langle A\rangle_X|\le2s\,9^{s-1}\varepsilon_N\ \max_{y\in X}\sum_{\varkappa:\,y\in V}|V|\,\mathsf W(\varkappa).
+\end{equation}
+\emph{Maximum degree at most $2$.} A cluster is a path window or arc ($n=v-1$, weight $\mathsf Q^n$) or a whole cycle of length $n=v\ge3$ (weight $\zeta\mathsf Q^{n-1}$). By Lemma~\ref{lem:cmp-count}(b), using $\zeta<\ee^{8u}$ and $\sum_{n\ge3}n\mathsf Q^{n-1}\le(1-\mathsf Q)^{-2}$,
+\[
+ \sum_{\varkappa:\,y\in V}|V|\mathsf W(\varkappa)\le\sum_{n\ge0}(n+1)^2\mathsf Q^n+\ee^{8u}\sum_{n\ge3}n\mathsf Q^{n-1}\le\mathsf F^\flat_{\le2}.
+\]
+\emph{Maximum degree at most $\Delta\ge3$.} Here $\max\{2u,\mathsf q_\Delta\}<1$, so $0<\varrho_\Delta<1$, $\varrho_\Delta^\Delta=\mathsf Q/\zeta$ and $\mathsf q_\Delta<1$. Apply Lemma~\ref{lem:cmp-count}(a) with $\ell=\varrho_\Delta$, $p=1-\varrho_\Delta$: for a cluster through $y$, with $v=|V|$, $n=|C|$,
+\[
+ \frac{\mathsf W(\varkappa)}{p^n\ell^{\Delta v-2n}}=\frac{\mathsf Q^{v-1}\zeta^{n-v+1}}{p^n\ell^{\Delta v-2n}}=\frac{\zeta}{\mathsf Q}\Bigl(\frac{\mathsf Q}{\zeta\ell^{\Delta}}\Bigr)^{v}\Bigl(\frac{\zeta\ell^2}{p}\Bigr)^n=\frac\zeta{\mathsf Q}\,\mathsf q_\Delta^{\,n}.
+\]
+With $v\le n+1$ and $(n+1)\mathsf q_\Delta^n\le(1-\mathsf q_\Delta)^{-1}$, multiplying by $v\,p^n\ell^{\Delta v-2n}$ and summing gives $\sum_{\varkappa:\,y\in V}|V|\mathsf W(\varkappa)\le\mathsf F^\flat_\Delta$ by Lemma~\ref{lem:cmp-count}(a).
+
+In both cases \eqref{eq:cmp-flow-sum} and the supremum over $A$ give $D_N(S)\le2s\,9^{s-1}\mathsf F^\flat\varepsilon_N$, and $D_N(S)\le2$ always; this is \eqref{eq:cmp-window}, with a constant independent of the volume, of the graph and of the position of $S$. Paired limits (when they exist, $N$ fixed first) inherit the bound, and the envelope
+for all $N\ge0$ follows exactly as in the proof of Theorem~\ref{thm:sqrt-correction}, using $N^{-1/8}\le2^{1/8}(N+1)^{-1/8}$ for $N\ge N_{\rm b}$ and the trivial bound $2$ for $N<N_{\rm b}$. The lower bound of Theorem~\ref{thm:all-hopping} is not used, and no claim is made outside the windows.
+\end{proof}
+
+\subsection*{Comparison of the windows}
+\begin{lemma}[Windows]\label{lem:cmp-windows}
+Let $0<u\le1/8$. Then $\mathsf Q\le16u/15$, $\zeta\ge8u$ and $\mathsf Q/\zeta\le2/15$. Moreover:
+\begin{enumerate}
+\item[(a)] ($\Delta=2$.) $\{q_{\rm par}<1\}\subsetneq\{u:\mathsf Q<1\}$.
+\item[(b)] ($\Delta\ge3$.) $\mathsf q_\Delta<q_{\rm par}/2$ on $(0,1/8]$, and $\{q_{\rm par}<1\}\subsetneq\{u:\max\{2u,\mathsf q_\Delta\}<1\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Termwise, $\mathrm I_0(2u)\le\sum u^{2j}/j!=\ee^{u^2}$ and $\mathrm I_1(2u)\le u\ee^{u^2}$. With $x=4u^2\le1/16$, $\ee^x\le(1-x)^{-1}$ gives $\mathrm I_0^4-1\le x/(1-x)\le u/(1-x)$ (as $4u^2\le u$) and $\mathrm I_1\mathrm I_0^3\le u/(1-x)$, so
+$\mathsf Q\le u/(1-4u^2)\le16u/15$; also $\zeta\ge8u$, so $\mathsf Q/\zeta\le2/15$.
+
+(a) Here $q_{\rm par}=(1+\zeta)\zeta/2<1$ forces $\zeta<1$ (otherwise $(1+\zeta)\zeta\ge2$), i.e.\ $u<\tfrac18\log2<1/8$, and then $\mathsf Q\le2/15<1$ by the first part. At $u=1/8$: $\mathsf Q\le2/15<1$ while $q_{\rm par}=\ee(\ee-1)/2>1$.
+
+(b) First, $\ee^2<\frac{331}{45}+\frac{32}{945}=\frac{6983}{945}<\frac{15}2$ (the first seven terms of the series, plus a geometric bound $\tfrac43\cdot\tfrac{2^7}{7!}$ on the tail), so $\mathsf Q/\zeta\le2/15<\ee^{-2}$ and
+$\varrho_\Delta<\ee^{-a}$ with $a=2/\Delta$. Since $r\mapsto r^2/(1-r)$ increases on $(0,1)$, and $\ee^{2a}-\ee^a\ge a+\tfrac32a^2$,
+\[
+ \frac{\varrho_\Delta^2}{1-\varrho_\Delta}<\frac1{\ee^{2a}-\ee^a}\le\frac1{a+3a^2/2}=\frac{\Delta^2}{2\Delta+6}\le\frac{\Delta-1}2\le\frac{B_\Delta}4,
+\]
+where $\Delta^2\le(\Delta-1)(\Delta+3)$ and $B_\Delta\ge2(\Delta-1)$ (Bernoulli: $(1+\frac1{\Delta-2})^{\Delta-2}\ge2$). Hence $\mathsf q_\Delta<B_\Delta\zeta/4\le q_{\rm par}/2$ (as $\xi\ge1$). For the inclusion, $B_\Delta\ge4$ and $\zeta(1/8)=\ee-1>1.7$ give $q_{\rm par}\ge2\zeta>1$ for $u\ge1/8$,
+so $\{q_{\rm par}<1\}=[0,u_{\rm par})$ with $u_{\rm par}<1/8$ (Lemma~\ref{lem:cmp-regions}). On $(0,u_{\rm par}]$ we have $2u<1/4$ and $\mathsf q_\Delta<1/2$. Since $\mathsf q_\Delta$ is continuous in $u>0$, the inequality $\max\{2u,\mathsf q_\Delta\}<1$ persists on a neighbourhood of $u_{\rm par}$, so the inclusion is strict.
+\end{proof}
+
+\begin{remark}[Certificates]
+At $u=2/5$, $v=u^2=4/25$: the ratios of successive terms are $v/(j+1)^2\le v/4$ for $\mathrm I_0(4/5)$ with $j\ge1$, and $v/[(j+1)(j+2)]\le v/2$ for $\mathrm I_1(4/5)$ with $j\ge0$, so $\mathrm I_0\le1+\frac v{1-v/4}=\frac76$ and $\mathrm I_1\le\frac u{1-v/2}=\frac{10}{23}$, whence
+$\mathsf Q(2/5)\le\max\{\frac{1105}{1296},\frac{1715}{2484}\}=\frac{1105}{1296}<1$, while $q_{\rm par}(2/5)\ge(1+\tfrac{16}5)\tfrac{16}5\cdot\tfrac12>1$ for $\Delta=2$. For $\Delta\ge3$ and
+$(\Delta,u)=(3,\tfrac1{12}),(4,\tfrac1{16}),(6,\tfrac1{30})$, use $\mathsf Q/\zeta\le\tfrac2{15}<\hat\varrho^{\Delta}$ with $\hat\varrho=\tfrac35,\tfrac58,\tfrac34$ (so $\varrho_\Delta<\hat\varrho$), monotonicity of $r^2/(1-r)$ and $\zeta<(1-2u)^{-4}-1$ (from $\ee^{2u}<(1-2u)^{-1}$):
+$\mathsf q_\Delta<\frac{6039}{6250},\frac{14125}{19208},\frac{109881}{153664}$, all below $1$, while $q_{\rm par}\ge B_\Delta(1+4\Delta u)\,4u$ ($\zeta\ge8u$, $\xi\ge1+4\Delta u$) equals at least $\frac83,\frac{27}8,\frac{375}{128}>1$.
+\end{remark}

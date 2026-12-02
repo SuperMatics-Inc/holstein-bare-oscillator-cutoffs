@@ -1,0 +1,332 @@
+\section{Proof of the zero-hopping limit}\label{app:zero-order-proof}
+
+\begin{proof}
+Throughout, $N\to\infty$ through the integers, $M=N+1$,
+$\varphi_N=N^{-1/8}\ee^{-bN+h\sqrt N}$, and $C,c>0$ are constants depending
+only on $\beta,\omega,g$. Vectors are real. For vectors $x,y$ let $xy^{\mathsf T}$
+be the operator $z\mapsto\langle y,z\rangle x$, so $\norm{xy^{\mathsf T}}_1=\norm x\norm y$.
+The operator $xy^{\mathsf T}+yx^{\mathsf T}$ has eigenvalues $\langle x,y\rangle\pm\norm x\norm y$ on
+$\operatorname{span}\{x,y\}$ and vanishes off it, so
+\begin{equation}\label{eq:zl-sym}
+ \norm{xy^{\mathsf T}+yx^{\mathsf T}}_1=2\norm x\norm y .
+\end{equation}
+
+\medskip\noindent\textbf{Part 1. Reduction to one site.}
+At $t=0$ the Hamiltonian and its compression to $\{n_x\le N\ \text{for all }x\}$
+are sums of commuting one-site terms. Hence both Gibbs states are product
+states, with the one-site factors $\rho=\ee^{-\beta h_x}/Z_1$,
+$Z_1=\Tr\ee^{-\beta h_x}$, and $\sigma_N=\ee^{-\beta Ph_xP}/\Tr\ee^{-\beta Ph_xP}$
+($P=\mathbf 1_{\{n_x\le N\}}$, the exponential taken on $\operatorname{ran}P$), the same in every
+allowed finite volume containing $S$ and in the paired limits. Both factors are
+block diagonal in the electronic occupation, so $\rho^{\otimes s}-\sigma_N^{\otimes s}$
+and its sign are even, and $\sigma_N=P\sigma_NP$ makes the compression of the
+observable immaterial. Trace duality gives
+\begin{equation}\label{eq:zl-D}
+ D_N(S)=\norm{\rho^{\otimes s}-\sigma_N^{\otimes s}}_1 .
+\end{equation}
+The electronic states have $q_x=-1,0,0,1$, so $h_x$ is $\omega n$ on two neutral
+blocks and $\omega n\pm g(\mathsf a+\mathsf a^*)$ on the charged ones, $\mathsf a=b_x$.
+Conjugation by $(-1)^n$ flips the sign of $\mathsf a+\mathsf a^*$ and commutes with $P$ and $n$,
+and the theorem depends on $g$ only through $\abs g$; so take $g>0$. Both charged
+blocks are then unitarily equivalent to $H=\omega n-g(\mathsf a+\mathsf a^*)$ on
+$\ell^2(\mathbb N_0)$.
+
+Let $e_m$ be the number basis, $P=\mathbf 1_{\{n\le N\}}$, $Q=1-P$, $K(\tau)=\ee^{-\tau H}$,
+$L=g\sqrt M\,(e_Me_N^{\mathsf T}+e_Ne_M^{\mathsf T})$, $H_0=H+L$ ($H$ with the link between
+$N$ and $M$ removed; it commutes with $P$ and equals $PHP$ on $\operatorname{ran}P$),
+$K_0(\tau)=\ee^{-\tau H_0}$ and $X_N=K(\beta)-PK_0(\beta)P$. Up to unitary equivalence
+$\ee^{-\beta h_x}=r^n\oplus r^n\oplus K(\beta)\oplus K(\beta)$ and
+$\ee^{-\beta Ph_xP}=Pr^n\oplus Pr^n\oplus PK_0(\beta)P\oplus PK_0(\beta)P$, so
+\begin{equation}\label{eq:zl-blocks}
+ \ee^{-\beta h_x}-\ee^{-\beta Ph_xP}\cong Qr^n\oplus Qr^n\oplus X_N\oplus X_N,\qquad
+ \norm{Qr^n}_1=\frac{r^{M}}{1-r}=o(\varphi_N),
+\end{equation}
+the two copies of $X_N$ being related by parity conjugation, which commutes with every
+$\mathbf 1_{\{n>B\}}$. By Duhamel's formula and the entrywise domination
+\eqref{eq:exp-domination} (case $t=0$: expand both semigroups in the off-diagonal
+part, which is entrywise nonnegative and entrywise smaller for $H_0$ than for $H$),
+\begin{equation}\label{eq:zl-dom}
+ K(\tau)-K_0(\tau)=\int_0^\tau K(\tau-\theta)\,L\,K_0(\theta)\,d\theta,\qquad
+ 0\le K_0(\tau)_{mm'}\le K(\tau)_{mm'},
+\end{equation}
+so $\norm{K_0(\tau)e_m}\le\nu_m(\tau):=\norm{K(\tau)e_m}$, and
+$\nu_m(\tau)^2=\langle e_m,K(2\tau)e_m\rangle$.
+
+\medskip\noindent\textbf{Part 2. Heat kernel and scalar bounds.}
+For $\tau>0$ put $r_\tau=\ee^{-\omega\tau}$, $c_\tau=\alpha(1-r_\tau)$,
+$h_\tau=2\alpha\sinh\omega\tau$ (so $h_\beta=h$) and
+$\kappa_\tau=\exp\bigl(\tau g^2/\omega-\alpha^2(1-r_\tau)\bigr)$. Then
+\begin{equation}\label{eq:zl-nf}
+ K(\tau)=\kappa_\tau\,\ee^{c_\tau\mathsf a^*}\,r_\tau^{\,n}\,\ee^{c_\tau\mathsf a}.
+\end{equation}
+Both sides equal $1$ at $\tau=0$. With $c_\tau'=g\,r_\tau$, $\kappa_\tau'=g\,c_\tau\kappa_\tau$
+and $r^n\mathsf a=r^{-1}\mathsf a\,r^n$, the $\tau$-derivative of the right side is
+$\kappa\,\ee^{c\mathsf a^*}[gc+gr\,\mathsf a^*-\omega n+g\,\mathsf a]\,r^n\ee^{c\mathsf a}$. Since
+$\mathsf a\,\ee^{c\mathsf a^*}=\ee^{c\mathsf a^*}(\mathsf a+c)$,
+$n\,\ee^{c\mathsf a^*}=\ee^{c\mathsf a^*}(n+c\mathsf a^*)$ and $-\omega c+g=gr$, this is $-H$ times the
+right side. Expanding the exponentials,
+\begin{equation}\label{eq:zl-ent}
+ \langle e_m,K(\tau)e_{m'}\rangle=\kappa_\tau\sqrt{m!\,m'!}\sum_{l=0}^{\min(m,m')}
+ \frac{r_\tau^{\,l}\,c_\tau^{\,m+m'-2l}}{l!\,(m-l)!\,(m'-l)!}.
+\end{equation}
+For $m=m'$ and $j=m-l$ this is $\kappa_\tau r_\tau^m\Lambda_m(c_\tau^2/r_\tau)$ with
+$\Lambda_m(y)=\sum_{j=0}^m\binom mj y^j/j!$. As $r_{2\tau}=r_\tau^2$ and
+$c_{2\tau}^2/r_{2\tau}=\alpha^2(r_\tau^{-1}-r_\tau)^2=h_\tau^2$,
+\begin{equation}\label{eq:zl-nu}
+ \nu_m(\tau)^2=\kappa_{2\tau}\,r_\tau^{2m}\,\Lambda_m(h_\tau^2),\qquad
+ \kappa_{2\tau}\le\ee^{2\tau g^2/\omega}.
+\end{equation}
+Also $c_{2\beta}=r\,h$, and $\Tr K(\beta)=\ee^\gamma/(1-r)$ (the spectrum of $H$ is
+$\{\omega k-g^2/\omega\}_{k\ge0}$), which gives $Z_1$.
+
+Let $I(z)=\sum_{j\ge0}z^j/(j!)^2=\frac1\pi\int_0^\pi\ee^{2\sqrt z\cos\phi}d\phi$. Since
+$1-\cos\phi\ge2\phi^2/\pi^2$ on $[0,\pi]$, $I(z)\le\ee^{2\sqrt z}$ and
+$I(z)\le\frac{\sqrt\pi}4z^{-1/4}\ee^{2\sqrt z}$. As $\binom mj\le m^j/j!$ we have
+$\Lambda_m(y)\le I(ym)$, and \eqref{eq:zl-nu} gives, for $\tau\ge0$ and $m\ge0$,
+\begin{equation}\label{eq:zl-B1}
+ \nu_m(\tau)\le\ee^{\tau g^2/\omega}\,\ee^{-\omega\tau m+h_\tau\sqrt m},
+\end{equation}
+and, because $h_\tau\ge h_{\beta/2}$ for $\tau\ge\beta/2$, for $m\ge1$
+\begin{equation}\label{eq:zl-B2}
+ \nu_m(\tau)\le E_1\,\ee^{\tau g^2/\omega}\,m^{-1/8}\ee^{-\omega\tau m+h_\tau\sqrt m},
+ \qquad E_1=\tfrac{\pi^{1/4}}2\bigl(2\alpha\sinh(b/2)\bigr)^{-1/4}.
+\end{equation}
+
+\begin{lemma}\label{lem:zl-saddle}
+Let $m\to\infty$, $y_m\to y_0\in(0,\infty)$, $x_m=\sqrt{y_mm}$ and
+$w_j=\binom mj y_m^j/(j!\,\Lambda_m(y_m))$. Then
+\[
+ \Lambda_m(y_m)=(1+o(1))\,\ee^{-y_0/2}\,
+ \ee^{2x_m}/(2\sqrt\pi\,x_m^{1/2}),
+\]
+and for each $\epsilon>0$ there are $c_\epsilon>0$ and $C_\epsilon$ with
+$\sum_{|j-x_m|>\epsilon x_m}w_j\le C_\epsilon\ee^{-c_\epsilon\sqrt m}$.
+\end{lemma}
+\begin{proof}
+Put $z=x_m^2$ and $p_j=z^j/((j!)^2I(z))$. Laplace's method for
+\[I(z)=\pi^{-1}\ee^{2x_m}\int_0^\pi\ee^{-2x_m(1-\cos\phi)}d\phi\] (the bound above controls
+$\phi$ away from $0$) gives $I(z)=(1+o(1))\ee^{2x_m}/(2\sqrt{\pi x_m})$. For fixed real
+$t$, $\mathbb E_p\ee^{tj}=I(z\ee^t)/I(z)$, so $x_m^{-1}\log\mathbb E_p\ee^{tj}\to2(\ee^{t/2}-1)$;
+and $t(1\pm\epsilon)-2(\ee^{t/2}-1)>0$ for small $t$ with $\pm t>0$. Chernoff's bound gives
+$\Pr_p(|j-x_m|>\epsilon x_m)\le2\ee^{-c_\epsilon x_m}$. Next,
+$\binom mj=m^jd_j/j!$ with $d_j=\prod_{i<j}(1-i/m)\in[0,1]$, so
+$\Lambda_m(y_m)=I(z)\,\mathbb E_pd_j$ and $w_j=p_jd_j/\mathbb E_pd_j$. For
+$|j-x_m|\le\epsilon x_m$, $\log d_j=-j^2/(2m)+O(m^{-1/2})=-\tfrac12y_0(1+O(\epsilon))+o(1)$;
+with $d_j\le1$ and the exponentially small $p$-mass outside the window,
+$\mathbb E_pd_j=(1+o(1))\ee^{-y_0/2}$ after $\epsilon\to0$. This is the first claim, and the
+second follows from $w_j\le p_j/\mathbb E_pd_j$.
+\end{proof}
+
+\medskip\noindent\textbf{Part 3. Column asymptotics, alignment, shift.}
+By \eqref{eq:zl-nu} with $\tau=\beta$, $y_m=h^2$ and the lemma,
+$\nu_m(\beta)=(1+o(1))\,C_{\rm col}\,m^{-1/8}\ee^{-bm+h\sqrt m}$ with
+$C_{\rm col}=\kappa_{2\beta}^{1/2}\ee^{-h^2/4}(2\sqrt\pi\,h^{1/2})^{-1/2}$ and
+$\kappa_{2\beta}^{1/2}=\exp(\gamma-\alpha^2(1-r^2)/2)$. Since $h^2=\alpha^2(1-r^2)^2/r^2$,
+$-\alpha^2(1-r^2)/2-h^2/4=h^2/4-v_2/2$, so this is the constant of the theorem. Put
+$A_N=\nu_M(\beta)=\norm{K(\beta)e_M}$. As $\ee^{-bM}=r\ee^{-bN}$ and $\sqrt M-\sqrt N\to0$,
+\begin{equation}\label{eq:zl-AN}
+ A_N/\varphi_N\to r\,C_{\rm col}>0,\qquad \nu_{M+k}(\beta)/A_N\to r^k\quad(k\ \text{fixed}),
+\end{equation}
+and by \eqref{eq:zl-B2}, since $\sqrt{M+k}-\sqrt M\le k/(2\sqrt M)$ and $h/(2\sqrt M)\le b/2$ for
+large $N$,
+\begin{equation}\label{eq:zl-colbound}
+ \nu_{M+k}(\beta)/A_N\le C\,\ee^{-bk/2}\qquad(k\ge0,\ N\ \text{large}).
+\end{equation}
+
+\smallskip\noindent\emph{Alignment beyond the cut.} Fix $k\ge0$. By \eqref{eq:zl-ent} with
+$\tau=2\beta$, $m=M$, $m'=M+k$, $j=M-l$ and $c_{2\beta}=rh$, the ratio of
+$\langle e_M,K(2\beta)e_{M+k}\rangle$ to $A_N^2=\langle e_M,K(2\beta)e_M\rangle$ is
+\[
+ r^k\,\mathbb E_w\Bigl[h^k\sqrt{\tfrac{(M+k)!}{M!}}\,\tfrac{j!}{(j+k)!}\Bigr],
+\]
+with $w$ the weights of the lemma for $y_m=h^2$, $x_M=h\sqrt M$. By the lemma
+$j/(h\sqrt M)\to1$ in $w$-probability, so the bracket tends to $1$; it is at most $2^{3k/2}$ if
+$j\ge h\sqrt M/2$ and $M\ge k$, and at most $h^k(M+k)^{k/2}$ otherwise, an event of probability
+$\le C\ee^{-c\sqrt M}$. Hence $\langle e_M,K(2\beta)e_{M+k}\rangle/A_N^2\to r^k$, and expanding
+the squared norm with \eqref{eq:zl-AN},
+\begin{equation}\label{eq:zl-align}
+ \Bigl\|\frac{K(\beta)e_{M+k}}{A_N}-r^k\frac{K(\beta)e_M}{A_N}\Bigr\|^2
+ =\frac{\nu_{M+k}(\beta)^2-2r^k\langle e_M,K(2\beta)e_{M+k}\rangle+r^{2k}A_N^2}{A_N^2}\to0 .
+\end{equation}
+
+\smallskip\noindent\emph{Short-time shift.} Put $\mu=\partial_\tau h_\tau|_{\tau=\beta}=2g\cosh b$, fix
+$\xi\ge0$ and let $\theta=\xi/\sqrt N$. For $\eta\in\{1,\tfrac12\}$ and $\tau=\beta-\eta\theta$:
+$\kappa_{2\tau}/\kappa_{2\beta}\to1$, $r_\tau^{2M}/r^{2M}=\ee^{2\eta\omega\theta M}$, and by the lemma with
+$y_M=h_\tau^2\to h^2$, $\Lambda_M(h_\tau^2)/\Lambda_M(h^2)=(1+o(1))\ee^{2(h_\tau-h)\sqrt M}$ with
+$(h_\tau-h)\sqrt M=-\eta\mu\xi+o(1)$. By \eqref{eq:zl-nu},
+$\ee^{-2\omega\theta N}\nu_M(\beta-\theta)^2/A_N^2\to\ee^{-2\mu\xi}$ and
+$\ee^{-\omega\theta N}\nu_M(\beta-\theta/2)^2/A_N^2\to\ee^{-\mu\xi}$. Since
+$\langle K(\beta-\theta)e_M,K(\beta)e_M\rangle=\nu_M(\beta-\theta/2)^2$, expanding the squared norm gives
+\begin{equation}\label{eq:zl-shift}
+ \Bigl\|\ee^{-\omega\theta N}\frac{K(\beta-\theta)e_M}{A_N}
+   -\ee^{-\mu\xi}\frac{K(\beta)e_M}{A_N}\Bigr\|\to0
+ \qquad(\theta=\xi/\sqrt N,\ \xi\ \text{fixed}).
+\end{equation}
+
+\medskip\noindent\textbf{Part 4. Cut estimates and product localization.}
+Put $h'=h_{\beta/2}$, \[\delta=h-2h'=4\alpha\sinh(b/2)(\cosh(b/2)-1)>0.\] Here $\lambda=2\delta/\beta$,
+$U=K(\beta/2)$, $U_0=K_0(\beta/2)$, $V=U-U_0$ and $\Theta_N=\norm{U-PU_0P}_1$.
+Lemma~\ref{lem:rank-two-path}, applied with $\beta/2$ in place of $\beta$ (so $b/2$ and $h'$ replace
+$b$ and $h$) to the constant charge path $q\equiv-1$, gives for $N\ge N_{b/2}$
+\[
+ \Theta_N\le W_{b/2}\,N^{-1/8}\ee^{-bN/2+h'\sqrt N},\qquad
+ \Theta_N^2\le W_{b/2}^2\,N^{-1/8}\ee^{-\delta\sqrt N}\varphi_N=o(\varphi_N).
+\]
+As $U_0$ commutes with $P$, $\Theta_N$ bounds the trace norms of $PUQ$, $QUP$, $QUQ$ and
+$PVP=P(U-PU_0P)P$, and $QVP=QUP$. Because $U$ is symmetric and $\norm\cdot_2\le\norm\cdot_1$,
+\begin{equation}\label{eq:zl-tail}
+ \Tr(QK(\beta))=\norm{UQ}_2^2=\norm{PUQ}_2^2+\norm{QUQ}_2^2\le2\Theta_N^2,\qquad
+ \norm{PV^2P}_1\le\norm{PVP}_1^2+\norm{QVP}_2^2\le2\Theta_N^2 ,
+\end{equation}
+both $o(\varphi_N)$ (here $PV^2P=(PVP)^2+(QVP)^{\mathsf T}(QVP)$).
+
+\smallskip\noindent\emph{Product localization.} For $N\ge1$ and $0\le\theta\le\beta/2$,
+\begin{equation}\label{eq:zl-prod}
+ \nu_M(\beta-\theta)\,\nu_N(\theta)\le E_1\,\ee^{\gamma+h}\,\varphi_N\,\ee^{-\lambda\sqrt N\theta}.
+\end{equation}
+Indeed \eqref{eq:zl-B2} (for the first factor, $\beta-\theta\ge\beta/2$) and \eqref{eq:zl-B1} give the
+exponent $-\omega(\beta-\theta)M-\omega\theta N=-bM+\omega\theta\le-bN$, the prefactor
+$\ee^\gamma M^{-1/8}\le\ee^\gamma N^{-1/8}$, and
+$h_{\beta-\theta}\sqrt M+h_\theta\sqrt N\le h+f(\theta)\sqrt N$, where
+$f(\theta)=h_\theta+h_{\beta-\theta}=4\alpha\sinh(b/2)\cosh(\omega\theta-b/2)$. This $f$ is convex on
+$[0,\beta/2]$ with $f(0)=h$ and $f(\beta/2)=h-\delta$, so $f(\theta)\le h-\lambda\theta$.
+
+\medskip\noindent\textbf{Part 5. The charged block $X_N$.}
+Put $u_N=PK(\beta)e_M/A_N$, $w_N^+=\sum_{k\ge0}r^ke_{M+k}$, $w_N^-=\sum_{j=0}^Nr^{j+1}e_{N-j}$ and
+$w_N=w_N^-+w_N^+=\sum_{n\ge0}r^{|n-M|}e_n$. Then
+$\norm{w_N^+}^2=(1-r^2)^{-1}$, $\norm{w_N^-}^2\to r^2(1-r^2)^{-1}$, and
+\begin{equation}\label{eq:zl-wnorm}
+ \norm{w_N}^2\to\frac{1+r^2}{1-r^2}.
+\end{equation}
+
+\smallskip\noindent\emph{Boundary vector.} Since $K(\beta)\ge0$ and $e_M=Qe_M$,
+$\norm{QK(\beta)e_M}\le\norm{QK(\beta)Q}\le\Tr(QK(\beta))=o(A_N)$ by \eqref{eq:zl-tail}, so
+$\norm{u_N}\to1$. Moreover
+\begin{equation}\label{eq:zl-lowcoord}
+ \langle e_{N-j},u_N\rangle\to0\quad(j\ \text{fixed}),\qquad
+ \langle e_n,u_N\rangle\to0\quad(n\ \text{fixed}).
+\end{equation}
+For the first, by \eqref{eq:zl-B1},
+\[
+\langle e_{N-j},K(\beta)e_M\rangle
+=\langle Ue_{N-j},Ue_M\rangle
+\le\nu_{N-j}(\beta/2)\nu_M(\beta/2)
+\le C_j\ee^{-bN+2h'\sqrt M}.
+\]
+Division by $A_N\ge c\varphi_N$ leaves $C_jN^{1/8}\ee^{-\delta\sqrt N+o(1)}\to0$. For the second,
+\eqref{eq:zl-ent} with $m=n\le B$, $m'=M$ and $\sqrt{M!}/(M-l)!\le M^{l/2}/\sqrt{(M-l)!}$ gives
+$\langle e_n,K(\beta)e_M\rangle\le C_B(1+c_\beta)^{M+B}M^{B/2}/\sqrt{(M-B)!}=\ee^{-(M/2)\log M+O(M)}=o(\varphi_N)$.
+Since $\norm{u_N}\le2$ and $\sum_jr^{j+1}<\infty$, dominated convergence gives
+\begin{equation}\label{eq:zl-uw}
+ \langle u_N,w_N^+\rangle=0,\qquad \langle u_N,w_N^-\rangle\to0,\qquad
+ \norm{\mathbf 1_{\{n\le B\}}u_N}\to0\ \ (B\ \text{fixed}).
+\end{equation}
+
+\smallskip\noindent\emph{Blocks of $X_N$.} As $K_0(\beta)$ commutes with $P$,
+$X_N=P(K(\beta)-K_0(\beta))P+PK(\beta)Q+QK(\beta)P+QK(\beta)Q$, and
+$\norm{QK(\beta)Q}_1=\Tr(QK(\beta))=o(A_N)$.
+
+\smallskip\noindent\emph{Crossing block (profile above the cut).} We have
+\[
+ \frac{PK(\beta)Q}{A_N}-u_N(w_N^+)^{\mathsf T}
+ =\sum_{k\ge0}\frac{P\bigl(K(\beta)e_{M+k}-r^kK(\beta)e_M\bigr)}
+ {A_N}e_{M+k}^{\mathsf T},
+\]
+whose trace norm is at most the sum over $k$ of
+$\norm{K(\beta)e_{M+k}/A_N-r^kK(\beta)e_M/A_N}$. Each term tends to
+$0$ by \eqref{eq:zl-align}, and is at most $C\ee^{-bk/2}+\ee^{-bk}$ by \eqref{eq:zl-colbound}; so
+\begin{equation}\label{eq:zl-cross}
+ \bigl\|PK(\beta)Q/A_N-u_N(w_N^+)^{\mathsf T}\bigr\|_1\to0 .
+\end{equation}
+
+\smallskip\noindent\emph{Return block (profile below the cut).} By $U^2-U_0^2=UV+VU-V^2$,
+\[
+ P(K(\beta)-K_0(\beta))P=PUVP+PVUP-PV^2P,\qquad PVUP=(PUVP)^{\mathsf T},
+\]
+The last term is $o(A_N)$ in trace norm by \eqref{eq:zl-tail}. By
+\eqref{eq:zl-dom}, $UV=\int_0^{\beta/2}K(\beta-\theta)LK_0(\theta)d\theta$.
+Because $e_M^{\mathsf T}K_0(\theta)P=0$, only $e_Me_N^{\mathsf T}$
+in $L$ contributes. Substituting $\theta=\xi/\sqrt N$,
+\begin{equation}\label{eq:zl-ret}
+ \frac{PUVP}{A_N}=g\sqrt{\tfrac MN}\int_0^{\beta\sqrt N/2}a_N(\xi)\,v_N(\xi)^{\mathsf T}d\xi,\quad
+ a_N=\ee^{-\omega\theta N}\frac{PK(\beta-\theta)e_M}{A_N},\quad
+ v_N=\ee^{\omega\theta N}K_0(\theta)e_N .
+\end{equation}
+\emph{Limit of $v_N$.} Index $\operatorname{ran}P$ by $j=N-n\in\{0,\dots,N\}$, and let
+$\iota_N:\ell^2(\mathbb N_0)\to\operatorname{ran}P$, $\iota_Nx=\sum_{j\le N}x_je_{N-j}$ (a contraction). There
+$PHP=\omega(N-j)-g\,\mathcal J_N$, with $\mathcal J_N$ the symmetric
+tridiagonal matrix with $(\mathcal J_N)_{j,j+1}=\sqrt{N-j}$, so $v_N(\xi)=\exp(\xi\Gamma_N)e_0$,
+$\Gamma_N=\omega\,\mathrm{diag}(j)/\sqrt N+gW_N$, $W_N=\mathcal J_N/\sqrt N$ with entries in $[0,1]$ and column sums
+at most $2$. Expanding in $gW_N$ about the diagonal $\omega j/\sqrt N\ge0$, the $\ell$-th term is entrywise
+nonnegative, moves the index by at most $\ell$, and has $\ell^1$-norm at most
+$\ee^{\omega\xi\ell/\sqrt N}(2g\xi)^\ell/\ell!$. Each term converges to the corresponding term for the
+adjacency matrix $J$ of the half-line $\mathbb N_0$, and the bounds are summable uniformly in $N\ge\xi^2$. Hence
+\begin{equation}\label{eq:zl-vlim}
+ \norm{v_N(\xi)-\iota_Nv(\xi)}\to0,\quad v(\xi)=\exp(g\xi J)e_0,\qquad \norm{v(\xi)}\le\ee^{2g\xi}\quad(\norm J\le2).
+\end{equation}
+By \eqref{eq:zl-shift}, $\norm{a_N(\xi)-\ee^{-\mu\xi}u_N}\to0$. So the integrand of \eqref{eq:zl-ret} differs from
+$\ee^{-\mu\xi}u_N(\iota_Nv(\xi))^{\mathsf T}$ by a rank-one operator whose trace norm tends to $0$ for each $\xi$. It is dominated
+by $C(\ee^{-\lambda\xi}+\ee^{-(\mu-2g)\xi})$: by \eqref{eq:zl-dom}, $\norm{a_N}\norm{v_N}\le\nu_M(\beta-\theta)\nu_N(\theta)/A_N\le C\ee^{-\lambda\xi}$
+by \eqref{eq:zl-prod} and $A_N\ge c\varphi_N$, and $\norm{\ee^{-\mu\xi}u_N(\iota_Nv(\xi))^{\mathsf T}}_1\le2\ee^{-(\mu-2g)\xi}$, where
+$\mu-2g=2g(\cosh b-1)>0$. Dominated convergence (the integrand extended by $0$ beyond $\beta\sqrt N/2$) and $\sqrt{M/N}\to1$ give
+$\|PUVP/A_N-u_N(\iota_Nw^\infty)^{\mathsf T}\|_1\to0$ with $w^\infty=g\int_0^\infty\ee^{-\mu\xi}v(\xi)d\xi=g(\mu-gJ)^{-1}e_0$ (Neumann series,
+$\norm{gJ}\le2g<\mu$). The vector $w_j=r^{j+1}$ is square summable and solves $(\mu-gJ)w=ge_0$, that is,
+$\mu w_0-gw_1=g$ and $\mu w_j-g(w_{j-1}+w_{j+1})=0$ for $j\ge1$, because $\mu=g(r+r^{-1})$; so $w^\infty_j=r^{j+1}$ and
+$\iota_Nw^\infty=\sum_{j\le N}r^{j+1}e_{N-j}=w_N^-$, whence
+\begin{equation}\label{eq:zl-retfinal}
+ \bigl\|PUVP/A_N-u_N(w_N^-)^{\mathsf T}\bigr\|_1\to0,\qquad
+ \bigl\|PVUP/A_N-w_N^-u_N^{\mathsf T}\bigr\|_1\to0 .
+\end{equation}
+
+\smallskip\noindent\emph{Assembly.} By \eqref{eq:zl-cross}, \eqref{eq:zl-retfinal} and the block decomposition,
+\begin{equation}\label{eq:zl-X}
+ X_N/A_N=u_Nw_N^{\mathsf T}+w_Nu_N^{\mathsf T}+Y_N,\qquad \norm{Y_N}_1\to0 .
+\end{equation}
+By \eqref{eq:zl-sym}, $\norm{u_N}\to1$ and \eqref{eq:zl-wnorm}, $\norm{X_N}_1/A_N\to2\sqrt{(1+r^2)/(1-r^2)}$. By \eqref{eq:zl-uw},
+$\Tr X_N/A_N=2\langle u_N,w_N\rangle+\Tr Y_N\to0$, so $\Tr X_N=o(A_N)$. For fixed $B$ let
+$R=\mathbf 1_{\{n>B\}}$. Then $(1-R)u_N\to0$ by \eqref{eq:zl-uw}, $(1-R)w_N^+=0$ for $M>B$, and $(1-R)w_N^-\to0$ (its
+coordinates $r^{N-n+1}$, $n\le B$, tend to $0$). Since $X-RXR=(1-R)X+RX(1-R)$ and the trace norms of
+$(1-R)(xy^{\mathsf T}+yx^{\mathsf T})$ and $(xy^{\mathsf T}+yx^{\mathsf T})(1-R)$ are at most $\norm{(1-R)x}\norm y+\norm{(1-R)y}\norm x$,
+\begin{equation}\label{eq:zl-pinch}
+ \norm{X_N-RX_NR}_1=o(A_N).
+\end{equation}
+
+\medskip\noindent\textbf{Part 6. Normalization, one site, and the support $S$.}
+Let $\Delta=\rho-\sigma_N$, $Z_N=\Tr\ee^{-\beta Ph_xP}$ and $\mathcal D=\ee^{-\beta h_x}-\ee^{-\beta Ph_xP}$. By
+\eqref{eq:zl-blocks} and $\Tr X_N=o(A_N)$, $Z_1-Z_N=\Tr\mathcal D=o(A_N)$, and
+\[
+ \Delta=\frac{\mathcal D}{Z_1}+\ee^{-\beta Ph_xP}\Bigl(\frac1{Z_1}-\frac1{Z_N}\Bigr),\qquad
+ \Bigl\|\ee^{-\beta Ph_xP}\Bigl(\frac1{Z_1}-\frac1{Z_N}\Bigr)\Bigr\|_1=\frac{|Z_1-Z_N|}{Z_1}=o(A_N).
+\]
+The blocks in \eqref{eq:zl-blocks} are orthogonal, so $\norm{\mathcal D}_1/A_N\to4\sqrt{(1+r^2)/(1-r^2)}$, and with
+\eqref{eq:zl-AN}
+\begin{equation}\label{eq:zl-onesite}
+ \frac{\norm{\Delta}_1}{\varphi_N}\to\frac{4r\,C_{\rm col}}{Z_1}\sqrt{\frac{1+r^2}{1-r^2}}=\frac{C_\infty(s)}s .
+\end{equation}
+For fixed $B$ let $R_B=\mathbf 1_{\{n_x>B\}}$ (identity on the electronic space). By \eqref{eq:zl-blocks}, \eqref{eq:zl-pinch} and the
+same argument for the normalization term (its pinching error is at most $2|Z_1-Z_N|/Z_1$),
+\begin{equation}\label{eq:zl-pinchone}
+ \norm{\Delta-R_B\Delta R_B}_1=o(A_N).
+\end{equation}
+
+\emph{Upper bound.} Telescoping, $\rho^{\otimes s}-\sigma_N^{\otimes s}=\sum_{x=1}^s\rho^{\otimes(x-1)}\otimes\Delta\otimes\sigma_N^{\otimes(s-x)}$,
+so $D_N(S)\le s\norm{\Delta}_1$ by \eqref{eq:zl-D}.
+
+\emph{Lower bound.} Put $T=\rho^{\otimes s}-\sigma_N^{\otimes s}$ and expand with $\sigma_N=\rho-\Delta$. The terms with $\Delta$
+in exactly one factor give $Y=\sum_x\Delta_{(x)}\otimes\rho^{\otimes(s-1)}$ ($\Delta$ at position $x$). A term with
+$\Delta$ in $k\ge2$ factors has trace norm at most $\norm{\Delta}_1^k\le2^{k-2}\norm\Delta_1^2$ (as $\norm\Delta_1\le2$), and there are
+$\binom sk$ of them, so $\norm{T-Y}_1\le3^s\norm{\Delta}_1^2=O(\varphi_N^2)=o(\varphi_N)$ by \eqref{eq:zl-onesite}. Put
+$\bar R_B=1-R_B$ and $p_B=\Tr(\bar R_B\rho)$. The projections $\Pi_x=R_B$ on site $x$ tensored with $\bar R_B$ on the other sites are
+mutually orthogonal, so pinching gives $\norm T_1\ge\sum_x\norm{\Pi_xT\Pi_x}_1$, and
+$\norm{\Pi_xT\Pi_x}_1\ge\norm{\Pi_xY\Pi_x}_1-\norm{T-Y}_1$. In $\Pi_xY\Pi_x$ the term with $\Delta$ at $x$ is $R_B\Delta R_B$ on site $x$
+tensored with $\bar R_B\rho\bar R_B$ elsewhere, of trace norm $\norm{R_B\Delta R_B}_1\,p_B^{\,s-1}$. A term with $\Delta$ at another
+site $x'$ has trace norm at most $\norm{\bar R_B\Delta\bar R_B}_1=\norm{\bar R_B(\Delta-R_B\Delta R_B)\bar R_B}_1=o(A_N)$ by
+\eqref{eq:zl-pinchone}, the other factors $R_B\rho R_B$, $\bar R_B\rho\bar R_B$ having trace norm at most $1$. With
+$\norm{R_B\Delta R_B}_1\ge\norm\Delta_1-o(A_N)$,
+\[
+ D_N(S)\ge s\,p_B^{\,s-1}\norm{\Delta}_1-o(\varphi_N).
+\]
+Dividing by $\varphi_N$ and using \eqref{eq:zl-onesite},
+$p_B^{\,s-1}C_\infty(s)\le\liminf D_N(S)/\varphi_N\le\limsup D_N(S)/\varphi_N\le C_\infty(s)$. As $B\to\infty$, $p_B\to1$
+because $\rho$ is a state, so $D_N(S)/\varphi_N\to C_\infty(s)$.
+\end{proof}

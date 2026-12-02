@@ -1,0 +1,74 @@
+\subsection{Exact cavity asymptotics with an explicit rate on the charge-flow windows}
+
+\noindent\textbf{Conventions.}
+Fix $\beta,\omega>0$, $g\ne0$, $t\in\mathbb R$ and an integer $\Delta\ge2$, and use the notation of Theorem~\ref{thm:sqrt-correction}: $b=\beta\omega$, $r=\ee^{-b}$, $\alpha=g/\omega$, $\gamma=\beta g^2/\omega$, $h=2|\alpha|\sinh b$, $a=\alpha^2(1-r)^2/r$, $\delta_{\rm sh}=h-2\sqrt a>0$, $\lambda_0=2\delta_{\rm sh}/\beta$, the constants $J=W_{\rm b}$, $T_{\rm b}$, $N_{\rm b}$, and $u=\beta|t|$. Here $h$ and $a$ are the sharp-asymptotic constants, distinct from the local-modulus theorem's $h$ and $a$; $G=|g|$ is local to this subsection and differs from the combinatorial $G$ there. The block size $B$ below is also local to this subsection. The constant $\mathsf K_1$ in the mixed comparison differs from the unadorned $K_1$ in the expansion below. Put
+\[
+ \varphi_N=N^{-1/8}\ee^{-bN+h\sqrt N},\qquad \varepsilon_N=J\varphi_N .
+\]
+Note that $\varphi_N$ coincides with the scale factor $F_N$ of Theorems~\ref{thm:zero-rate} and~\ref{thm:fg-asymptotic} ($\varphi_N=F_N$).
+Let $Z_1=\Tr\ee^{-\beta\mathfrak h_x}=2(1+\ee^{\gamma})/(1-r)$ be the one-site partition function and $C_1=C_\infty(1)=(4rC_{\rm col}/Z_1)\sqrt{(1+r^2)/(1-r^2)}>0$ the constant of Theorem~\ref{thm:zero-limit}. For $p,d>0$ put $T(p,d)=\sup_{y>0}y^p\ee^{-dy}=(p/(\ee d))^p$. All constants below are explicit finite functions of $(\beta,\omega,g,\Delta,s,u)$ through the quantities of this paragraph and of the next one.
+
+\noindent\textbf{Charge-flow weights, windows and the tilt.}
+For $\nu\ge0$ and $m\in\mathbb Z$ let $\mathrm I_m(2\nu)=\sum_{j\ge0}\nu^{2j+|m|}/(j!(j+|m|)!)$ and
+\[
+ \zeta(\nu)=\ee^{8\nu}-1,\qquad \mathsf Q(\nu)=\max\{\mathrm I_0(2\nu)^4-1,\ \mathrm I_1(2\nu)\mathrm I_0(2\nu)^3\}.
+\]
+For $\nu>0$ put $\mathsf F^\flat_{\le2}(\nu)=(1+\mathsf Q)(1-\mathsf Q)^{-3}+\ee^{8\nu}(1-\mathsf Q)^{-2}$ and, for $\Delta\ge3$, $\varrho_\Delta=(\mathsf Q/\zeta)^{1/\Delta}$, $\mathsf q_\Delta=\zeta\varrho_\Delta^2/(1-\varrho_\Delta)$, $\mathsf F^\flat_\Delta=(\zeta/\mathsf Q)/(1-\mathsf q_\Delta)$, all evaluated at $\nu$; with no argument, $\mathsf Q,\zeta,\dots$ denote the values at $\nu=u$. These are the quantities $Q$, $Z$, $\ell$, $q$, $\mathcal F$, $\mathcal F_\Delta$ of Theorem~\ref{thm:two-copy-window}, renamed to avoid clashes with partition functions. At $\nu=0$ they have the continuous limits $\mathsf Q=0$, $\varrho_\Delta=8^{-1/\Delta}$, $\mathsf q_\Delta=0$, $\mathsf F^\flat_\Delta=8$, $\mathsf F^\flat_{\le2}=2$. The \emph{window} is
+\[
+ \mathcal W_\Delta=\{\nu\ge0:\mathsf Q(\nu)<1\}\ (\Delta=2),\qquad \mathcal W_\Delta=\{\nu\ge0:\max\{2\nu,\mathsf q_\Delta(\nu)\}<1\}\ (\Delta\ge3),
+\]
+and $\mathsf F^\flat$ denotes $\mathsf F^\flat_{\le2}$ for $\Delta=2$ and $\mathsf F^\flat_\Delta$ for $\Delta\ge3$. \emph{We assume $u\in\mathcal W_\Delta$.} By continuity $\mathcal W_\Delta$ is relatively open in $[0,\infty)$. Every $\nu\in\mathcal W_\Delta$ has $\nu<1/2$: for $\Delta\ge3$ by definition, and for $\Delta=2$ because $\mathrm I_0(2\nu)\ge1+\nu^2$ gives $4\nu^2\le(1+\nu^2)^4-1\le\mathsf Q(\nu)<1$. Hence Lemma~\ref{lem:cmp-bessel} (which needs $0<\nu<1$; for $\nu=0$ everything below is trivial) applies with $u$ replaced by any $\nu\in\mathcal W_\Delta$, and gives $0<\mathsf Q(\nu)<\zeta(\nu)$ for $\nu>0$. The \emph{tilt} is $a_0=1+2^{-j}$, with $j\ge0$ the least integer such that $a_0u\in\mathcal W_\Delta$ (it exists since $\mathcal W_\Delta$ is relatively open and contains $u$; $a_0=2$ if $u=0$). Thus $1<a_0\le2$, and $a_0$ depends only on $(u,\Delta)$.
+
+A \emph{cluster} in a finite graph $\Gamma=(X,E)$ is a pair $\varkappa=(V,C)$, where $C\subset E$ is nonempty and connected and $V$ is its set of endpoints, or $C=\emptyset$ and $V=\{v\}$ is one vertex; $v=|V|\le n+1$ with $n=|C|$. For $x\in X$ and $S\subset X$ let $\mathcal C(x,S)$ be the set of clusters with $x\in V$ and $V\cap S\ne\emptyset$. For $\nu\in\mathcal W_\Delta$ put
+\[
+ \mathsf W_\nu(\varkappa)=\mathsf Q(\nu)^{|V|-1}\zeta(\nu)^{|C|-|V|+1}\qquad(0^0=1),
+\]
+so that $\mathsf W_\nu(\varkappa)=1$ for $C=\emptyset$, $\mathsf W_0(\varkappa)=0$ for $C\ne\emptyset$, and $\mathsf W_\nu$ increases with $\nu$. Write $\mathsf W=\mathsf W_u$.
+
+\medskip\noindent\textbf{Admissible systems.}
+An \emph{admissible system} $(\Gamma,(t_e))$ is a finite simple graph $\Gamma=(X,E)$ with at most $\Delta$ edges at each vertex and real numbers $|t_e|\le|t|$. The model of Theorem~\ref{thm:local-modulus} has $t_e=t$; scaled strengths are used only in the proof of Theorem~\ref{thm:cavity-asymptotic}, and deleting vertices or edges keeps a system admissible. We use the notation of Theorem~\ref{thm:local-modulus}: $\mathcal H=\mathcal B\otimes\mathfrak F(\mathfrak f)$, oscillators $\mathfrak a_y$, $\mathfrak n_y=\mathfrak a_y^*\mathfrak a_y$, fermions $c_{y\sigma}$, parity $\pi$, algebras $\mathfrak A_Y\supset\mathfrak A_Y^{\rm ev}$ and charges $q_y=\sum_\sigma c^*_{y\sigma}c_{y\sigma}-1$. Let $\mathfrak h_y=\omega\mathfrak n_y+gq_y(\mathfrak a_y+\mathfrak a_y^*)$ and $V_e=-t_e\sum_\sigma(c^*_{y\sigma}c_{z\sigma}+c^*_{z\sigma}c_{y\sigma})$ for $e=\{y,z\}$, so $\|V_e\|\le2|t|$. With $p_y=\mathbf 1_{\{\mathfrak n_y\le N\}}$ and $P_U=\prod_{y\in U}p_y$, let $B_U$ and $H_U=B_U+V_{E_\Gamma}$ be the operators of Lemma~\ref{lem:onsite-construction}(vi), with cutoff $N$ at the sites of $U$ and none elsewhere. Then $H_U=P_UHP_U$ on finite vectors, $\ee^{-\beta H_U}$ is trace class, $Z^\Gamma_U=\Tr\ee^{-\beta H_U}$ and $\langle A\rangle_U=\Tr[A\ee^{-\beta H_U}]/Z^\Gamma_U$. Thus $U=\emptyset$ is the full state and $U=X$ the cutoff state. By Lemma~\ref{lem:onsite-construction}(vi),
+\begin{equation}\label{eq:cav-ons}
+ \Tr\ee^{-\beta B_U}=\prod_{y\in X}z^U_y,\qquad z^U_y=\sum_{\eta\in\{0,1\}^2}\Tr\ee^{-\beta P_Nh_{gq(\eta)}P_N}\ (y\in U),
+\end{equation}
+and without $P_N$ for $y\notin U$, where $h_\kappa=\omega\mathfrak a^*\mathfrak a+\kappa(\mathfrak a+\mathfrak a^*)$ and $q(\eta)=\eta_\uparrow+\eta_\downarrow-1$. Since $\langle0|h_\kappa|0\rangle=0$, Peierls' inequality gives $z^U_y\ge4$ for $y\in U$. Put $Z_{\rm ons}(Y;U)=\prod_{y\in Y}z^U_y$. For one site, $P=p_N$, $Y_N=\ee^{-\beta\mathfrak h_x}-\ee^{-\beta P\mathfrak h_xP}$, $Z_N=\Tr\ee^{-\beta P\mathfrak h_xP}$, $L_N=Y_N/Z_1$ and $z_N=\Tr L_N=1-Z_N/Z_1$; interlacing gives $Z_N\le Z_1$, so $0\le z_N<1$.
+
+Lemma~\ref{lem:cmp-words} also applies with $t$ replaced by $t_{e(\lambda)}$. Indeed, expanding the finite sum in each Duhamel slot now gives the factor $\prod_{j=1}^m t_{e(\lambda_j)}$ for a word of length $m$. The same Schatten-H\"older estimate bounds its trace norm by $(\beta|t|)^m\Tr\ee^{-\beta B}/m!$; summing over the finite alphabet gives an absolutely convergent trace-norm series. Thus the proof and its word majorants are unchanged. The same holds for Lemmas~\ref{lem:cmp-resolved}, \ref{lem:cmp-cavity} and~\ref{lem:cmp-component} and for \eqref{eq:cmp-diff}, because the edge strengths enter the word operators only through the product $\prod_jt_{e(\lambda_j)}$, of modulus at most $|t|^m$; all bounds depend on the strengths only through $u=\beta|t|$.
+
+\medskip
+\refstepcounter{theorem}\label{def:cavity-ratio}\noindent\textbf{Definition \thetheorem\ (cavity partition ratio).}
+Let $\Lambda=(X,E)$ be a finite simple graph with edge strength $t$ and $x\in X$. Let $Z_\Lambda=Z^\Lambda_\emptyset=\Tr\ee^{-\beta H_\emptyset}$ be its full partition function (no cutoff, so it does not depend on $N$) and $Z_{\Lambda-x}$ that of $\Lambda-x$, the graph obtained by deleting $x$ and the edges at $x$, with the same parameters ($Z_{\Lambda-x}=1$ if $X=\{x\}$). The \emph{cavity partition ratio} is
+\[
+ d_{\Lambda,x}=\frac{Z_1\,Z_{\Lambda-x}}{Z_\Lambda}.
+\]
+At $t=0$, $Z_\Lambda=Z_1^{|X|}$, so $d_{\Lambda,x}=1$. It equals the cavity weight $w_{\Lambda,x}=w_x$ of the full model in Proposition~\ref{prop:cavity-weights} and Theorem~\ref{thm:fg-asymptotic} ($d_{\Lambda,x}=w_{\Lambda,x}=w_x$), whose degree $d_x$ we write $\deg x$ here.
+
+\begin{theorem}[Exact rescaled cavity asymptotics with an explicit rate]\label{thm:cavity-asymptotic}
+Let $g\ne0$, $\beta,\omega>0$, $t\in\mathbb R$, an integer $\Delta\ge2$ with $u=\beta|t|\in\mathcal W_\Delta$, and an integer $s\ge1$. For a finite simple graph $\Lambda=(X,E)$ with at most $\Delta$ edges at every vertex, $N\ge N_{\rm b}$ and $S\subset X$ with $|S|=s$, let $D^\Lambda_N(S)$ be the supremum of $|\langle A\rangle_\emptyset-\langle A\rangle_X|$ over $A\in\mathfrak A_S^{\rm ev}$, $\|A\|\le1$. There are explicit finite constants $K$ and $N_0\ge N_{\rm b}$, depending only on $(\beta,\omega,g,\Delta,s,u)$ and given in \eqref{eq:cav-const}, such that (a), (b) and (c) hold, and (e) holds with a function $\varpi$ that is not explicit:
+\begin{enumerate}
+\item[(a)] (Uniform asymptotics with a rate.) For all $N\ge N_0$, all such $\Lambda$ and all such $S$,
+\[
+ \Bigl|\frac{D^\Lambda_N(S)}{\varphi_N}-C_1\sum_{x\in S}d_{\Lambda,x}\Bigr|\le K\,N^{-1/16}.
+\]
+The constants are uniform over the volume, over the graph class and over the position of $S$; no practical threshold $N_0$ is claimed, and the exponent $1/16$ and the size of $K$ are not claimed to be sharp.
+\item[(b)] (Weights.) For every finite simple graph $\Lambda$, every $x$ and every $t\in\mathbb R$,
+$\mathrm{e}^{-\deg x\,u^2}\le\operatorname{sech}^2\varsigma_x\le 2/(2+\sinh^2\varsigma_x)\le d_{\Lambda,x}\le1$ with $\varsigma_x=\sqrt{\deg x}\,u$, and $1-d_{\Lambda,x}\le\deg x\,u^2/2$ (Proposition~\ref{prop:cavity-weights}(a),(b)); $d_{\Lambda,x}=1$ if and only if $\deg x\cdot t=0$. In particular $d_{\Lambda,x}\ge\ee^{-\Delta u^2}$, and for $N\ge N_0$
+\[
+ (sC_1\ee^{-\Delta u^2}-KN^{-1/16})\,\varphi_N\ \le\ D^\Lambda_N(S)\ \le\ (sC_1+KN^{-1/16})\,\varphi_N .
+\]
+\item[(c)] (Paired limits.) Let $\Lambda_k\supset S$ be finite graphs with at most $\Delta$ edges at every vertex such that the full local expectations $\langle A\rangle^{\Lambda_k}_\emptyset$ converge for every $A\in\mathfrak A_S^{\rm ev}$ and, for every $N\ge N_{\rm b}$, the cutoff local expectations $\langle A\rangle^{\Lambda_k}_X$ converge for every $A\in\mathfrak A_S^{\rm ev}$. Then for every $N\ge N_{\rm b}$ the limit $D^\infty_N(S)=\lim_kD^{\Lambda_k}_N(S)$ exists and equals the supremum of the difference of the two limiting local states, and $d_x=\lim_kd_{\Lambda_k,x}$ exists for every $x\in S$, with $\ee^{-\Delta u^2}\le d_x\le1$. For every $N\ge N_0$
+\[\begin{gathered}
+ \Bigl|\frac{D^\infty_N(S)}{\varphi_N}-C_1\sum_{x\in S}d_x\Bigr|\le K\,N^{-1/16},\qquad\text{hence}\qquad\\
+ N^{1/8}\ee^{bN-h\sqrt N}D^\infty_N(S)\longrightarrow C_1\sum_{x\in S}d_x\quad(N\to\infty).
+\end{gathered}\]
+Here $N$ is fixed first; the limit $k\to\infty$ is taken at fixed $N$, and $N\to\infty$ afterwards.
+\item[(d)] (Scope.) The statements are for $u\in\mathcal W_\Delta$, fixed $\Delta$, fixed support size $s$, and fixed $N$ in the limits of (c). The graph-dependent cavity weights $d_{\Lambda,x}$ are not replaced by a common constant, and no claim is made that different graphs have equal coefficients. The rate in (a) is explicit, with $K$ and $N_0$ given by \eqref{eq:cav-const}, and neither the exponent $1/16$ nor $K$ is claimed to be sharp. In (e) the correction $\mathsf A_1N^{-1/4}$ is exact at this order, but $\varpi$ is defined as a supremum that is only shown to tend to zero: no quantitative modulus for the $o(N^{-1/4})$ term, and no explicit $N$ beyond which $\varpi(N)$ lies below a given tolerance, is claimed; the next term of the expansion is not computed, and the remainder is not claimed to have a closed form. Nothing is claimed outside the windows, that is for $u\notin\mathcal W_\Delta$, for growing support or for a rate uniform in $s$, or for the existence, uniqueness or phases of infinite-volume or site-deleted Gibbs limits. Numerical values of $D^\Lambda_N(S)$ at finite $N$ are not part of the statements.
+\item[(e)] (Second order.) Let $\mathsf V=2r^2(1+r^4)/[(1-r^2)^2(1+r^2)^2]$ and $\mathsf A_1=\sqrt{\mathsf V/(2h)}>0$ (the constants $V$ and $A$ of \eqref{eq:zr-AV}). There is a function $\varpi$ on the integers $N\ge N_0$, with values in $[0,\infty)$ and $\varpi(N)\to0$ as $N\to\infty$, depending only on $(\beta,\omega,g,t,\Delta,s)$, such that for all $N\ge N_0$ and all $\Lambda$, $S$ as in (a)
+\[
+ \Bigl|\frac{D^\Lambda_N(S)}{\varphi_N}-C_1\bigl(1+\mathsf A_1N^{-1/4}\bigr)\sum_{x\in S}d_{\Lambda,x}\Bigr|\le\varpi(N)\,N^{-1/4}.
+\]
+Under the hypotheses of (c) the same holds for $D^\infty_N(S)$ and $d_x$ (at fixed $N$, then $k\to\infty$). Since $d_{\Lambda,x}\ge\ee^{-\Delta u^2}$, the first correction to the leading term is strictly positive, of relative size $\mathsf A_1N^{-1/4}$, uniformly in $\Lambda$ and $S$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Proof strategy.}
+On each charge-flow window $\mathcal W_\Delta$, the cluster-flow weights satisfy a uniform vertex-weighted bound (summed via the degree-dependent window parameters with a small tilt $a_0>1$), which gives a volume-uniform mixed-versus-full comparison and an exponential-scale one-site tail bound for the full state. Along the site-by-site telescoping path from $U=\emptyset$ to $U=X$, each single-site cutoff step at $x$ splits its cluster words into class $\Xi$ (no copy-$2$ hopping letter at $x$) and class (i) (at least one copy-$2$ letter at $x$). Class-(i) words force an electron charge change at $x$, hence a neutral zero-charge interval on the Duhamel simplex; a heat-kernel normal form and link Duhamel estimate turn typical neutral gaps into a subleading $N^{-\nu_\vartheta}$ gain, while exponentially tilted cluster weights suppress long words. Class-$\Xi$ words vanish up to a small trace correction when $x\notin S$, and decouple $(x,2)$ exactly when $x\in S$ to yield the cavity partition ratio times the one-site difference $L_N$ paired with the cavity state on $\Lambda-x$; interpolating the couplings at $x$ identifies each finite-cutoff ratio with $d_{\Lambda,x}$. Combining this cavity expansion with the one-site high-block localization and pinching yields (a) at $\vartheta=1/8$ and the uniform second-order expansion (e) at $\vartheta=7/16$, while (c) follows from trace-norm Cauchy convergence of the local states. The explicit constants \eqref{eq:cav-const} and the proof of Theorem~\ref{thm:cavity-asymptotic} are in Appendix~\ref{app:cavity-asymptotic-proof}.

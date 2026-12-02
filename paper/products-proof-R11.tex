@@ -1,0 +1,314 @@
+\section{Proofs of the product comparisons}\label{sec:product-proofs}
+\subsection*{Onsite comparison and activity differences}
+The onsite trace-distance bound used in the rate $r_N$ will be denoted by
+$v$. To give the estimate explicitly, put $M=N+1$,
+$m=\lfloor M^{1/4}\rfloor$, $K=(\sqrt m+|g|/\omega)^2+1$ and
+$D=1-(K/M)^2$. If $D\leq 0$, take $v=2$. Otherwise the auxiliaries are
+\[
+ z=\frac{(\sqrt{m-1}+K/\sqrt M)^2}{D}-(m-1),\qquad
+ a=\beta\omega z-\log(1-e^{-\beta\omega m}),\qquad
+ v=\min(2,\sqrt{2a}).
+\]
+Indeed, write $\mathfrak a$ for a generic one-mode annihilator.
+In an electronic charge sector the oscillator term, up to its
+sector scalar, is $\omega(\mathfrak a+\zeta)^*(\mathfrak a+\zeta)$, with
+$\zeta=(g/\omega)(n_\uparrow+n_\downarrow-1)$. On the span of its first
+$j+1$ displaced number states, $j<m$, a unit vector $\psi$ satisfies
+\[
+ \|(\mathfrak a+\zeta)\psi\|\leq\sqrt j,\qquad
+ \|\mathfrak a^*\mathfrak a\psi\|\leq j+2|\zeta|\sqrt{j+1}+\zeta^2\leq K.
+\]
+The bound $\|\mathfrak a^*\mathfrak a\psi\|\leq
+j+2|\zeta|\sqrt{j+1}+\zeta^2\leq K$ follows by conjugating
+$\mathfrak a^*\mathfrak a$ by the displacement and using
+$\|(\mathfrak a+\mathfrak a^*)\varphi\|\leq 2\sqrt{j+1}\|\varphi\|$ on the undisplaced
+span. 
+With $p_N$ the one-oscillator cutoff projection, the number bound
+implies $\|(1-p_N)\psi\|\leq K/M$. The commutator
+$[\mathfrak a,p_N]=-\sqrt M\,|N\rangle\langle M|$ gives
+$\|(\mathfrak a+\zeta)p_N\psi\|\leq\sqrt j+K/\sqrt M$. For $D>0$ the projection
+is injective on the trial span. The min-max principle bounds the $j$th
+Galerkin energy, after subtracting the scalar, by
+$\omega(\sqrt j+K/\sqrt M)^2/D\leq\omega(j+z)$: the increment over $j$
+is nondecreasing in $j$. Summing these first $m$ weights gives a ratio
+of Galerkin to full partition functions at least
+$e^{-\beta\omega z}(1-e^{-\beta\omega m})$ in each charge sector, and hence
+after summing the same positive electronic scalar weights. The energy
+expectation of $\sigma_{x,N}$ for the full onsite term equals its
+Galerkin energy expectation. Consequently its relative entropy with
+respect to $\rho_x$ equals the logarithm of the ratio of the full to the
+Galerkin onsite partition function. The Pinsker inequality proved in
+Appendix~\ref{sec:entropy-appendix} gives $\|\rho_x-\sigma_{x,N}\|_1\leq v$.
+Here $K=O(M^{1/4})$ and expanding the numerator of $z$ gives
+$z=O(M^{-1/8})$; hence $v\to 0$. On $v<1$ we use the rate auxiliaries
+$L=\log(1/v)$, $\ell=\lfloor\sqrt L\rfloor$, and
+\begin{equation}\label{eq:prod-allowance}
+ a_N=4(2\ell+3)/L+2^{1-\ell},\qquad
+ \eta=4(k+2\ell+2)/L+2^{1-\ell},\qquad a_N\leq\eta\leq k a_N.
+\end{equation}
+Thus $r_N=\min(1,a_N)$ on this branch and $r_N=1$ for $v\geq1$, as in the
+shared rate. For finite $N$, the formula for $v$ is strictly positive;
+as $N\to\infty$, $L\to\infty$ and $\ell/L\to0$, so $r_N\to0$.
+
+We record the fractional-power estimate, whose matrix form is attributed
+to Birman, Koplienko and Solomyak \cite{bks}. For positive trace-class
+$A,C$ and $0<s<1$, with $p=1/s$,
+\[
+ \|A^s-C^s\|_p\leq\|A-C\|_1^s.
+\]
+First take $n\times n$ matrices and set $J=C+(A-C)_+=A+(C-A)_+$.
+For $x\geq0$ one has
+$x^s=c_s\int_0^\infty r^{s-1}x/(x+r)\,dr$, where
+$c_s^{-1}=\int_0^\infty u^{s-1}/(1+u)\,du$; this follows by scaling for
+$x>0$ and holds directly at $x=0$. For $0<U\leq V$, conjugating by
+$U^{-1/2}$ gives a matrix at least $I$, whose inverse is at most $I$ by
+diagonalization. Conjugating back gives $V^{-1}\leq U^{-1}$. Therefore
+$X(X+rI)^{-1}=I-r(X+rI)^{-1}$ increases in matrix order, and the integral
+applied to the eigenvalues gives $A^s\leq J^s$ and $C^s\leq J^s$. In particular
+$A^s-C^s\leq J^s-C^s$. The $k$th largest eigenvalue of the left matrix
+is at most that of the right: the span of the first $k$ eigenvectors on
+the left intersects the span of the last $n-k+1$ on the right,
+and a unit vector in that intersection compares the two Rayleigh
+quotients. Since $J^s-C^s\geq0$, this gives
+\[
+ \operatorname{Tr}\bigl((A^s-C^s)_+\bigr)^p
+ \leq \operatorname{Tr}(J^s-C^s)^p .
+\]
+For positive matrices $Y,Z$ and $p\geq1$,
+$\operatorname{Tr}(Y+Z)^p\geq\operatorname{Tr}Y^p+\operatorname{Tr}Z^p$.
+Indeed $R=(\sqrt Y,\sqrt Z)$ has $RR^*=Y+Z$, while $R^*R$ has diagonal
+blocks $Y,Z$. For each positive eigenvalue the maps $R$ and
+$R^*/\lambda$ identify the two $\lambda$-eigenspaces. In the combined
+eigenbases of the diagonal blocks, scalar Jensen on the spectral
+weights of $R^*R$ bounds each diagonal entry of $(R^*R)^p$ below by
+the $p$th power of the corresponding diagonal entry of $R^*R$.
+Summing proves the trace inequality. Apply it to $Y=C^s$ and
+$Z=J^s-C^s$ to bound $\operatorname{Tr}(J^s-C^s)^p$ by
+$\operatorname{Tr}(J-C)$. Exchanging $A,C$ bounds the corresponding
+negative-part trace by $\operatorname{Tr}(J-A)$. Adding the two gives
+$\|A^s-C^s\|_p^p\leq\operatorname{Tr}|A-C|$.
+
+For general $A,C$, let $A_n,C_n$ be their own finite-rank spectral
+truncations to the first $n$ positive eigenvalues (or all of them if
+there are fewer). Apply the matrix estimate on the common finite
+span of their ranges. The trace-norm tails
+$\|A-A_n\|_1=\operatorname{Tr}(A-A_n)$ and $\|C-C_n\|_1$ tend to zero.
+Also $\|A^s-A_n^s\|_p^p=\operatorname{Tr}(A-A_n)$ by the eigenvalue
+expansion and $sp=1$, and the same holds for $C$. Thus both sides
+converge by the respective norm triangle inequalities, proving the
+estimate in infinite dimension. At $s=1$ it is an equality. In particular,
+for any finite set $Y$ of sites, tensor telescoping and the unit Schatten
+$1/s$ norms of normalized heat powers give
+\begin{equation}\label{eq:prod-heat}
+ \|\rho_Y^s-\sigma_{Y,N}^s\|_{1/s}\leq |Y|v^s,
+\end{equation}
+where the densities are the products over $Y$. These products and the
+factorizations below hold in the graded electron algebra: the densities,
+hopping letters, and sources used here are even. In particular disjoint
+even onsite factors commute and act as tensor factors after ordering the
+sites, which gives the stated product norm.
+
+Write $x_*=2\beta|t|$, $\delta=e^{x_*}-1$, and
+$\delta_2=e^{2x_*}-1$. Each edge hopping term is even and has norm at most
+$2|t|$, since each of its two spin hoppings has norm $|t|$. It commutes
+with the oscillator cutoff. The onsite heat is trace class (each
+oscillator is displaced in a fixed electronic sector); at finite volume
+the Dyson expansion with bounded hopping converges absolutely in trace
+norm. In fact, after division by the product onsite partition function,
+Schatten H\"older bounds each traced word by the product of the bounded
+letter norms, using heat powers with gap lengths summing to one. The
+same H\"older estimate before tracing gives trace-norm convergence.
+
+For a nonempty connected bond set $\gamma$, let $z_\gamma$ be the sum of
+normalized integrated Dyson words occupying exactly $\gamma$. For a
+bounded even source $B$ supported on $S$, introduce one marked insertion
+by differentiating the exponential with exponent $-\beta H+\xi B$ at
+$\xi=0$. Let $b_B(F)$ be the activity of the marked component, for a bond
+set $F$ whose every connected component touches $S$, including $F=\varnothing$.
+A word with $j$ hopping letters has ordered simplex volume $1/j!$ after
+summing the $j+1$ mark positions; the source has no factor of $\beta$.
+If $n$ distinct bonds are occupied, the sum over onto assignments of $j$
+letters to them, with weights $x_*^j/j!$, is $(e^{x_*}-1)^n$: group the
+assignments by their positive multiplicities on the $n$ bonds. It follows
+that at both endpoints
+\begin{equation}\label{eq:prod-activity-size}
+ |z_\gamma|\leq\delta^{|\gamma|},\qquad
+ |b_B(F)|\leq\|B\|\delta^{|F|}.
+\end{equation}
+For an empty set the zeroth power is one, including at $t=0$.
+In a cutoff word the projections needed to compress the source are
+already supplied by adjacent positive powers of $\sigma_{Y,N}$, and the
+hopping acts unchanged on retained vectors. No identification of a
+compressed full heat kernel with a Galerkin heat kernel is used.
+
+For $v<1$, replace the $j+2$ normalized heat factors of a marked word
+one by one and use \eqref{eq:prod-heat} with H\"older. The error is at
+most $|Y|\sum_i v^{s_i}$ times the product of the letter norms, where
+$Y$ contains the source and all bond endpoints and the gaps $s_i$ sum
+to one. Under the uniform ordered simplex each such gap has density
+$(j+1)(1-s)^j$ on $[0,1]$, by the volume of the remaining simplex. The
+mean of the sum is therefore at most $(j+1)(j+2)/L\leq 4\,2^j/L$.
+An unmarked word with $j\geq1$ has $j+1$ gaps and obeys the same bound
+with $j(j+1)/L$ in place of $(j+1)(j+2)/L$. The exponential bound
+follows from the cases $j=0,1$ and the ratio $(j+3)/(j+1)\leq 2$ for
+$j\geq1$. Zero gaps have measure zero. For $n\leq\ell$ the support has
+at most $k+2\ell$ sites and summing the words with the extra $2^j$
+replaces $\delta^n$ by $\delta_2^n$. For $n>\ell$ use the sum of the
+individual activity bounds and $2\delta\leq\delta_2$. Thus, writing a
+superscript $N$ for the cutoff activity, one has
+\begin{equation}\label{eq:prod-activity-diff}
+ |z_\gamma^N-z_\gamma|\leq\eta\delta_2^{|\gamma|},\qquad
+ |b_B^N(F)-b_B(F)|\leq\eta\|B\|\delta_2^{|F|}.
+\end{equation}
+This includes the empty marked set; there is no empty unmarked polymer.
+
+\subsection*{Normalization and marked-root bounds}
+For a vertex set $W$, let $Z(W)$ denote the sum over families of
+pairwise vertex-disjoint ordinary polymers with vertex sets contained in
+$W$, weighted by products of their activities. At the physical endpoints,
+$Z(\Lambda)$ is the partition function divided by its onsite value.
+In fact, each occupied edge set splits uniquely into its connected
+components. Disjoint components factor under the even onsite trace, and
+the sum over interleavings of ordered times is the shuffle partition of
+the product of the component simplices. With one mark, all components
+touching $S$ are joined through that mark and factor from the others by
+the same argument. If $R(F)=S\cup V(F)$, where $V(F)$ is the set of bond
+endpoints, the normalized marked sum consequently has the form
+\begin{equation}\label{eq:prod-normalized-root}
+ f=\sum_F b_B(F)\,\frac{Z(\Lambda\setminus R(F))}{Z(\Lambda)}.
+\end{equation}
+At the endpoints this equals the respective expectation by Duhamel's
+formula and trace cyclicity. The expression also defines the normalized
+sum at complex activities whenever its denominator is nonzero.
+
+Set $\Delta=2d$. To count $n$-bond roots, explore from all sites in $S$
+in a fixed breadth-first order, examining each bond at most once. Record
+a one for a selected bond and a zero otherwise, adding its endpoints to
+the exploration if selected. At most $k+2n$ vertices are reached, so
+padding to $\Delta(k+2n)$ bits gives an injective encoding with $n$ ones.
+For $u=1/(4\Delta)$, the binomial theorem gives the bound
+\begin{equation}\label{eq:prod-root-count}
+ \binom{\Delta(k+2n)}{n}
+ \leq (1+u)^{\Delta k}\left(\frac{(1+u)^{2\Delta}}{u}\right)^n.
+\end{equation}
+For ordinary connected sets of $n\geq1$ bonds through a fixed vertex the
+same encoding gives at most $2^{\Delta(1+2n)}\leq G^n$ possibilities.
+Because $4\beta|t|\leq 1/(144G+1)$ and $e^s\leq(1-s)^{-1}$ for
+$0\leq s<1$, $\delta_2\leq1/(144G)$. Thus on the polydisc
+$|z_\gamma|\leq\delta_2^{|\gamma|}$ the one-site sum is bounded by
+\begin{equation}\label{eq:prod-one-site-sum}
+ \sup_v\sum_{\gamma:\,v\in V(\gamma)}|z_\gamma|e^{|V(\gamma)|}
+ \leq \sum_{n\geq1}(G e^2\delta_2)^n\leq \frac1{15},
+\end{equation}
+using $e<3$ and $|V(\gamma)|\leq2|\gamma|$.
+
+Here the needed normalization bound can be shown directly from
+\eqref{eq:prod-one-site-sum}. Induct on $|W|$ to prove nonvanishing and
+$|Z(W\setminus\{v\})/Z(W)|\leq e^{1/15}$ for $v\in W$, starting with
+$Z(\varnothing)=1$. Partitioning the sum according to the unique polymer
+covering $v$, if any, gives
+\[
+ \frac{Z(W)}{Z(W\setminus\{v\})}
+ =1+\sum_{\substack{\gamma:\,v\in V(\gamma)\\ V(\gamma)\subset W}}
+      z_\gamma\frac{Z(W\setminus V(\gamma))}{Z(W\setminus\{v\})}.
+\]
+By successive single-site deletions in smaller sets the correction is
+bounded in modulus by
+\[
+ \sum_{\gamma:\,v\in V(\gamma)}|z_\gamma|
+ e^{(|V(\gamma)|-1)/15}\leq e^{-1/15}/15.
+\]
+The ratio is therefore at least $e^{-1/15}$ in modulus, since
+$e^{1/15}\geq1+1/15$.
+This closes the induction. The ratio for deleting $R(F)$ is consequently
+at most $e^{|R(F)|/15}\leq e^{(k+2|F|)/15}$, the needed marked-root
+attachment bound. This argument applies to complex activities and does
+not require that they come from Gibbs densities.
+
+Put $E=19/60$ and
+\[
+ q=e^{2/15}(1+u)^{2\Delta}\delta_2/u.
+\]
+The factor $1/u$ is required by \eqref{eq:prod-root-count}. The bounds
+$e^{2/15}\leq15/13$ and $(1+u)^{2\Delta}\leq e^{1/2}\leq2$ give
+$q\leq 5\Delta/(78G)\leq 5/(78\cdot4096)<1/16$. The middle inequality
+uses $\Delta\geq4$ and the decrease of $\Delta/2^{3\Delta+2}$, whose
+successive ratio is $(\Delta+1)/(8\Delta)$. Suppose the root activities
+have modulus at most $2\|B\|\delta_2^n$ and vanish for $n<h$.
+Using \eqref{eq:prod-root-count}, $|R(F)|\leq k+2n$, and
+$(1+u)^{\Delta k}\leq e^{k/4}$, the sum in
+\eqref{eq:prod-normalized-root} is bounded by
+\begin{equation}\label{eq:prod-root-majorant}
+ 2\|B\|e^{Ek}\sum_{n\geq h}q^n
+ \leq \frac{32}{15}\|B\|e^{Ek}q^h.
+\end{equation}
+For $h=0$ the last power is one. In particular the root bound holds
+separately for each physical endpoint by \eqref{eq:prod-activity-size}.
+
+If $v<1$ and $\eta\leq1/8$, interpolate all ordinary and marked activities
+affinely in $w$, taking $w=0$ full and $w=1$ cutoff. On
+$|w|\leq R=1/(4\eta)$, an ordinary activity is at most
+$(1/2+1/4)\delta_2^n$ by \eqref{eq:prod-activity-size} and
+\eqref{eq:prod-activity-diff}. A marked activity is at most
+$2\|B\|\delta_2^n$, including $n=0$. The function $f(w)$ given by
+\eqref{eq:prod-normalized-root} is analytic on this disk, with the
+physical expectations at its endpoints. If its modulus is bounded by
+$D_B$ on the disk, Cauchy's derivative bound integrated along $[0,1]$
+gives $|f(1)-f(0)|\leq D_B/(R-1)\leq 8\eta D_B$, since $R\geq2$.
+Taking $h=0$ in \eqref{eq:prod-root-majorant} proves the unrestricted
+auxiliary bound
+\begin{equation}\label{eq:prod-general-comparison}
+ |\langle B\rangle_N^{\mathrm{bare}}-\langle B\rangle|
+ \leq \frac{4096}{15}k e^{Ek}\|B\|r_N.
+\end{equation}
+Indeed, on the disk branch $a_N\leq\eta\leq1/8$, so $r_N=a_N$ and
+$8\eta(32/15)\leq(512/15)k r_N$. On the other branch, $8k r_N\geq 1$:
+this is immediate if $v\geq1$ or $a_N\geq1$, and otherwise follows from
+$1/8<\eta\leq k a_N$. The bound $2\|B\|$ for a difference of normalized
+positive-state expectations then implies \eqref{eq:prod-general-comparison}.
+
+\subsection*{The root-size gap and the two comparisons}
+Under \eqref{eq:prod-two-means}, if a marked set fails to touch some
+$x\in S$, the trace at $x$ in each word factors as the trace of $A_x$
+against the onsite density. The powers on the two sides of $A_x$ can be
+combined by cyclicity and have total exponent one. The trace is zero at
+both endpoints, regardless of hopping multiplicities or mark time. A
+bond touches at most two source sites. Hence $b_B(F)=b_B^N(F)=0$ for
+$|F|<h=\lceil k/2\rceil$, and the same exact zeros persist on any affine
+activity disk. This discards zero activities before bounding the sum; it
+does not assume cancellation of an absolute majorant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:products}]
+Spin interchange is implemented onsite by the second quantization of the
+spin-mode swap, acting trivially on the oscillator. It preserves the
+onsite Hamiltonian and the bare projection, so conjugation and trace
+invariance imply \eqref{eq:prod-two-means} for a spin-odd $A_x$.
+Apply \eqref{eq:prod-root-majorant} with $h=\lceil k/2\rceil$ at the two
+physical endpoints. Since $q\leq1/16$, their difference is bounded by
+$(64/15)\|B\|(e^E/4)^k$. It is also bounded by
+\eqref{eq:prod-general-comparison}. The geometric mean gives
+\[
+ |\langle B\rangle_N^{\mathrm{bare}}-\langle B\rangle|
+ \leq \frac{512}{15}\sqrt{k r_N}\,\|B\|(e^E/2)^k.
+\]
+Here $e^E\leq (1-E)^{-1}=60/41<3/2$, so the last power is at most one.
+Finally $\sqrt{k}\leq k$ for $k\geq1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:centered}]
+On the disk branch, the exact root-size gap gives
+$D_B=(32/15)\|B\|e^{Ek}q^{\lceil k/2\rceil}$. Applying Cauchy's bound
+before dropping the size gap and using $\eta\leq k r_N$ gives
+\[
+ |f(1)-f(0)|\leq \frac{256}{15}\|B\| k r_N e^{Ek}q^{\lceil k/2\rceil}.
+\]
+On the complementary branch, use the same size gap at the two physical
+endpoints only. Their difference is at most
+$(64/15)\|B\|e^{Ek}q^{\lceil k/2\rceil}$, which is at most
+$(512/15)\|B\|k r_N e^{Ek}q^{\lceil k/2\rceil}$ since $8k r_N\geq1$.
+Finally $e^{Ek}q^{\lceil k/2\rceil}\leq (15/41)^k$ and
+$k(15/41)^k\leq k/2^k\leq1$, using $k\leq2^k$ by induction for $k\geq1$.
+This proves the stated bound without interpolating between numerical
+bounds. It is uniform with respect to the choice of factors, so it also
+gives the assertion for $N$-dependent products.
+\end{proof}

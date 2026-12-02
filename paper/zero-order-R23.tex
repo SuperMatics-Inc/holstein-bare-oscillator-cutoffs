@@ -1,0 +1,30 @@
+\subsection{Exact zero-hopping limit}
+
+\begin{theorem}[Exact zero-hopping limit]\label{thm:zero-limit}
+Use the model, cutoff and compressed-observable conventions of
+Theorem~\ref{thm:local-modulus} with $t=0$. Fix $\beta,\omega>0$, $g\ne0$ and
+a nonempty finite $S$, and put $s=|S|$, $b=\beta\omega$, $r=\ee^{-b}$,
+$\alpha=g/\omega$, $\gamma=\beta g^2/\omega$, $h=2\abs\alpha\sinh b$,
+$v_2=\alpha^2(1-r^2)/r^2$ and $Z_1=2(1+\ee^\gamma)/(1-r)$. Define
+\[
+ C_{\rm col}=\frac{\exp\bigl(\gamma+h^2/4-v_2/2\bigr)}
+                  {\sqrt2\,\pi^{1/4}\,h^{1/4}},\qquad
+ C_\infty(s)=\frac{4s\,r\,C_{\rm col}}{Z_1}
+             \sqrt{\frac{1+r^2}{1-r^2}}>0 .
+\]
+Then $D_N(S)$ is the same in every allowed finite volume containing $S$ and
+in the paired local limits, and, as $N\to\infty$ through the integers,
+\[
+ N^{1/8}\,\ee^{bN-h\sqrt N}\,D_N(S)\longrightarrow C_\infty(s).
+\]
+The limit is linear in $s$; Theorem~\ref{thm:zero-rate} identifies its
+positive leading correction and gives an explicit convergence estimate. This statement does not cover supports growing with
+$N$ or a joint limit in the parameters.
+\end{theorem}
+
+\noindent\emph{Proof strategy.}
+At $t=0$ both Gibbs states factorize over sites into $\rho^{\otimes s}$ and $\sigma_N^{\otimes s}$, reducing $D_N(S)$ by trace duality to $\norm{\rho^{\otimes s}-\sigma_N^{\otimes s}}_1$; the two neutral electronic blocks contribute only $O(r^{N+1})=o(\varphi_N)$, while parity conjugation identifies the two charged blocks with $X_N=K(\beta)-PK_0(\beta)P$ for $H=\omega n-g(\mathsf a+\mathsf a^*)$ and the cut operator $H_0$ removing the link between $N$ and $N+1$. A normal-form heat kernel for $K(\tau)$ yields exact matrix elements and sharp saddle-point asymptotics for the column norm $A_N=\norm{K(\beta)e_{N+1}}\sim rC_{\rm col}\varphi_N$, alignment of columns beyond the cut, and a short-time shift at scale $\xi/\sqrt N$, while half-time link-cutting and product localization control the interior return block. Together these show that $X_N/A_N$ converges in trace norm to the rank-two boundary operator $u_Nw_N^{\mathsf T}+w_Nu_N^{\mathsf T}$ (supported asymptotically above any fixed number cutoff $B$) with vanishing trace, and telescoping with pinching across the $s$ sites of $S$ yields $D_N(S)/\varphi_N\to C_\infty(s)$. The proof is in Appendix~\ref{app:zero-order-proof}.
+
+For orientation, at $\beta=1$ and $\omega=\abs g=\log4$ one has $r=1/4$, $\alpha=1$, $\ee^\gamma=4$, $h=15/4$,
+$v_2=15$ and $Z_1=40/3$, so $C_\infty(s)=\dfrac{3\sqrt{17}}{10\,\pi^{1/4}15^{3/4}}\,\ee^{-255/64}\,s\approx2.268\times10^{-3}\,s$
+by direct evaluation of the closed form.

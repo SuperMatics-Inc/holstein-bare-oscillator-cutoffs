@@ -1,0 +1,46 @@
+\section{Onsite and polymer estimates}\label{sec:machinery}
+The proofs use the following tools. Schatten Hölder gives $\norm{A_1\cdots A_m}_1\le\prod_i\norm{A_i}_{p_i}$ when $\sum_i1/p_i=1$. For positive trace-class $A,B$ and $0<u<1$, the fractional-power estimate, proved in Appendix~\ref{sec:product-proofs}, is
+\[
+ \norm{A^u-B^u}_{1/u}\le\norm{A-B}_1^u.
+\]
+For a faithful Gibbs density $\rho$ and a finite-rank density $\sigma$ with finite energy and relative entropy, the quantum Pinsker inequality $\norm{\rho-\sigma}_1^2\le2D(\sigma\Vert\rho)$ is proved in Appendix~\ref{sec:entropy-appendix}, with natural logarithms. We use the hard-core polymer criterion and rooted absolute log-cluster bound in the form proved in Appendix~\ref{sec:kp-appendix}; see \cite{kp,ueltschi} for context. For a finite gas with activities $z_\gamma$, symmetric reflexive incompatibility and $a_\gamma>0$, assume $\sum_{\gamma'\not\sim\gamma}|z_{\gamma'}|\ee^{a_{\gamma'}}\le a_\gamma$. Then the log expansion converges absolutely, and a fixed root $R$ of activity $r$ has total absolute rooted cluster weight at most $|r|\exp(\sum_{\gamma\not\sim R}|z_\gamma|\ee^{a_\gamma})$. Cluster occurrences are labeled and polymer types may repeat. The same estimates apply uniformly to convergent infinite-volume limits.
+
+\begin{lemma}[Onsite trace comparison]\label{lem:onsite}
+The densities $\rho_x,\sigma_{x,N}$ satisfy $\norm{\rho_x-\sigma_{x,N}}_1\le v_N$ and $v_N\to0$.
+\end{lemma}
+\begin{proof}
+In each charge sector, write $\mathfrak a$ for the generic one-mode annihilator. The oscillator Hamiltonian is $\omega(\mathfrak a+a)^*(\mathfrak a+a)$ up to its sector scalar, with $a=(g/\omega)q$ and $q\in\{-1,0,1\}$. Let $\psi_j$ be its displaced number eigenvectors. On the span of $\psi_0,\ldots,\psi_j$, $j<m$, the number operator satisfies $\norm{n\psi}\le K\norm\psi$; this follows from Weyl conjugation and $\norm{(\mathfrak a+\mathfrak a^*)\phi}\le2\sqrt{j+1}\norm\phi$ on the first $j+1$ number states. Spectral Markov gives $\norm{(1-p_N)\psi}\le(K/M)\norm\psi$, and $[\mathfrak a,p_N]=-\sqrt M\,|N\rangle\langle M|$ gives $\norm{(\mathfrak a+a)p_N\psi}\le(\sqrt j+K/\sqrt M)\norm\psi$. If $D_N>0$, $p_N$ is injective on this span; the min-max principle bounds the $j$th cutoff eigenvalue by $\omega(\sqrt j+K/\sqrt M)^2/D_N$ above its sector scalar. Its excess over $\omega j$ is at most $\omega z_N$ for $j<m$. Summing these $m$ levels, and then the positive electronic sector weights, gives $Z_N/Z\ge\ee^{-bz_N}(1-\ee^{-bm})$. The cutoff density has relative entropy $\log(Z/Z_N)$ against the full density because the compressed quadratic-form energy agrees on the retained space. Pinsker yields the asserted bound, capped at $2$. Finally $m=O(M^{1/4})$, $K=O(M^{1/4})$, and $z_N=O(M^{-1/8})$, so $v_N\to0$.
+\end{proof}
+
+\begin{lemma}[Polymer counting and analytic comparison]\label{lem:polymer}
+Let $x=2\beta|t|$, $\delta=\ee^x-1$ and $\delta_2=\ee^{2x}-1$. In either bare or LF frame, the normalized Dyson expansion is a hard-core gas of connected nonempty edge sets $\gamma$, with $|\rho(\gamma)|\le\delta^{|\gamma|}$. A source on $k$ sites and a marked edge set $F$ has activity at most $\norm B\delta^{|F|}$. If $G\ee^2\delta_2\le1/16$, the ordinary activities bounded by $\delta_2^{|\gamma|}$ satisfy the KP condition with size $|V(\gamma)|$, and the one-site KP sum is at most $1/15$.
+
+For the bare comparison on the branch $0<v_N<1$, the ordinary and marked activity differences are bounded by $\eta_{N,k}\delta_2^n$ and $\eta_{N,k}\norm B\delta_2^n$, respectively, for $n$ edges. On $\eta_{N,k}\le1/8$, their affine interpolation has a rooted expansion analytic for $|w|\le1/(4\eta_{N,k})$ and bounded by
+\[
+ \frac{32}{15}\ee^{19k/60}\norm B.
+\]
+\end{lemma}
+\begin{proof}
+Expand in hopping letters. Every ordered word decomposes into vertex-disjoint connected occupied-edge components; even operators on disjoint sites commute, onsite heat traces factorize, and the shuffle decomposition of time simplices gives the exact polymer product. For $n$ distinct edges the surjection count obeys $\sum_m\operatorname{surj}(m,n)x^m/m!=(\ee^x-1)^n$, proving the activity bound. A marked source connects all edge components touching its support and is treated as one root. The source may be inserted by differentiating $\Tr\ee^{-\beta H+zB}$ at $z=0$; cyclicity identifies the derivative with the expectation. Odd observables have zero expectation by fermion parity, and the even part has no larger norm.
+
+A deterministic breadth-first encoding uses at most $\Delta(k+2n)$ binary incidence decisions for a marked $n$-edge set. For one root vertex the count is at most $G^n$; therefore $\sum_{\gamma\ni v}|z_\gamma|\ee^{|V(\gamma)|}\le\sum_{n\ge1}(G\ee^2\delta_2)^n\le1/15$. The KP criterion follows by summing over the root support. For marked sets the number is at most
+\[
+ \binom{\Delta(k+2n)}n\le(1+u)^{\Delta k}\left(\frac{(1+u)^{2\Delta}}u\right)^n,
+ \quad u=\frac1{4\Delta}.
+\]
+The rooted KP attachment is at most $\exp[(k+2n)/15]$. On the interpolation disk, root activities are at most $2\norm B\delta_2^n$, giving the geometric ratio $Q=\ee^{2/15}(1+u)^{2\Delta}\delta_2/u\le1/16$ and the claimed bound because $(1+u)^{\Delta k}\le\ee^{k/4}$.
+
+For the bare activity comparison, BKS and tensor telescoping yield $\norm{\rho_S^s-\sigma_S^s}_{1/s}\le |S|v_N^s$ for $0<s<1$. An order-$m$ source word has $m+2$ heat gaps; after telescoping and simplex integration their total contribution is at most $(m+1)(m+2)/L_N\le4\cdot2^m/L_N$. Ordinary words have the smaller factor $m(m+1)/L_N$. For $n\le\ell_N$ the word support has at most $k+2n$ sites, so summing surjections bounds the activity difference by $4(k+2\ell_N+2)\delta_2^n/L_N$. For $n>\ell_N$ the two separate endpoint bounds and $\delta_2\ge2\delta$ give $2^{1-\ell_N}\delta_2^n$. These estimates also cover the empty marked root. On $|w|\le1/(4\eta_{N,k})$, the ordinary activities remain within $\delta_2^n$, while all marked activities are bounded by twice their root majorant. Absolute convergence supplies analyticity and the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+The definition of $t_1$ gives $G\ee^2\delta_2\le1/16$. On the small-$\eta$ branch, Cauchy's estimate on the comparison disk and the segment from $0$ to $1$ gives an error at most
+\[
+ 8\eta_{N,k}(32/15)\ee^{19k/60}\norm B,
+\]
+which is covered by $C_k\norm B\eta_{N,k}$. Otherwise the error is at most $2\norm B\le C_k\norm B$. For the $r_N$ bound, $\eta_{N,k}$ is at most $k$ times the uncapped expression defining $r_N$. If the small-$\eta$ branch holds this gives the result directly; otherwise either that expression is at least $1$ or $8kr_N>1$, and positivity supplies the conclusion. The limit follows from Lemma~\ref{lem:onsite} and $\ell_N/L_N\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lf}]
+The same expansion applies to the transformed onsite product and transformed edge letters. For a word supported on $S$, the discarded onsite product mass is $a_S=1-(1-h)^{|S|}\le|S|h$. Telescoping normalized heat factors and integrating an order-$m$ source word gives the relative allowance $a_S+(m+1)(m+2)/\log(1/a_S)$; the normalization change contributes $a_S$. If $n\le\ell$, $|S|\le k+2n$ and the logarithmic assumption gives $\log(1/a_S)\ge\beta\omega M/2$. The bound $(m+1)(m+2)\le4\cdot2^m$ and the surjection identity then give activity difference at most $[(k+2\ell+2)h+8/(\beta\omega M)]\delta_2^n$, with an additional $\norm A$ for roots. For $n>\ell$, use the two endpoint bounds and $\delta_2\ge2\delta$, contributing $2^{1-\ell}\delta_2^n$. The coarser source count $2^{\Delta k+1}G^n$ and the $1/15$ KP sum give the analytic majorant $2\ee^k(1+2^{\Delta k+1}/15)\norm A$. Cauchy's estimate as above gives the stated coefficient on the small-$\eta$ branch; on the complementary branch use $2\norm A$. Each term of the stated rate tends to zero.
+\end{proof}

@@ -1,0 +1,208 @@
+\section{Rooted bounds for a finite hard-core gas}\label{sec:kp-appendix}
+For background on polymer cluster expansions, see \cite{kp,ueltschi}.
+We prove the ordered-tuple estimates used here, including the case of a
+fixed mark not included among the gas types.
+
+Let $\mathcal P$ be a finite set of polymer types with a symmetric,
+reflexive incompatibility relation $\not\sim$. For $\mathcal Q\subseteq
+\mathcal P$, set
+\[
+ Z_{\mathcal Q}(z)=
+ \sum_{\substack{I\subseteq\mathcal Q\\ I\text{ pairwise compatible}}}
+ \prod_{\gamma\in I}z_\gamma ,
+\]
+where compatibility is required between distinct members of $I$ and
+$z_\gamma$ may be complex. Assume there are finite $a_\gamma\ge0$ such that
+\begin{equation}\label{eq:kp-criterion}
+ \sum_{\eta\in\mathcal P:\,\eta\not\sim\gamma}
+       |z_\eta|\exp(a_\eta)\le a_\gamma
+       \qquad(\gamma\in\mathcal P).
+\end{equation}
+
+For an ordered tuple $(\gamma_1,\ldots,\gamma_n)$, form the simple graph
+$G$ on the occurrence labels $1,\ldots,n$, with edge $ij$ if
+$\gamma_i\not\sim\gamma_j$. Write
+\[
+ \Phi(\gamma_1,\ldots,\gamma_n)
+   =\sum_{\substack{H\subseteq G\\ H\text{ connected and spanning}}}
+                (-1)^{|E(H)|} .
+\]
+The one-vertex graph contributes $1$, and a disconnected $G$ contributes
+$0$. The occurrences in a tuple are labeled separately even when their
+types agree; any two occurrences of the same type are adjacent. The gas
+configurations themselves never repeat a type. The logarithm, however,
+does: with just one type of activity $z$, the gas is $1+z$ and the
+Taylor series of its logarithm has nonzero coefficients at every
+positive degree, all from repeated occurrences of that type.
+
+Under \eqref{eq:kp-criterion}, $Z_{\mathcal P}(z)\ne0$, and its logarithm
+normalized to zero at zero activities is given by the absolutely
+convergent expansion
+\begin{equation}\label{eq:kp-log-expansion}
+ \log Z_{\mathcal P}(z)=
+ \sum_{n\ge1}\frac{1}{n!}
+ \sum_{\gamma_1,\ldots,\gamma_n\in\mathcal P}
+       \Phi(\gamma_1,\ldots,\gamma_n)\prod_{i=1}^n z_{\gamma_i} .
+\end{equation}
+For a fixed root $r$, let
+$S(r)=\sum_{\eta\in\mathcal P:\,\eta\not\sim r}|z_\eta|\exp(a_\eta)$.
+The root may be a gas type, or it may be external, with any specified
+set of incompatible ordinary types and no condition imposed on $S(r)$.
+For a root weight $b$, the precise bound is
+\begin{equation}\label{eq:kp-root-bound}
+ \sum_{m\ge0}\frac{1}{m!}
+ \sum_{\eta_1,\ldots,\eta_m\in\mathcal P}
+     |\Phi(r,\eta_1,\ldots,\eta_m)|\,|b|\prod_{j=1}^m|z_{\eta_j}|
+ \le |b|\exp(S(r)).
+\end{equation}
+In particular, for $r=\gamma\in\mathcal P$ and $b=z_\gamma$, this is at
+most $|z_\gamma|\exp(a_\gamma)$. The root is one fixed occurrence, not a
+restriction on the types of the $m$ remaining occurrences.
+
+\paragraph{Tree bound.}
+For any simple graph $G$ on a finite nonempty set of labels, the modulus
+of the connected spanning sum defining $\Phi$ is at most the number of
+spanning trees of $G$. For disconnected $G$ both sides vanish. Otherwise,
+fix a root label and a total order on the labels. In each connected
+spanning subgraph $H$, record the graph distances to the root. Each
+nonroot vertex chooses as parent its least-labeled neighbor in $H$ one
+level nearer the root. The selected edges form a spanning tree: each
+vertex reaches the root along its parent chain, and there is exactly
+one edge for each nonroot vertex. This tree preserves the distances
+recorded in $H$.
+
+For a rooted spanning tree $T$ of $G$, let $R(T)$ consist of the edges of
+$G$ joining vertices at the same depth in $T$, together with the edges
+between successive depths for which the shallower vertex has label at
+least the label of the deeper vertex's parent in $T$. In particular,
+$R(T)$ contains $T$. The extraction returns $T$ exactly for the graphs
+with $T\subseteq H\subseteq R(T)$. Indeed, if extraction returns $T$,
+the distance and least-parent rules force all edges of $H$ to satisfy
+the defining conditions of $R(T)$. Conversely, if $H$ is in that
+interval, all edges change depth by at most one, so no path from the
+root can beat the tree distance. The tree parent is present and is the
+least-labeled neighbor in the preceding level. In each interval the
+sum of signs is
+\[
+ (-1)^{|E(T)|}\sum_{D\subseteq E(R(T))\setminus E(T)}(-1)^{|D|},
+\]
+which has modulus at most one by the binomial formula. The intervals
+partition the connected spanning subgraphs, proving the tree bound.
+
+\paragraph{Summing the rooted trees.}
+Put $p_\eta=|z_\eta|$. For a fixed root type $r$, let $T_h(r)$ sum the
+weights of rooted trees of height at most $h$, on a fixed root label
+and $m$ labeled other vertices, over $m\ge0$ and all assignments of
+ordinary types to those other vertices. Each tree has weight
+$\prod_{j=1}^m p_{\eta_j}/m!$ if all its edges join incompatible types,
+and weight zero otherwise. The height is the maximal distance from the
+root along the tree. The root carries no weight in $T_h$, and
+$T_0(r)=1$. Splitting off the root gives the exact recursion
+\begin{equation}\label{eq:kp-tree-recursion}
+ T_{h+1}(r)=\exp\!\left(
+             \sum_{\eta\in\mathcal P:\,\eta\not\sim r}
+                          p_\eta T_h(\eta)\right).
+\end{equation}
+To see the factorials, temporarily order the $k$ child subtrees and
+write their sizes, including their child roots, as $m_1,\ldots,m_k$ with
+$\sum_i m_i=m$. The allocation of labels to these subtrees has
+$m!/\prod_i m_i!$ choices, and the choice of each child root contributes
+$m_i$. After division by $m!$ and by $k!$ to undo the ordering, the
+factor is $1/(k!\prod_i (m_i-1)!)$. This gives the subtree weights on
+the right and the exponential series in $k$. The labeled vertex sets
+of different subtrees are distinct even if their type assignments
+agree, so repeated types require no change in this count. All summands
+are nonnegative, which permits the regrouping.
+
+For every ordinary type $\eta$, induction gives
+$T_h(\eta)\le\exp(a_\eta)$: the initial value is $1$, and
+\eqref{eq:kp-tree-recursion} and \eqref{eq:kp-criterion} give the step.
+It follows that $T_h(r)\le\exp(S(r))$ also for any external root (and for
+an ordinary root with this sharper exponent). As $h$ increases the
+sums are nondecreasing, and every finite tree occurs once the height
+cutoff reaches its height. Their limit is therefore the full rooted
+tree sum and still has this bound. Applying the tree bound to each
+occurrence graph and multiplying by $|b|$ gives
+\eqref{eq:kp-root-bound}.
+
+\paragraph{Identification of the logarithm.}
+Write $f(\gamma,\eta)=-\mathbf 1_{\{\gamma\not\sim\eta\}}$. As a
+formal series in the activities, the gas is
+\[
+ Z_{\mathcal P}(z)=\sum_{n\ge0}\frac{1}{n!}
+ \sum_{\gamma_1,\ldots,\gamma_n\in\mathcal P}
+ \prod_{i=1}^n z_{\gamma_i}\prod_{i<j}(1+f(\gamma_i,\gamma_j)).
+\]
+The last product is one for a compatible tuple and zero otherwise;
+reflexivity forbids repeats in such a tuple. Expanding the last product
+sums all graphs on the occurrence labels with an edge factor $f$.
+For a partition of the labels into the connected components, the
+graph sum factors into the product of the connected sums $\Phi$ on
+its blocks. This gives the formal exponential of the right side of
+\eqref{eq:kp-log-expansion}: in its $k$-fold product the factors for
+component sizes $n_1,\ldots,n_k\ge1$ are $1/n_i!$; in the graph sum
+there are $n!/\prod_i n_i!$ allocations of $n=\sum_i n_i$ labels to
+ordered blocks, divided by $n!$ for the tuple and by $k!$ for the block
+ordering. This proves the formal identity degree by degree, before
+any convergence assumption.
+
+To pass to the activities in \eqref{eq:kp-criterion}, scale them by a
+complex variable $\lambda$. The absolute sum on the right of
+\eqref{eq:kp-log-expansion} for $|\lambda|\le1$ is bounded by
+$\sum_{\gamma\in\mathcal P}|z_\gamma|\exp(S(\gamma))$: fix the first
+entry and use $1/n!\le1/(n-1)!$ and \eqref{eq:kp-root-bound}.
+This is a summable termwise majorant from the activities at $\lambda=1$,
+so the series is holomorphic in the open unit disk and continuous on
+its closure. The formal identity identifies the Taylor series at zero
+of its exponential with the polynomial $Z_{\mathcal P}(\lambda z)$.
+Equality holds throughout the disk by analyticity and on its boundary
+by continuity. Thus the partition function is nonzero there, and the
+series is the logarithm along the scaling from zero. Finiteness of
+$\mathcal P$ alone does not truncate the connected series; its
+convergence, even at equality in \eqref{eq:kp-criterion}, follows from
+the rooted bound. Every restriction to $\mathcal Q\subseteq\mathcal P$
+inherits the criterion and the same conclusions. The absolute bounds
+also give locally uniform convergence when holomorphic activities
+are dominated there by a common family of nonnegative magnitudes
+satisfying \eqref{eq:kp-criterion}.
+
+\paragraph{Normalized marks and rooting the log.}
+For one external root $r$ of weight $b$, let
+$\mathcal P_r=\{\eta\in\mathcal P:\eta\sim r\}$ be the types not
+incompatible with it. The signed version of the left side of
+\eqref{eq:kp-root-bound} is exactly
+\begin{equation}\label{eq:kp-mark-ratio}
+ \sum_{m\ge0}\frac{b}{m!}\sum_{\eta_1,\ldots,\eta_m\in\mathcal P}
+   \Phi(r,\eta_1,\ldots,\eta_m)\prod_{j=1}^m z_{\eta_j}
+ = b\,\frac{Z_{\mathcal P_r}(z)}{Z_{\mathcal P}(z)} .
+\end{equation}
+Indeed, adjoin $r$ as a self-incompatible type of activity $s b$ and
+use activities $\lambda z$ for the ordinary types. Its partition
+function is $Z_{\mathcal P}(\lambda z)+s b Z_{\mathcal P_r}(\lambda z)$.
+In the formal logarithm the coefficient of $s$ is the indicated ratio
+with $\lambda z$ in place of $z$. In the formal connected expansion this
+coefficient selects exactly one occurrence of $r$. Its $m+1$ possible
+positions give $(m+1)/(m+1)!=1/m!$, as in the left side. No convergence
+for the augmented gas is needed for this formal coefficient identity.
+The rooted bound gives absolute uniform convergence of that series
+for $|\lambda|\le1$, while the ratio is holomorphic inside and continuous
+on the closed disk by nonvanishing of its denominator. The formal
+identity thus gives equality up to and including $\lambda=1$. In
+particular the partition ratio has modulus at most $\exp(S(r))$,
+by taking $b=1$; no smallness condition is required on the external root.
+
+If instead a set $\mathcal M\subseteq\mathcal P$ of gas types is marked,
+with those types included in the criterion, the absolute log sum
+restricted to tuples with a mark satisfies
+\begin{equation}\label{eq:kp-marked-log}
+ \sum_{n\ge1}\frac{1}{n!}
+ \sum_{\substack{\gamma_1,\ldots,\gamma_n\in\mathcal P\\
+                  \exists i:\,\gamma_i\in\mathcal M}}
+ |\Phi(\gamma_1,\ldots,\gamma_n)|\prod_{i=1}^n |z_{\gamma_i}|
+ \le \sum_{\gamma\in\mathcal M}|z_\gamma|\exp(S(\gamma)).
+\end{equation}
+The indicator of at least one mark is at most the number of marked
+occurrences. By permutation symmetry, counting every such occurrence
+and fixing it in the first position multiplies the first-position sum
+by $n$, leaving $1/(n-1)!$. Now apply \eqref{eq:kp-root-bound}; all gas
+types, including the rooted type, remain available in the other positions.

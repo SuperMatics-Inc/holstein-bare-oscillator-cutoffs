@@ -1,0 +1,71 @@
+\subsection{Thermodynamic limit}\label{sec:thermodynamic}
+
+We first extend the replica estimate of Theorem~\ref{thm:general-clustering}
+to sources at two imaginary times. The extension is needed because the
+response to cutting a hopping edge is an imaginary-time covariance, not an
+equal-time covariance with a local second source.
+
+\begin{lemma}[Two-time covariance]\label{lem:two-time}
+Let \(\Gamma\) be a finite simple graph of maximum degree at most
+\(\Delta\ge 1\). Fix \(\beta,\omega>0\), \(g,t\in\mathbb R\), and
+\(N\in\mathbb Z_{\ge 0}\cup\{\infty\}\). Use the grand-canonical trace
+without chemical potential for the onsite terms
+\(h_x=\omega b_x^*b_x+g q_x(b_x+b_x^*)\), where
+\(q_x=n_{x,\uparrow}+n_{x,\downarrow}-1\), and the hopping terms
+\[
+ V_e=-t_e\sum_{\sigma=\uparrow,\downarrow}
+ (c_{x,\sigma}^*c_{y,\sigma}+c_{y,\sigma}^*c_{x,\sigma}),
+ \qquad e=\{x,y\},\qquad t_e\in\mathbb R,\quad |t_e|\le |t|.
+\]
+At finite \(N\) compress to bare oscillator occupations \(0,\ldots,N\)
+before exponentiation. Write \(H\) for the resulting Hamiltonian,
+\(Z=\operatorname{Tr}\ee^{-\beta H}\), and \(\langle\cdot\rangle\) for its
+Gibbs expectation. Let \(X,Y\) be bounded even observables on disjoint
+nonempty vertex sets \(A,B\). For \(0\le s\le\beta\) set
+\[
+ K_s(X,Y)=Z^{-1}\operatorname{Tr}(\ee^{-(\beta-s)H}X\ee^{-sH}Y)
+             -\langle X\rangle\langle Y\rangle.
+\]
+Write \(\partial_\Gamma A\) for the exterior vertex boundary and
+\(r=\operatorname{dist}_\Gamma(A,B)\) for the graph distance. Set
+\(G=2^{3\Delta+2}\) and \(t_*=1/[4\beta(256G+1)]\). If \(|t|\le t_*\), then
+\begin{equation}\label{eq:thermo-two-time}
+ |K_s(X,Y)|\le 12\min\{|\partial_\Gamma A|,|\partial_\Gamma B|\}
+                    \norm{X}\norm{Y}\,2^{-r}.
+\end{equation}
+Distances and boundaries use \(\Gamma\), even if some couplings vanish.
+If there is no path between the supports, take \(2^{-r}=0\); if either
+support is empty, the covariance vanishes. The estimate is uniform in
+\(N\) and does not require self-adjoint sources.
+\end{lemma}
+
+
+\begin{lemma}[Boundary shell count]\label{lem:boundary-shell}
+Let \(d\ge 1\) and let \(\mathbb T_l^d=(\mathbb Z/l\mathbb Z)^d\) be the
+simple nearest-neighbour torus with \(l\ge 3\). Let \(S\subset\mathbb Z^d\)
+be finite and nonempty with injective image in the torus, and let
+\(\partial S\) be its lattice exterior nearest-neighbour vertex boundary.
+For a torus edge \(e\), \(\operatorname{dist}(S,e)\) is the minimum of the
+endpoint distances to the image of \(S\). For \(k\ge 1\), the number of
+edges with \(\operatorname{dist}(S,e)=k\) is at most
+\(\Delta|\partial S|(2k-1)^d\), where \(\Delta=2d\).
+\end{lemma}
+
+
+
+
+\paragraph{Obstruction in global trace norm.}
+The fixed-volume trace-norm argument cannot be made uniform in volume.
+At \(t=g=0\) with fixed \(\beta,\omega>0\), the full Gibbs state is a
+product of onsite states. On one site the event of bare boson occupation
+at most \(N\) has probability \(p_N=1-\ee^{-\beta\omega(N+1)}\).
+On a torus of \(v\) sites let \(E\) project onto this event at every site.
+The full density \(\rho_\infty\) assigns \(E\) probability \(p_N^v\),
+whereas the zero-extended cutoff density \(\rho_N\) assigns probability
+one. Since \(2E-I\) has norm one and the two densities both have trace one,
+\[
+ \norm{\rho_N-\rho_\infty}_1\ge 2(1-p_N^v).
+\]
+For every finite \(N\) the right side tends to two along even tori. The
+obstruction is to cutoff convergence in global trace norm uniformly in
+volume; it does not obstruct a bound for fixed local observables.

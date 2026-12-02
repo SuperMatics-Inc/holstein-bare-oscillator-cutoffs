@@ -1,0 +1,36 @@
+\subsection{Zero-hopping rate and sharp correction}
+
+\begin{theorem}[Zero-hopping rate]\label{thm:zero-rate}
+Let $\beta,\omega>0$ and $g\ne0$, and let $S$ be a set of $s\ge1$ sites. At hopping $t=0$ put $R_N(S)=D_N(S)/F_N$, where $D_N(S)$ is the quantity of \eqref{eq:zl-D}, $F_N=N^{-1/8}e^{-bN+h\sqrt N}$, and $C=C_\infty(1)=4rC_{\rm col}W/Z$ is the constant of Theorem~\ref{thm:zero-limit}. Put
+\begin{equation}\label{eq:zr-AV}
+V=\frac{2r^2(1+r^4)}{(1-r^2)^2(1+r^2)^2}>0,\qquad A=\sqrt{V/(2h)}>0 .
+\end{equation}
+\begin{enumerate}
+\item[(i)] $R_N(S)=sC\,[\,1+A\,N^{-1/4}+o(N^{-1/4})\,]$ as $N\to\infty$, with $s$ fixed. In particular the correction to $\lim_NR_N(S)=sC$ is positive for all large $N$.
+\item[(ii)] For every $N\ge\max\{N_{\rm lo}(s),N_{\rm up}\}$,
+\[
+sC-K_{\rm lo}(s)N^{-1/16}\ \le\ R_N(S)\ \le\ sC+K_{\rm up}(s)N^{-1/16},
+\]
+where $N_{\rm lo}(s),N_{\rm up},K_{\rm lo}(s),K_{\rm up}(s)$ are the explicit numbers in \eqref{eq:zr-const}, which depend only on $(\beta,\omega,|g|)$ and on $s$.
+\end{enumerate}
+Both statements hold in every finite volume containing $S$ and for the identical product local limits of Theorem~\ref{thm:zero-limit}, because \eqref{eq:zl-D} identifies $D_N(S)$ there. No claim is made at nonzero hopping, for supports that grow with $N$, for phases, or uniformly in $s$; uniformity in $s$ is impossible, since $R_N(S)\le2/F_N$ whereas $sC$ is unbounded in $s$. Only paired limits that exist are used, with $N$ fixed first. No numerical value enters any step, and none is used to decide a sign or a rate.
+\end{theorem}
+
+Here $F_N$ is the scale $\varphi_N$ of Theorems~\ref{thm:zero-limit} and~\ref{thm:cavity-asymptotic}, and $C=C_\infty(1)$ is denoted $C_1$ in Appendices~\ref{sec:local-modulus}--\ref{sec:all-hopping-fg}.
+
+\begin{proposition}[One site]\label{prop:zr-one-site}
+Let $\rho=e^{-\beta h_x}/Z$ and $\sigma_N=e^{-\beta Ph_xP}/Z_N$ be the one-site states from Part~1 of Appendix~\ref{app:zero-order-proof}, with $Z_N=\Tr e^{-\beta Ph_xP}$, let $\Delta=\rho-\sigma_N$, $z_N=1-Z_N/Z$, and let $H_N=\mathbf 1_{\{n>\lfloor N/8\rfloor\}}$, acting as the identity on the electronic factor. Then
+\begin{align}
+&0\le z_N\le\frac{C_{z,{\rm up}}}Z\sqrt{N+1}\,e^{-bN+2\sqrt{a(N+1)}}&&(N\ge N_{\rm up}),\label{eq:zr-Z-exp}\\
+&0\le z_N\le H_z\,N^{-1/16}F_N&&(N\ge N_{\rm up}),\label{eq:zr-Z}\\
+&\|\Delta\|_1\le F_N\,[\,C+K_{\rm up}(1)N^{-1/16}\,]&&(N\ge N_{\rm up}),\label{eq:zr-U}\\
+&\|H_N\Delta H_N\|_1\ge CF_N\,[\,1-C_{\rm local}N^{-1/16}\,]&&(N\ge N_{\rm lo}(1)).\label{eq:zr-L}
+\end{align}
+Moreover $\|\Delta\|_1\le DF_N$ for $N\ge N_{\rm up}$, and, as $N\to\infty$,
+\begin{align}
+&\|\Delta\|_1=CF_N\,[\,1+A\,N^{-1/4}+o(N^{-1/4})\,],\label{eq:zr-sharp}\\
+&\|\Delta-H_N\Delta H_N\|_1=o(N^{-1/4}F_N).\label{eq:zr-sharp-loc}
+\end{align}
+\end{proposition}
+
+The proof extracts the explicit Bessel-tilt and column asymptotics of the displaced oscillator kernel $K(\tau)$, decomposes the charged cut block $X_N$ via Duhamel's formula into outward columns, inward columns governed by a rescaled path adjacency generator, and a doubly small remainder $\Xi$, and obtains the $N^{-1/4}$ correction by a two-rank approximation on a localized Bargmann-space support; high-sector pinching then lifts the one-site bounds and sharp asymptotics to $s$ sites. The explicit constants \eqref{eq:zr-const} and the proofs of Theorem~\ref{thm:zero-rate} and Proposition~\ref{prop:zr-one-site} are in Appendix~\ref{app:zero-rate-proof}.

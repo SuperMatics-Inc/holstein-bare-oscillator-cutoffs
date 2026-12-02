@@ -1,0 +1,244 @@
+\section{An all-hopping lower bound and a diagonal-tail upper bound}\label{app:all-hopping-proof}
+
+\begin{lemma}[Incident-hop comparison]\label{lem:incident-comparison}
+Under the finite-volume assumptions of Theorem~\ref{thm:all-hopping},
+fix a site $z$, cut only its incident edges, and write
+$H_T=H_{\rm dec}+V$, where $H_{\rm dec}=h_z+H_{\rm env}$ and
+$h_z=\omega n_z+gq_z(b_z+b_z^*)$. Put
+$Z=\Tr\ee^{-\beta H_T}$, $Z_{\rm env}=\Tr\ee^{-\beta H_{\rm env}}$,
+$B=B_{\rm h}$, $I=I_{\rm h}$, $\eta=\eta_{\rm h}$ and
+$C_*=S_{\rm h}$. Then
+\begin{equation}\label{eq:all-hop-partition}
+ \ee^{-\beta B}Z_1Z_{\rm env}\le Z\le
+ \ee^{\beta B}Z_1Z_{\rm env}.
+\end{equation}
+For a piecewise constant path $q(s)\in\{-1,0,1\}$, put
+$f(s)=-gq(s)$, and let $K(f)$ be the time-ordered product of heat
+kernels of $\omega n-f(s)(\mathfrak a+\mathfrak a^*)$ on
+$[0,\beta]$, with later times on the left. On number-state inputs,
+\begin{gather}\label{eq:incident-normal-form}
+ K(f)=\ee^{C_f}\ee^{u\mathfrak a^*}r^n\ee^{v\mathfrak a},\qquad
+ u=\int_0^\beta f(s)\ee^{-\omega(\beta-s)}\,ds,\qquad
+ v=\int_0^\beta f(s)\ee^{-\omega s}\,ds,\nonumber\\
+ C_f=\int_0^\beta\int_0^s f(s)f(w)\ee^{-\omega(s-w)}\,dw\,ds.
+\end{gather}
+Let $K_*=\exp[-\beta(\omega n-|g|(\mathfrak a+\mathfrak a^*))]$.
+For integers $0\le\ell\le M$, put $D=M-\ell$. Then
+\begin{equation}\label{eq:all-hop-deficit}
+ |K(f)_{\ell M}|\le (K_*)_{\ell M},\qquad
+ |K(f)_{\ell M}|\le\ee^{-\eta D\delta}(K_*)_{\ell M}
+ \quad\text{if }q=0\text{ on an interval of length }\delta.
+\end{equation}
+If $M>D\ge1$, $\ell=M-D$, $P_q$ projects onto the unique onsite
+electron occupation with $q=-\operatorname{sign}(g)$, and
+$A_D=P_q\otimes|M\rangle\langle\ell|$, then
+\begin{equation}\label{eq:all-hop-remainder}
+ \bigl|\Tr(A_D\ee^{-\beta H_T})-Z_{\rm env}(K_*)_{\ell M}\bigr|
+ \le Z_{\rm env}(K_*)_{\ell M}
+ \frac{I(\ee^{\beta I}-1)}{\eta D}.
+\end{equation}
+The comparison is at fixed finite volume and requires no sign condition
+on hopping paths.
+\end{lemma}
+
+\begin{proof}
+Order the two fermion modes at $z$ first in a tensor representation.
+Environment odd letters may acquire a local parity factor, while
+environment even terms do not; hence $H_{\rm dec}$ is an ordinary tensor
+sum. Each incident edge has norm at most $2|t|$: for each spin, the
+exchange of the two modes has norm one. Thus $\norm V\le B$. Moreover
+$V$ is a sum of at most $4\Delta$ directed spin terms, each $-t$ times
+a product of local and environment letters of norm at most one. Every
+local letter either annihilates an electron occupation vector or maps
+it to one other such vector up to a sign, changing its electron number
+by one. Possible local parity factors only change signs.
+
+The two charged onsite sectors have oscillator energy shifted by
+$-g^2/\omega$, and the two neutral sectors are unshifted; hence
+$\Tr\ee^{-\beta h_z}=Z_1$. A finite sum of displaced onsite
+oscillators is bounded below, has compact resolvent and has trace-class
+heat at every positive time. Finite-volume hopping is bounded, so these
+properties persist under hopping, and min-max changes each ordered
+eigenvalue by at most the hopping norm. Applying it to
+$H_{\rm dec}-B\le H_T\le H_{\rm dec}+B$ proves
+\eqref{eq:all-hop-partition}. This is a trace comparison, not an
+operator ordering of heat kernels.
+
+For the normal form, replace the endpoint $\beta$ by $\tau$. The
+parameters obey $u'=f-\omega u$, $v'=f\ee^{-\omega\tau}$ and
+$C_f'=fu$, with zero initial values. Differentiating the normal form
+gives the left generator $-\omega n+f(\mathfrak a+\mathfrak a^*)$;
+the scalar terms cancel. This differentiation is strong on finite
+number-state inputs: the annihilation series terminates, and the
+creation series and its derivatives, including multiplication by $n$,
+converge in norm uniformly for bounded parameters. The vectors are
+continuous at segment endpoints. Uniqueness on each segment follows by
+pairing with the time-reversed bounded heat semigroup on domain test
+vectors, so the formula is the ordered product.
+
+Constant $f=|g|$ gives $u=v=c_0$ and $C_f=C_*$. For any charge path,
+$C_f\le C_*$ and $|u|,|v|\le c_0$. If $q=0$ on an interval of length
+$\delta$, both weighted integrals lose at least $|g|r\delta$, so
+$|u|,|v|\le c_0(1-\eta\delta)$. The factor $1-\eta\delta$ is nonnegative because
+$\eta\beta=b/(\ee^b-1)<1$. For $0\le\ell\le M$, the normal form gives
+\[
+ K(f)_{\ell M}=\ee^{C_f}\sqrt{\ell!M!}
+ \sum_{k=0}^{\ell}\frac{r^k u^{\ell-k}v^{M-k}}
+ {(\ell-k)!(M-k)!k!}.
+\]
+All terms for $K_*$ are nonnegative, and each has total degree at least
+$D=M-\ell$. The two estimates in \eqref{eq:all-hop-deficit} follow,
+using $(1-\eta\delta)^D\le\ee^{-\eta D\delta}$.
+
+The ordered Dyson expansion of $\Tr(A_D\ee^{-\beta H_T})$ about
+$H_{\rm dec}$ converges in trace norm. Trace-ideal H\"older with
+exponents $\beta/u$ for heat factors of lengths $u$ bounds the product
+of their norms by $Z_1Z_{\rm env}$; the $m$th integrated term is at
+most $Z_1Z_{\rm env}(\beta\norm V)^m/m!$. Iterated
+bounded-perturbation Duhamel also identifies the series with the heat
+semigroup. The same H\"older estimate applied to $H_{\rm env}$ shows
+that every environment trace with norm-one letters interspersed has
+absolute value at most $Z_{\rm env}$.
+
+The zero-hop term is $Z_{\rm env}(K_*)_{\ell M}>0$. One hop cannot
+return the initial charged electron occupation to itself. In any
+surviving word of $m\ge2$ incident hops, the first hop takes that
+occupation to a neutral one and the local charge stays zero from its
+time $s_1$ until the second hop at $s_2$. A fixed word has no local
+occupation branching. Thus \eqref{eq:all-hop-deficit} bounds its boson
+factor by $\ee^{-\eta D(s_2-s_1)}(K_*)_{\ell M}$. Summing absolute
+values over letters costs at most $I^m$, without any sign assumption.
+For $\kappa=\eta D$, fixing $\delta=s_2-s_1$ and shifting the last
+$m-1$ times gives
+\[
+ \int_{0<s_1<\cdots<s_m<\beta}\ee^{-\kappa(s_2-s_1)}\,ds
+ =\int_0^\beta\ee^{-\kappa\delta}
+ \frac{(\beta-\delta)^{m-1}}{(m-1)!}\,d\delta
+ \le\frac{\beta^{m-1}}{(m-1)!\kappa}.
+\]
+Summing over $m\ge2$ proves \eqref{eq:all-hop-remainder}. This is an
+absolute remainder relative to the actual zero-hop term; no
+partition-function limit is used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-hopping}]
+For brevity write $B=B_{\rm h}$, $I=I_{\rm h}$,
+$\eta=\eta_{\rm h}$, $R_0=R_{\rm h}$, $M_0=M_{\rm h}$,
+$C_*=S_{\rm h}$, $L_0=L_{\rm h,0}$ and $L=L_{\rm h}$. Fix $z\in S$
+and use the notation of Lemma~\ref{lem:incident-comparison}.
+
+First suppose $N\ge M_0-1$. Set $M=N+1$, $R=\sqrt M$,
+$w=\lfloor\sqrt R\rfloor$, $j_0=\lfloor x_0R\rfloor$ and
+$D_0=\lfloor y_0R\rfloor$. Take the integer ranges
+$D_0\le D\le D_0+w$ and $j_0\le j\le j_0+w$. Since $R\ge R_0$,
+$D\ge y_0R/2\ge1$, $j-D\ge c_0R-1-w\ge1$ because
+$c_0R\ge8\sqrt R$, and $j\le(x_0+1)R\le M/2$. Thus the distinct
+rows $\ell=M-D$ are retained at cutoff $N$. The relative remainder in
+\eqref{eq:all-hop-remainder} is at most
+$2I(\ee^{\beta I}-1)/(\eta y_0R)\le1/2$. By Hermiticity and
+\eqref{eq:all-hop-partition}, for every selected row,
+\begin{equation}\label{eq:all-hop-matrix-lower}
+ \langle A_D+A_D^*\rangle_{T,\infty}\ge
+ \tfrac12\ee^{-\beta B}\frac{2(K_*)_{M-D,M}}{Z_1}.
+\end{equation}
+The estimate is relative to each complete positive row entry, so no
+relative errors accumulate when rows or terms are summed.
+
+For each pair $(D,j)$ retain the positive term through $k=M-j$ in
+$2(K_*)_{M-D,M}/Z_1$. It equals
+\[
+ \frac{2\ee^{C_*}}{Z_1}r^M r^{-j}c_0^{2j-D}
+ \frac{\sqrt{(M-D)!M!}}{(j-D)!j!(M-j)!}.
+\]
+The two factorial products give
+\[
+ \frac{\sqrt{(M-D)!M!}}{(M-j)!}\ge
+ M^{j-D/2}\ee^{-2j^2/M},
+\]
+because each factor is at least $M(1-j/M)$ and
+$\log(1-u)\ge-2u$ for $0\le u\le1/2$. For each positive integer $m$,
+concavity of $\log$ puts the trapezoid on each interval $[k,k+1]$
+below its integral. Summing from $k=1$ to $m-1$ yields
+\[
+ \log(m!)-\tfrac12\log m\le\int_1^m\log x\,dx
+ =m\log m-m+1,
+\]
+and hence $m!\le\ee\sqrt m(m/\ee)^m$; this includes $m=1$.
+Put $V=j/R$, $W=(j-D)/R$ and
+\[
+ \Phi(V,W)=bV+(V+W)\log c_0-V\log V-W\log W+V+W.
+\]
+On the chosen window,
+\[
+ |V-x_0|\le2/\sqrt R,\quad |W-c_0|\le4/\sqrt R,\quad
+ V\ge x_0/2,\quad W\ge c_0/2,
+\]
+while $j\le(x_0+1)R$ and $j-D\le(c_0+2)R$. The gradient of
+$\Phi$ vanishes at $(x_0,c_0)$, its value there is $h$, and its
+Hessian is $-\operatorname{diag}(1/V,1/W)$. Taylor's theorem gives
+$R\Phi(V,W)\ge hR-4/x_0-16/c_0$. Substituting the factorial estimates
+shows that each pair contributes at least
+$L_0r^N R^{-1}\ee^{hR}$ to the bracket in
+\eqref{eq:all-hop-matrix-lower}. Here the factor $\ee^{-2}$ in $L_0$
+comes from the two small factorial bounds, and their square roots give
+the denominator $R\sqrt{(x_0+1)(c_0+2)}$.
+
+Define
+\[
+ |\psi\rangle=\frac1{\sqrt{w+1}}\sum_{D=D_0}^{D_0+w}|M-D\rangle,
+ \qquad O=P_q\otimes(|M\rangle\langle\psi|
+ +|\psi\rangle\langle M|).
+\]
+The rows are distinct and orthogonal to $|M\rangle$, so this even
+onsite observable has norm one and its cutoff compression is zero.
+For each $D$ the $w+1$ selected $j$ terms add positively. Summing
+\eqref{eq:all-hop-matrix-lower} with positive weight
+$(w+1)^{-1/2}$ over the $w+1$ rows yields
+\[
+ D_N(S)\ge Lr^N R^{-1}(w+1)^{3/2}\ee^{hR}
+ \ge L(N+1)^{-1/8}\ee^{-bN+h\sqrt{N+1}},
+\]
+since $w+1\ge\sqrt R$.
+
+For arbitrary $N\ge0$ use the same construction at
+$J=\max(N,M_0-1)$. Its high state $|J+1\rangle$ is outside the cutoff
+at $N$, so the witness still compresses to zero. Since
+$J+1\le M_0(N+1)$, $r^J\ge r^{N+M_0-1}$ and
+$\sqrt{J+1}\ge\sqrt N$, the all-$N$ bound follows. For fixed $N$ the
+witness is a bounded local observable independent of the enclosing
+volume, so both inequalities pass to paired local limits.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:diagonal-tail}]
+Fix a site $z$, and use the notation of
+Lemma~\ref{lem:incident-comparison}, including $C_*=S_{\rm h}$,
+$B=B_{\rm h}$ and $I=I_{\rm h}$. For fixed $n$, insert each of the four
+local electron occupation projections separately. In every incident-hop
+word, the first inequality of \eqref{eq:all-hop-deficit} with equal row
+and column bounds the oscillator factor by $(K_*)_{nn}$, independently
+of the initial charge. The environment trace bound and the unrestricted
+time simplex then give
+\[
+ \Tr\bigl[\mathbf1_{\{n_z=n\}}\ee^{-\beta H_T}\bigr]
+ \le4\ee^{\beta I}Z_{\rm env}(K_*)_{nn}.
+\]
+From the normal form,
+\[
+ (K_*)_{nn}=\ee^{C_*}r^n\sum_{j=0}^n\binom nj\frac{a^j}{j!}
+ \le\ee^{C_*}r^n\ee^{2\sqrt{an}}.
+\]
+Indeed $\binom nj\le n^j/j!$ and
+$\sum_{j\ge0}z^{2j}/(j!)^2\le(\sum_{j\ge0}z^j/j!)^2=\ee^{2z}$.
+For $M=N+1\ge4a/b^2$, concavity gives
+$\sqrt n\le\sqrt M+(n-M)/(2\sqrt M)$ for $n\ge M$, and the
+successive geometric majorant has ratio at most $\ee^{-b/2}$.
+Summing over $n\ge M$ and dividing by the lower bound in
+\eqref{eq:all-hop-partition} proves the displayed diagonal estimate.
+Finally,
+\[
+ h-2\sqrt a=\frac{c_0(1-\sqrt r)^2}{r}>0.
+\]
+The exponential gap in $\sqrt N$ defeats every fixed polynomial
+factor. The tail projection is bounded and local for each fixed $N$,
+so the estimate also passes to local limits.
+\end{proof}

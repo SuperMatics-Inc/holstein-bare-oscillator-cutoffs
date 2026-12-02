@@ -1,0 +1,226 @@
+\section{Proof of minimum-boundary clustering}\label{sec:general-clustering-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:general-clustering}]
+Fix $N$, suppress it in the notation, and set
+$Z=\operatorname{Tr}(e^{-\beta H})$ and $q=4\beta|t|$.
+On the two fermionic modes of a single spin at the endpoints of an edge,
+$c_{x,\sigma}^*c_{y,\sigma}+c_{y,\sigma}^*c_{x,\sigma}$ exchanges the
+one-particle basis states and vanishes on the empty and doubly occupied
+states. Its norm is one, so $\norm{V_e}\le 2|t|$ with any oscillator cutoff.
+
+\paragraph{A uniform partition ratio.}
+For $U\subseteq\Lambda$, put $C=\Lambda\setminus U$, write
+$H_0(U)=\sum_{x\in U}h_x$, and let $H(C)$ retain the onsite terms in $C$ and
+the hopping edges with both endpoints in $C$. Let $Z_0(U)$ and $Z_C$ be the
+respective partition functions on the indicated spaces; on an empty region
+the partition function is one. In a fixed local electronic charge sector with
+$q_x=a$, the full oscillator Hamiltonian is
+\[
+  \omega(b_x+ga/\omega)^*(b_x+ga/\omega)-g^2a^2/\omega.
+\]
+The oscillator displacement is unitary, so this sector has spectrum
+$\omega m-g^2a^2/\omega$, $m=0,1,\ldots$. The electronic factor is finite.
+Thus the onsite sums are self-adjoint, bounded below, and have compact
+resolvent and trace-class heat operators at all positive times. These
+properties hold trivially for the finite compressions. In the full space,
+adding the bounded hopping preserves self-adjointness on the onsite domain,
+lower boundedness and compact resolvent (by the resolvent identity).
+By min-max, each eigenvalue of the sum is within the perturbation norm of
+the corresponding onsite eigenvalue, with multiplicities counted. Thus heat
+operators of the perturbed sums are also trace class at all positive times.
+
+Deleting all edges incident to $U$, including those internal to $U$, changes
+$H$ to $H_{\mathrm{dec}}=H_0(U)+H(C)$ by a bounded perturbation $B$ with
+$\norm{B}\le 2|t|\Delta|U|$. The two terms in $H_{\mathrm{dec}}$ act on
+separate factors: in a fermionic Fock ordering by regions, every even
+operator on a region acts without a fermionic parity string on the other
+regions. This follows because each fermionic generator contributes the
+parity of the preceding regions and an even monomial contributes an even
+number of these factors. It applies to general bounded even operators as
+well, by expanding their fermionic part in a finite matrix basis with
+operator coefficients on the oscillator factors. Consequently
+$\operatorname{Tr}(e^{-\beta H_{\mathrm{dec}}})=Z_0(U)Z_C$. Since
+$\lambda_j(H)\le\lambda_j(H_{\mathrm{dec}})+\norm{B}$, exponentiating and
+summing gives $Z\ge e^{-\beta\norm{B}}Z_0(U)Z_C$. In particular,
+\begin{equation}
+  \left(\frac{Z_0(U)Z_C}{Z}\right)^2
+  \le e^{q\Delta|U|}\le e^{2|U|/15}.
+\label{eq:gc-partition}
+\end{equation}
+Indeed, $2^\Delta\ge\Delta$ for positive integer $\Delta$ by induction, so
+$\Delta^2\le G$. Hence $q\Delta\le\Delta/(256G+1)\le 1/256<2/15$.
+
+\paragraph{Trace-class expansion.}
+On two replicas let $\rho=e^{-\beta H}/Z$, $D_i=O_i^{(1)}-O_i^{(2)}$,
+$A_0=H_0^{(1)}+H_0^{(2)}$ and $W_e=V_e^{(1)}+V_e^{(2)}$.
+Superscripts denote the copy on which an operator acts. Even copy operators
+act on the usual Hilbert tensor factors in the ordering by copies. Direct
+expansion gives, also for non-self-adjoint observables,
+\begin{equation}
+  \langle O_1O_2\rangle-\langle O_1\rangle\langle O_2\rangle
+  =\tfrac12\operatorname{Tr}\big[(\rho\otimes\rho)D_1D_2\big].
+\label{eq:gc-replica}
+\end{equation}
+The same edge letter $W_e$ accounts for either copy and satisfies
+$\norm{W_e}\le 4|t|$.
+
+For clarity, for an onsite sum $A$ with $\operatorname{Tr}e^{-\beta A}=Z_A$,
+and a finite collection of bounded edge letters on its space, the Duhamel
+series for $e^{-\beta(A+\sum_e W_e)}$ integrates the signed products
+\[
+  (-1)^r e^{-(\beta-s_r)A} W_{e_r} e^{-(s_r-s_{r-1})A}
+  \cdots W_{e_1}e^{-s_1 A},\qquad 0<s_1<\cdots<s_r<\beta,
+\]
+over this simplex and sums over all words $(e_1,\ldots,e_r)$ and $r\ge 0$;
+for $r=0$ the term is $e^{-\beta A}$. To see the identity, differentiate
+$e^{-(\beta-s)A}e^{-s(A+W)}$, where $W=\sum_e W_e$, on the common operator
+domain and integrate, extending by boundedness to the whole space. Iteration
+of the resulting integral identity gives the series in operator norm: after
+shifting $A$ by a scalar to make it nonnegative, the remainder after order
+$r$ is bounded by $e^{\beta\norm{W}}(\beta\norm{W})^{r+1}/(r+1)!$.
+For each product, if $\tau_j$ are the lengths of the heat intervals, use
+Schatten H\"older with exponent $\beta/\tau_j$ on each heat segment and
+exponent $\infty$ on each letter. Since $\sum_j\tau_j=\beta$, the trace norm
+is at most
+\begin{equation}
+  Z_A\prod_{j=1}^r\norm{W_{e_j}}.
+\label{eq:gc-word}
+\end{equation}
+Here $\norm{e^{-\tau_j A}}_{\beta/\tau_j}=Z_A^{\tau_j/\beta}$ for positive
+intervals, and the zero-length heat segments are identities of norm one.
+The simplex volume is $\beta^r/r!$, so the integrals sum absolutely in trace
+norm, bounded in total by $Z_A\exp(\beta\sum_e\norm{W_e})$. This also
+justifies regrouping with a bounded insertion under the trace.
+
+\paragraph{Cancellation before selecting families.}
+Apply the expansion with $A=A_0$. An edge is occupied in a word if it occurs
+at least once. The occupied graph has those edges and their endpoints as
+vertices. If no occupied component meets both $S_1$ and $S_2$, let $K$ be
+$S_1$ together with all vertices of the occupied components touching $S_1$.
+Then $K$ misses $S_2$ and no occupied edge has just one endpoint in $K$.
+Implement the exchange of replicas on $K$ by the second quantization of the
+permutation of the fermionic mode labels on $K$, together with the ordinary
+oscillator swaps there. This unitary fixes $A_0$ and every $W_e$ used in the
+word, since both endpoints are swapped or neither is. It takes the whole
+$O_1^{(1)}$ to $O_1^{(2)}$ and vice versa, and fixes the two copies of $O_2$.
+These actions follow from the generator permutation on the local algebras,
+so do not require the observables to factor over sites. Thus conjugation
+preserves the heat and hopping product and changes $D_1D_2$ to $-D_1D_2$.
+By invariance of the trace the word contributes zero to \eqref{eq:gc-replica}.
+
+\paragraph{Exact family expansion and complementary shuffles.}
+For any word let $m$ be the number of its occupied components meeting both
+supports. In the remaining sum insert
+\[
+  \boldsymbol{1}_{\{m\ge1\}}
+    =\sum_{\emptyset\ne I\subseteq\{1,\ldots,m\}}(-1)^{|I|+1},
+\]
+by the binomial theorem, with the empty sum equal to zero. After regrouping,
+a family $F=\{\gamma_1,\ldots,\gamma_k\}$ consists of $k\ge1$ nonempty
+connected edge sets, each meeting both supports, with disjoint vertex sets
+$V(\gamma_i)$. Write $U=\bigcup_i V(\gamma_i)$ and $C=\Lambda\setminus U$.
+The sign is $(-1)^{k+1}$, and the words for this family are precisely those
+in which every edge of each $\gamma_i$ occurs and every other used edge has
+both endpoints in $C$. This condition makes each selected edge set an exact
+occupied component. In particular, the complement is unrestricted and may
+contain additional components that meet both supports. The inclusion-exclusion
+identity accounts for those components, rather than omitting them. The
+regrouping is justified by trace-norm convergence and finiteness of the
+number of possible families at fixed volume.
+
+In the Fock ordering by the selected vertex sets and $C$, group the heat and
+edge factors of such a word by regions. Even factors on different regions
+commute. On each region the heat intervals separated only by letters from
+other regions combine by the semigroup law, leaving just the internal
+ordered times. For fixed internal words, summing over every shuffle of the
+internal orders partitions the product of their simplices up to the null
+sets of coincident times. The sign $(-1)^r$ is the product of the signs on
+the internal words. Hence the family sum of heat and hopping products,
+prior to insertion of $D_1D_2$, is exactly
+\begin{equation}
+  \bigotimes_{i=1}^k K_{\gamma_i}\ \otimes\
+       e^{-\beta(H(C)^{(1)}+H(C)^{(2)})},
+\label{eq:gc-family}
+\end{equation}
+where $K_\gamma$ sums the signed Duhamel integrals on the two copies of
+$V(\gamma)$ with letters from $\gamma$ and with every edge of $\gamma$ used
+at least once. The complementary factor is the full heat operator by the
+unrestricted Duhamel sum in $C$. Equation \eqref{eq:gc-family} does not
+factor the source, which is kept as one bounded insertion.
+
+\paragraph{Family activity bound.}
+In $K_\gamma$, for a multiplicity vector $(m_e)_{e\in\gamma}$ with $m_e\ge1$
+and $r=\sum_{e\in\gamma}m_e$, there are $r!/\prod_{e\in\gamma}m_e!$ words.
+By \eqref{eq:gc-word}, integrating and summing their trace norms bounds
+$\norm{K_\gamma}_1$ by
+\begin{equation}
+  Z_0(V(\gamma))^2
+  \prod_{e\in\gamma}\left(\sum_{m_e\ge1}\frac{q^{m_e}}{m_e!}\right)
+  =Z_0(V(\gamma))^2\big(e^q-1\big)^{|\gamma|},
+\label{eq:gc-activity}
+\end{equation}
+where $|\gamma|$ counts edges. The trace norm of a tensor product of
+trace-class factors is the product of their trace norms, by its singular
+values, and the complementary heat is positive with trace $Z_C^2$.
+Apply trace-class H\"older to the trace of \eqref{eq:gc-family} times the
+whole insertion using $\norm{D_1D_2}\le 4\norm{O_1}\norm{O_2}$.
+Including the factor $1/(2Z^2)$ in \eqref{eq:gc-replica}, the absolute
+family contribution is bounded by
+\[
+  2\norm{O_1}\norm{O_2}\left(\frac{Z_0(U)Z_C}{Z}\right)^2
+    \prod_{i=1}^k(e^q-1)^{|\gamma_i|}.
+\]
+Here the onsite partition function on $U$ factorizes over the selected
+vertex sets. Since a connected set of $n$ edges has at most $n+1$ vertices,
+\eqref{eq:gc-partition} bounds the family contribution by
+$2\norm{O_1}\norm{O_2}\prod_i w(\gamma_i)$ with
+\[
+  w(\gamma)=e^{2(|\gamma|+1)/15}(e^q-1)^{|\gamma|}.
+\]
+Let $M=\sum_\gamma w(\gamma)$ over nonempty connected edge sets meeting
+both supports. The sum of weights of unordered families of size $k$ is at
+most $M^k/k!$: each admissible family has $k!$ orders, and allowing all
+ordered $k$-tuples only increases the nonnegative sum. Thus
+\begin{equation}
+  \big|\langle O_1O_2\rangle-\langle O_1\rangle\langle O_2\rangle\big|
+  \le 2\norm{O_1}\norm{O_2}(e^M-1).
+\label{eq:gc-expm}
+\end{equation}
+
+\paragraph{Root count and the linear bound.}
+Put $d_{12}=\operatorname{dist}(S_1,S_2)$ and
+$b_\partial=\min\{|\partial S_1|,|\partial S_2|\}$. A connected edge set
+meeting both supports contains a path from one to the other, so has at least
+$d_{12}$ edges. A path leaves each support at a vertex in its exterior
+boundary, by following the path from that support to the other. Thus the
+edge set contains a vertex of each exterior boundary. For a fixed vertex
+$v$ the number of connected $n$-edge sets containing $v$ is at most
+$\Delta^{2n}$. To see this, double the edges of each connected set to get an
+Euler tour of length $2n$ starting at $v$. Choose one tour deterministically
+using fixed orders on incident edges. Its walk is encoded by the choices of
+original incident edges at its $2n$ steps, each with at most $\Delta$
+possibilities. The walk recovers the original edge set, proving injectivity.
+Rooting on the smaller exterior boundary and allowing overcounting therefore
+gives an upper bound of $b_\partial\Delta^{2n}$ for the crossing sets of
+size $n$.
+
+For $0\le x<1$, the power series gives $e^x\le (1-x)^{-1}$. In particular,
+$q\le 1/2$ gives $e^q-1\le 2q$, and the bounds for $e^{2/15}$ and $e^{4/15}$
+are $15/13$ and $15/11$, respectively. With
+$a_*:=\Delta^2(15/11)2q$, the threshold and $\Delta^2\le G$ give
+$a_*\le (30/11)/256<1/2$. For $n\ge1$ we have
+$e^{2(n+1)/15}\le(15/13)(15/11)^n$. Hence
+\begin{equation}
+  M\le b_\partial\frac{15}{13}\sum_{n\ge d_{12}}a_*^n
+     \le b_\partial\frac{30}{13}2^{-d_{12}}
+     \le 3 b_\partial 2^{-d_{12}}.
+\label{eq:gc-mass}
+\end{equation}
+If $M\le1$, convexity gives $e^M-1\le (e-1)M\le2M$.
+Indeed, $m!\ge 2^{m-1}$ for $m\ge2$, with strict inequality at $m=3$,
+so $e=\sum_{m\ge0}1/m!<3$. In this case \eqref{eq:gc-expm} bounds the
+covariance by $4\norm{O_1}\norm{O_2}M$. If $M\ge1$, the state bound on each
+of the two terms of the covariance gives at most
+$2\norm{O_1}\norm{O_2}\le 2\norm{O_1}\norm{O_2}M$. In either case the bound
+$4\norm{O_1}\norm{O_2}M$ and \eqref{eq:gc-mass} give \eqref{eq:gc-bound}.
+All constants are independent of the oscillator cutoff and the volume.
+\end{proof}

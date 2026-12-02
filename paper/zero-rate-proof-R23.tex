@@ -1,0 +1,429 @@
+\section{Proof of the zero-hopping rate}\label{app:zero-rate-proof}
+
+\emph{Constants.} Take $g>0$ (everything depends on $|g|$ only). Write $r=e^{-b}$, $\alpha=g/\omega$, $c=\alpha(1-r)$, $a=c^2/r$, $h_-=2\alpha\sinh(b/2)=\sqrt a$, $h=2\alpha\sinh b$, $\delta=h-2h_-=4\alpha\sinh(b/2)(\cosh(b/2)-1)>0$, $\lambda=2\delta/\beta$, $Z=2(1+e^\gamma)/(1-r)$, $W=\sqrt{(1+r^2)/(1-r^2)}$, $C_d=e^{\gamma-\alpha^2(1-r)}$, $E=\frac{\pi^{1/4}}2h_-^{-1/4}$, $J_*=(4e\delta)^{-1/4}$, $M=N+1$ (so $m$ below is $M$). The constant $C_{\rm col}$ of Theorem~\ref{thm:zero-limit} equals $e^{\gamma-\alpha^2(1-r^2)/2-h^2/4}/(\sqrt2\pi^{1/4}h^{1/4})$, because $h^2=\alpha^2(r^{-1}-r)^2$. The constants of the theorem are
+{\allowdisplaybreaks[1]
+\begin{gather}
+T_c=\frac{C_dre^{2\sqrt a}}{1-e^{-b/2}},\ \ T_n=\frac r{1-r},\ \ T=T_c+T_n,\notag\\ D=2W_b+2J_*T_n,\ \ C_{z,{\rm up}}=4\beta gC_d+2T,\ \ C_{z,{\rm lo}}=C_{z,{\rm up}}+\tfrac2{1-r},\notag\\[2pt]
+d_0=2g\cosh b,\ \ d_*=2g\cosh\tfrac b2,\ \ d_s=\tfrac{2h_-}\beta,\notag\\ \eta_0=d_0-2g,\ \ \eta_1=d_0-d_s,\ \ \eta_2=d_*-d_s,\ \ H_2=h\omega^2,\notag\\[2pt]
+B_{\rm up}=640h_-^{-3/2},\ \ S_0=\tfrac32h^2+\tfrac{16}3h^3+h,\ \ B_{\rm d}=e^{h^2/2}(S_0+B_{\rm up}),\notag\\ B_{\rm I}=\frac{1+\pi^5/512}{h_-},\ \ B=B_{\rm d}+B_{\rm I}+B_{\rm d}B_{\rm I},\notag\\[2pt]
+B_J=2e^{h^2/2}B_{\rm up},\ \ B_A=B+\tfrac12(1+B)he^h,\notag\\ N_{\rm up}=\Big\lceil\max\Big\{1,4^{16},h_-^{-2},(4h)^2,(2B)^{16},(h/b)^2,\frac{4a}{b^2}\Big\}\Big\rceil,\notag\\[2pt]
+\mathcal M=\omega+\tfrac{g^2}\omega+\tfrac{hd_0}2+\tfrac{d_0}{4h_-},\notag\\ L_*^2=12Be^{\beta\mathcal M}+4\beta(\mathcal Me^{\beta\mathcal M}+d_0)+\tfrac{3\sqrt2}2\beta^2H_2,\notag\\[2pt]
+q_*=\tfrac{d_0+2g}2,\ \ \zeta=\tfrac{\eta_0}2,\ \ \varsigma=\min\Big\{\tfrac\beta2,\tfrac1\omega\log\tfrac{q_*}{2g}\Big\},\notag\\ C_{\rm sup}=e^{\gamma/2+h_-^2/2},\ \ K_+=\frac{\sqrt{4B+2B_J+h+2+2/h}}{(1-e^{-b/2})^2},\notag\\[2pt]
+K_-=g\sqrt2L_*C_{\rm sup}\Big[\frac1{\eta_2}+\frac1{\beta\eta_2^2}\Big]\notag\\ +g\sqrt2\Big[\frac{2(q_*^2+\omega q_*)}{\zeta^3}+\frac{q_*}{\zeta^2}+\frac{C_{\rm sup}}{\varsigma\eta_1^2}+\frac1{\varsigma\eta_0^2}\Big]+\frac g{\eta_0}+\frac{2g}{\beta\eta_0^2},\notag\\[2pt]
+\lambda_*=\frac{2(h_--2h_{\beta/4})}{\beta/2},\ \ h_{\beta/4}=2\alpha\sinh\tfrac b4,\ \ B_*=\frac{4\sqrt2g}{\lambda_*}\frac{\pi^{1/4}}{2h_{\beta/4}^{1/4}}e^{\gamma/2+h_-^2+h_-},\notag\\[2pt]
+K_{\rm up}(s)=\frac sZ\Big[4WrC_{\rm col}B_A+4rC_{\rm col}(1+B_A)(K_++K_-)+2B_*^2+\frac{2T}\delta+\frac{2\sqrt2C_{z,{\rm up}}e^{2\sqrt a}}{\delta^2}\Big],\notag\\ H_z=\frac{C_{z,{\rm up}}}Z\sqrt2e^{\sqrt a}\Big(\frac{11}{8e\delta}\Big)^{11/8},\notag\\[2pt]
+B_{\rm lo}=640h^{-3/2},\ \ B_1=2e^{4h^2}B_{\rm lo},\ \ A_0=\tfrac32h^2+\tfrac{16}3h^3+B_{\rm lo}+\tfrac1h,\notag\\ C_s=e^{\gamma/2+h^2/2},\ \ C_2=\frac{2h\omega^2}{\sinh^2(b/2)},\notag\\[2pt]
+\varrho_0=4b,\ \ C_\varrho=C_d\frac2{1-r}\exp\Big[\frac{c^2(e^{-2\varrho_0}+e^{2\varrho_0})}{r(1-r)}\Big],\notag\\ C_Q=\frac{\max\{16T,\,8\sqrt{C_dT_c}\}}{C_{\rm col}\delta^2}+\frac{C_\varrho}{bC_{\rm col}},\notag\\[2pt]
+C_G=\frac{2eEe^{\gamma+h^2/2}}{C_{\rm col}},\ \ C_t=\frac{2Ee^{\gamma+h^2/2+b/2}}{C_{\rm col}},\ \ C_{\rm out}=1+\tfrac1h+B_1+C_QC_G,\notag\\[2pt]
+C_{\rm in}=\frac2{eb^2}+\frac{2gW}{\beta\eta_0^2}+\frac{4g^2W}{\eta_0^2}\notag\\ +gWC_s\Big[\frac{B_1}{\eta_1}+\frac{3d_0+g^2/\omega}{\eta_1^2}+\frac{2C_2}{\eta_1^3}\Big]+\frac{gWC_sC_QC_t}{\eta_2},\notag\\[2pt]
+C_{\rm sum}=\frac{W^2}b+\frac{C_{\rm out}}{1-r^2}+C_{\rm in},\ \ C_{\rm zrel}=\frac{12e^bC_{z,{\rm lo}}}{C_{\rm col}\delta^3},\notag\\ C_{\rm local}=A_0+1+\frac{C_{\rm sum}}{W^2}+\frac{C_{\rm zrel}}{4W},\notag\\[2pt]
+C_\rho=\frac{64Te^{2a/b+b}}{bZ},\ \ C_F=e^{h^2/(2b)},\notag\\ K_{\rm lo}(s)=sCC_{\rm local}+s(s-1)C_\rho(C+D)+\tfrac e2s^2D^2C_F,\qquad K_{\rm up}(s)\ \text{as above},\notag\\[2pt]
+N_{\rm lo}(s)=\Big\lceil\max\Big\{4,h^{-2},(4h)^2,4^{16},(2B_{\rm lo})^4,(2A_0)^{16},\notag\\\Big(\frac{4b}\delta\Big)^{16/7},h^{16/7},16\Big[\Big\lceil\frac{4a}{b^2}\Big\rceil+2\Big],(sDC_F)^{16}\Big\}\Big\rceil .
+\label{eq:zr-const}\end{gather}
+}
+Here $W_b$ is the constant of Lemma~\ref{lem:rank-two-path} (it equals $4\sqrt2gEe^{\gamma+h^2+h}/\lambda+J_*T_c$) and $K_{\rm up}(s)=sK_{\rm up}(1)$. Every constant is an upper bound of the quantity that it controls, and the proofs below use only the inequalities that are displayed; some are not sharp.
+
+\medskip\noindent\textbf{Plan.} Parts 1 and 2 prove \eqref{eq:zr-Z-exp}, \eqref{eq:zr-Z}, \eqref{eq:zr-U} and $\|\Delta\|_1\le DF_N$; Part 3 proves \eqref{eq:zr-L}; Part 4 proves the expansions \eqref{eq:zr-sharp} and \eqref{eq:zr-sharp-loc}; Part 5 passes from one site to $s$ sites and proves the theorem. The column and diagonal bounds of Part 1 are used in all of them.
+
+\medskip\noindent\textbf{Part 1. Bessel tilts, columns and the diagonal.}
+Throughout, $K(\tau)=e^{-\tau H}$ with $H=\omega n-g(\mathsf a+\mathsf a^*)$ on $\ell^2(\mathbb N)$, $e_n$ is the number basis, $M=N+1$, $P=\mathbf 1_{n\le N}$, $Q=1-P$, and $\nu_n(\tau)=\|K(\tau)e_n\|$. The entries $K(\tau)_{nn'}$ are nonnegative by \eqref{eq:zl-ent}, and $h_\tau=2\alpha\sinh\omega\tau$ is increasing and convex, with $h_\beta=h$, $h_{\beta/2}=h_-$. Put $\mathcal I(x)=\sum_{j\ge0}x^{2j}/(j!)^2$ (this is $I(x^2)$ of Part~2 of the proof of Theorem~\ref{thm:zero-limit}); then $\mathcal I(x)\le e^{2x}$, and $\mathcal I(x)=\frac1\pi\int_0^\pi e^{2x\cos y}dy$.
+
+\begin{lemma}[Bessel and tilts]\label{lem:zr-bessel}
+\textup{(a)} $\mathcal I(x)\ge\frac{e^{2x}}{2\sqrt{\pi x}}(1-e^{-x})$, hence $\mathcal I(x)\ge e^{2x}/(10\sqrt x)$ for $x\ge1$. \textup{(b)} $\mathcal I(x)\le\frac{e^{2x}}{2\sqrt{\pi x}}(1+\frac{\pi^5}{512x})$. \textup{(c)} Let $x\ge1$, $0<\epsilon\le\frac14$, and let $J$ have law $\mathbb P_x(J=j)=x^{2j}/((j!)^2\mathcal I(x))$. Then $\mathbb P_x(|J-x|>\epsilon x)\le20\sqrt x\,e^{-\epsilon^2x/4}\le640\,x^{-3/2}\epsilon^{-4}$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal I(x)=\frac{e^{2x}}\pi\int_0^\pi e^{-2x(1-\cos y)}dy$. (a) Use $1-\cos y\le y^2/2$ and $\operatorname{erf}(w)\ge1-e^{-w^2}$: the integral is at least $\int_0^\pi e^{-xy^2}dy\ge\frac{\sqrt\pi}{2\sqrt x}(1-e^{-\pi^2x})$. For $x\ge1$, $(1-e^{-1})/(2\sqrt\pi)>\frac1{10}$. (b) On $[0,\pi]$ one has $0\le\tau(y):=y^2-2(1-\cos y)\le y^4/12$ and $1-\cos y\ge2y^2/\pi^2$. Since $e^{x\tau}-1\le x\tau e^{x\tau}$ and $e^{-xy^2}e^{x\tau}=e^{-2x(1-\cos y)}\le e^{-4xy^2/\pi^2}$, the integral is at most $\int_0^\infty e^{-xy^2}dy+\frac x{12}\int_0^\infty y^4e^{-4xy^2/\pi^2}dy=\frac{\sqrt\pi}{2\sqrt x}\big(1+\frac{\pi^5}{512x}\big)$, using $\int_0^\infty y^4e^{-\kappa y^2}dy=3\sqrt\pi/(8\kappa^{5/2})$. (c) $\mathbb E\,e^{tJ}=\mathcal I(xe^{t/2})/\mathcal I(x)\le10\sqrt x\,e^{2x(e^{t/2}-1)}$ by (a) and $\mathcal I\le e^{2\,\cdot}$. Chernoff at $e^{t/2}=1\pm\epsilon$ gives $\mathbb P(J\ge(1+\epsilon)x)\le10\sqrt x\,e^{-2x\int_0^\epsilon\log(1+u)du}\le10\sqrt x\,e^{-11\epsilon^2x/12}$, since $\log(1+u)\ge u-u^2/2$ and $\epsilon\le\frac14$, and $\mathbb P(J\le(1-\epsilon)x)\le10\sqrt x\,e^{-\epsilon^2x}$, since $(1-\epsilon)\log(1-\epsilon)+\epsilon\ge\epsilon^2/2$. Finally $e^{-y}\le2/y^2$ with $y=\epsilon^2x/4$.
+\end{proof}
+
+\begin{lemma}[Columns]\label{lem:zr-columns}
+Let $n\ge N_{\rm up}$, $t\in[\beta/2,\beta]$, $\epsilon=n^{-1/8}$, $x=h_t\sqrt n$, $\phi(t)=2tg^2/\omega-\alpha^2(1-e^{-2\omega t})$. Then
+\begin{equation}\label{eq:zr-col}
+\nu_n(t)^2=C(t)^2\,n^{-1/4}e^{-2\omega tn+2h_t\sqrt n}\,(1+\theta_{n,t}),\qquad C(t)^2=\frac{e^{\phi(t)-h_t^2/2}}{2\sqrt\pi h_t^{1/2}},\qquad|\theta_{n,t}|\le B\epsilon\le\tfrac12n^{-1/16},
+\end{equation}
+and $C(\beta)=C_{\rm col}$. For $t=\beta$ and $n\ge\max\{4,h^{-2},(4h)^2,4^{16},(2B_{\rm lo})^4,(2A_0)^{16}\}$ one also has $\theta_{n,\beta}\ge-A_0\epsilon$.
+Consequently, for $N\ge N_{\rm up}$ and $A_N=\nu_M(\beta)$,
+\begin{equation}\label{eq:zr-AN}
+A_N\le rC_{\rm col}F_N\,[1+B_AN^{-1/8}],
+\end{equation}
+and for $N\ge N_{\rm lo}(1)$ and $z=M^{-1/16}$,
+\begin{equation}\label{eq:zr-ANlow}
+A_N\ge rC_{\rm col}F_N\,[1-(A_0+1)z]\ \ge\ \tfrac14rC_{\rm col}F_N .
+\end{equation}
+Moreover, for every $\tau\ge\beta/4$ and $m\ge1$,
+\begin{equation}\label{eq:zr-B14}
+\nu_m(\tau)\le E_{1/4}e^{\tau g^2/\omega}m^{-1/8}e^{-\omega\tau m+h_\tau\sqrt m},\qquad E_{1/4}=\tfrac{\pi^{1/4}}2h_{\beta/4}^{-1/4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:zl-nu}, $\nu_n(t)^2=e^{\phi(t)}e^{-2\omega tn}\Lambda_n(h_t^2)$, and $\Lambda_n(h_t^2)=\sum_j\frac{(h_t^2n)^j}{(j!)^2}d_j=\mathcal I(x)\,\mathbb E_xd_J$ with $d_j=\prod_{i<j}(1-i/n)\in[0,1]$. On $G=\{|j-x|\le\epsilon x\}$ one has $j/n\le\frac54h/\sqrt n\le\frac12$ (as $\sqrt n\ge4h$), so by $-y-y^2\le\log(1-y)\le-y$,
+\[-\frac{j^2}{2n}-\frac{j^3}{3n^2}\le\log d_j\le-\frac{j^2}{2n}+\frac j{2n},\qquad\Big|\frac{j^2}{2n}-\frac{h_t^2}2\Big|\le\frac54h^2\epsilon,\quad\frac{j^3}{3n^2}\le\frac23h^3\epsilon,\quad\frac j{2n}\le h\epsilon ,\]
+so $|\log d_j+h_t^2/2|\le S_0\epsilon$ on $G$ (note $\frac54h^2+\frac23h^3+h\le S_0$). Since $e^u$ is $1$-Lipschitz on $(-\infty,0]$, $d_j\in[0,1]$, and Lemma~\ref{lem:zr-bessel}(c) (with $h_t\ge h_-$, $\epsilon^{-4}=\sqrt n$) gives $\mathbb P_x(G^c)\le640h_-^{-3/2}n^{-1/4}\le B_{\rm up}\epsilon$, we get $|\mathbb E_xd_J-e^{-h_t^2/2}|\le(S_0+B_{\rm up})\epsilon$; multiplying by $e^{h_t^2/2}\le e^{h^2/2}$, $\mathbb E_xd_J=e^{-h_t^2/2}(1+\theta_{\rm d})$ with $|\theta_{\rm d}|\le B_{\rm d}\epsilon$. By Lemma~\ref{lem:zr-bessel}(a),(b) and $e^{-x}\le1/x$, $\mathcal I(x)=\frac{e^{2x}}{2\sqrt{\pi x}}(1+\theta_{\rm I})$ with $|\theta_{\rm I}|\le(1+\frac{\pi^5}{512})/x\le B_{\rm I}\epsilon$. Hence \eqref{eq:zr-col} with $|\theta|\le B\epsilon$, and $(2B)^{16}\le n$ gives $B\epsilon\le\frac12n^{-1/16}$. At $t=\beta$, $C(\beta)=C_{\rm col}$ because $\phi(\beta)-h^2/2=2\gamma-\alpha^2(1-r^2)-h^2/2$ and $h^2=\alpha^2(1-r^2)^2/r^2$ turn the formula for $C_{\rm col}^2$ in Theorem~\ref{thm:zero-limit} into this number. For the lower bound at $t=\beta$ only the left inequality for $\log d_j$ is needed: on $G$, $d_j\ge e^{-h^2/2}e^{-\lambda_1\epsilon}\ge e^{-h^2/2}(1-\lambda_1\epsilon)$ with $\lambda_1=\frac32h^2+\frac{16}3h^3$, while $\mathbb P_x(G^c)\le B_{\rm lo}\epsilon^2\le\frac12$ (Lemma~\ref{lem:zr-bessel}(c) with $h_t=h$ and $(2B_{\rm lo})^4\le n$). Hence $\mathbb E_xd_J\ge e^{-h^2/2}(1-\lambda_1\epsilon)(1-B_{\rm lo}\epsilon^2)\ge e^{-h^2/2}(1-(\lambda_1+B_{\rm lo})\epsilon)$. Also $\theta_{\rm I}\ge-e^{-x}\ge-\epsilon/h$, and $A_0\epsilon\le\frac12$ (from $(2A_0)^{16}\le n$), so $1+\theta_{n,\beta}\ge(1-\epsilon/h)(1-(\lambda_1+B_{\rm lo})\epsilon)\ge1-A_0\epsilon$.
+
+For \eqref{eq:zr-AN}: $\sqrt{1+\theta}\le1+B\epsilon/2$ and $M^{-1/8}e^{-bM+h\sqrt M}=rF_N(N/M)^{1/8}e^{h(\sqrt M-\sqrt N)}\le rF_Ne^{h/(2\sqrt N)}$, $e^y\le1+ye^y$ and $N^{-1/2}\le N^{-1/8}$ give $B_A$. For \eqref{eq:zr-ANlow}: $(N/M)^{1/8}\ge1-1/M$, $e^{h(\sqrt M-\sqrt N)}\ge1$, $\epsilon=z^2\le z$, $1/M\le z$; the last inequality uses $(2A_0)^{16}\le N_{\rm lo}$, i.e. $A_0z\le\frac12$, and $z\le\frac14$ (from $4^{16}$). For \eqref{eq:zr-B14}: $\nu_m^2=\kappa_{2\tau}r_\tau^{2m}\Lambda_m(h_\tau^2)\le e^{2\tau g^2/\omega}e^{-2\omega\tau m}\mathcal I(h_\tau\sqrt m)$ and $\mathcal I(x)\le\frac{\sqrt\pi}4x^{-1/2}e^{2x}$, the bound on $I$ used for \eqref{eq:zl-B2}.
+\end{proof}
+
+\begin{lemma}[Diagonal]\label{lem:zr-diag}
+$K(\beta)_{nn}\le C_dr^ne^{2\sqrt{an}}$ for all $n$, $K(\beta)_{nn'}^2\le K(\beta)_{nn}K(\beta)_{n'n'}$, and for every integer $n_0\ge4a/b^2$,
+\begin{equation}\label{eq:zr-tail}
+\sum_{n\ge n_0}K(\beta)_{nn}\le\frac{C_d\,r^{n_0}e^{2\sqrt{an_0}}}{1-e^{-b/2}}\quad\text{and}\quad\sum_{n\ge N-\ell+1}K(\beta)_{nn}\le T_c\,r^{N-\ell}e^{2\sqrt{aN}}\quad(N-\ell+1\ge4a/b^2,\ \ell\ge1).
+\end{equation}
+In particular $\Tr(QK(\beta))\le T_cr^Ne^{2\sqrt{aM}}$ for $N\ge4a/b^2$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:zl-ent} with $m=m'=n$, $\tau=\beta$, and $j=n-l$: $K(\beta)_{nn}=C_dr^n\sum_j\binom nj\frac{a^j}{j!}\le C_dr^n\mathcal I(\sqrt{an})\le C_dr^ne^{2\sqrt{an}}$, since $\binom nj\le n^j/j!$ and $c^2/r=a$. The second statement is positive semidefiniteness of $K(\beta)$. The ratio of consecutive terms of $f(n)=C_dr^ne^{2\sqrt{an}}$ is $\le e^{-b}e^{\sqrt{a/n}}\le e^{-b/2}$ for $n\ge4a/b^2$; this gives the first claim. For the second take $n_0=N-\ell+1\le N$: $f(n_0)\le C_dr\,r^{N-\ell}e^{2\sqrt{aN}}$, and $C_dr/(1-e^{-b/2})=T_ce^{-2\sqrt a}\le T_c$. For the last claim take $n_0=M$ in the first form.
+\end{proof}
+
+\begin{lemma}[One-site upper bound]\label{lem:zr-D}
+For $N\ge N_{\rm up}$ one has $\|\Delta\|_1\le(W_b+J_*T_n)F_N\le DF_N$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D=e^{-\beta h_x}-e^{-\beta Ph_xP}\cong Qr^n\oplus Qr^n\oplus X_N\oplus X_N$ by \eqref{eq:zl-blocks}, so $Z-Z_N=\Tr\mathcal D\le\|\mathcal D\|_1$. Write $\Delta=\mathcal D/Z+e^{-\beta Ph_xP}(1/Z-1/Z_N)$; the second term has trace norm $(Z-Z_N)/Z\le\|\mathcal D\|_1/Z$. Hence $\|\Delta\|_1\le\frac4Z[\|Qr^n\|_1+\|X_N\|_1]$, and $4/Z<1$ because $Z>4$. Now $\|Qr^n\|_1=r^M/(1-r)=T_ne^{-bN}$, and $e^{-bN}=F_NN^{1/8}e^{-h\sqrt N}\le F_N\sup_{y>0}y^{1/4}e^{-\delta y}=J_*F_N$ (take $y=\sqrt N$, $h\ge\delta$). Finally $\|X_N\|_1\le W_bF_N$ by Lemma~\ref{lem:rank-two-path} applied with the constant charge path $q\equiv-1$, valid for $N\ge N_b$ and $N_b\le N_{\rm up}$.
+\end{proof}
+
+\medskip\noindent\textbf{Part 2. The upper bound.}
+Let $N\ge N_{\rm up}$, $z=M^{-1/16}$ and $\epsilon=M^{-1/8}=z^2$. Then $N^{-1/2}\le\epsilon\le z\le N^{-1/16}$, $B\epsilon\le\frac12$ and $h\le b\sqrt M$. Let $L=g\sqrt M(e_Me_N^{\mathsf T}+e_Ne_M^{\mathsf T})$, $H_0=H+L$ (it cuts the link between $N$ and $M$, so $H_0$ commutes with $P$) and $K_0(\tau)=e^{-\tau H_0}$, as in \eqref{eq:zl-blocks} and \eqref{eq:zl-dom}. Thus $0\le K_0\le K$ entrywise, $\|K_0(\tau)e_m\|\le\nu_m(\tau)$, $K(\tau)-K_0(\tau)=\int_0^\tau K(\tau-\theta)LK_0(\theta)\,d\theta$, $X_N=K(\beta)-PK_0(\beta)P$, and $\mathcal D:=e^{-\beta h_x}-e^{-\beta Ph_xP}\cong Qr^n\oplus Qr^n\oplus X_N\oplus X_N$. Write $K=K(\beta)$, $U=K(\beta/2)$, $U_0=K_0(\beta/2)$ and $\Xi=U-U_0=\int_0^{\beta/2}K(\tfrac\beta2-\theta)LK_0(\theta)\,d\theta$. Put
+\[
+\begin{gathered}\Phi=Ke_M/A_N,\quad\Phi_d=Ke_{M+d}/A_N,\quad u=P\Phi,\\ w^+=\sum_{d\ge0}r^de_{M+d},\quad w^-=\sum_{j=0}^Nr^{j+1}e_{N-j},\quad w=w^++w^-.\end{gathered}
+\]
+Then $\|\Phi\|=\nu_M(\beta)/A_N=1$, $\|u\|\le1$, and since $w^\pm$ have disjoint supports, $\|w\|^2\le\frac1{1-r^2}+\frac{r^2}{1-r^2}=W^2$.
+
+\emph{Reduction.} Since $U_0P=PU_0$, $K=U^2$ and $K_0(\beta)=U_0^2=(U-\Xi)^2$, we get $PK_0(\beta)P=PKP-PU\Xi P-P\Xi UP+P\Xi^2P$; with $K-PKP=PKQ+QKP+QKQ$ this reads
+\begin{equation}\label{eq:zr-X}
+X_N=Y+Y^{\mathsf T}-P\Xi^2P+QKQ,\qquad Y=PKQ+PU\Xi P .
+\end{equation}
+
+\begin{lemma}[Outward columns]\label{lem:zr-out}
+For $d\ge0$, $\|\Phi_d-r^d\Phi\|\le c_+(1+d)e^{-bd/2}z$ with $c_+^2=4B+2B_J+h+2+2/h$. Hence $\|PKQ/A_N-u(w^+)^{\mathsf T}\|_1\le K_+z$.
+\end{lemma}
+\begin{proof}
+(a) Apply \eqref{eq:zr-col} at $t=\beta$ to $n=M+d$ and $n=M$ (so $\epsilon_{M+d}\le\epsilon$ and $C(\beta)$ cancels). Using $(M/(M+d))^{1/4}\le1$, $\frac{1+y}{1-y}\le1+4y$ for $y\le\frac12$ and $\sqrt{M+d}-\sqrt M\le\frac d{2\sqrt M}$,
+\[\|\Phi_d\|^2=\frac{\nu_{M+d}(\beta)^2}{\nu_M(\beta)^2}\le r^{2d}(1+4B\epsilon)e^{hd/\sqrt M}.\]
+(b) By \eqref{eq:zl-ent} with $\tau=2\beta$ ($r_{2\beta}=r^2$, $c_{2\beta}=\alpha(1-r^2)=rh$), $m=M$, $m'=M+d$ and $j=M-l$,
+\[\begin{gathered}\langle\Phi,\Phi_d\rangle=\frac{\langle e_M,K(2\beta)e_{M+d}\rangle}{\langle e_M,K(2\beta)e_M\rangle}=(rh)^d\sqrt{\tfrac{(M+d)!}{M!}}\;\mathbb E_w\Big[\frac{j!}{(j+d)!}\Big],\\\qquad \mathbb P_w(j)\propto\frac{h^{2j}}{(M-j)!\,(j!)^2}\propto\frac{x^{2j}}{(j!)^2}\,d_j,\end{gathered}\]
+where $x=h\sqrt M$ and $d_j=\prod_{i<j}(1-i/M)\in[0,1]$. Let $G=\{|j-x|\le\epsilon x\}$. On $G$, $j\le(1+\epsilon)h\sqrt M$, so with $\sqrt{(M+d)!/M!}\ge M^{d/2}$ and $j!/(j+d)!\ge(j+d)^{-d}$ the integrand is at least $r^d[1+\epsilon+\frac d{h\sqrt M}]^{-d}\ge r^d[1-d\epsilon-\frac{d^2}{h\sqrt M}]$. Moreover $\mathbb P_w(G^c)\le\mathbb P_x(G^c)/\mathbb E_xd_J$, where $\mathbb E_xd_J\ge\frac12e^{-h^2/2}$ (proof of Lemma~\ref{lem:zr-columns}) and $\mathbb P_x(G^c)\le640h^{-3/2}M^{-1/4}$ (Lemma~\ref{lem:zr-bessel}(c)); so $\mathbb P_w(G^c)\le B_JM^{-1/4}$. As the integrand is nonnegative,
+\[\langle\Phi,\Phi_d\rangle\ge r^d\Big[1-B_JM^{-1/4}-d\epsilon-\frac{d^2}{h\sqrt M}\Big]\]
+(trivial if the bracket is negative). (c) Now $\|\Phi_d-r^d\Phi\|^2=\|\Phi_d\|^2-2r^d\langle\Phi,\Phi_d\rangle+r^{2d}$. Use $e^y-1\le ye^y$, $r^{2d}e^{hd/\sqrt M}\le e^{-bd}$ (as $h\le b\sqrt M$), $M^{-1/2}\le\epsilon$ and $M^{-1/4}\le\epsilon$: the square is at most
+\[e^{-bd}\Big[\frac{hd}{\sqrt M}+4B\epsilon+\frac{2B_J}{M^{1/4}}+2d\epsilon+\frac{2d^2}{h\sqrt M}\Big]\le e^{-bd}\,\epsilon\,(4B+2B_J+h+2+2/h)(1+d)^2 .\]
+Since $\sqrt\epsilon=z$ this is the first claim. Finally $PKQ/A_N=\sum_{d\ge0}P\Phi_de_{M+d}^{\mathsf T}$ and $u(w^+)^{\mathsf T}=\sum_dr^dP\Phi\,e_{M+d}^{\mathsf T}$, so the trace norm of the difference is at most $\sum_d\|\Phi_d-r^d\Phi\|\le c_+z\sum_d(1+d)e^{-bd/2}=c_+z(1-e^{-b/2})^{-2}=K_+z$.
+\end{proof}
+
+\begin{lemma}[The long column]\label{lem:zr-long}
+Let $0\le\theta\le\beta/2$, $\xi=\theta\sqrt N$ and $a_\theta=e^{-\omega\theta N}PK(\beta-\theta)e_M/A_N$. Then $\|a_\theta-e^{-d_0\xi}u\|\le L_*(1+\xi/\beta)e^{-d_*\xi}z$.
+\end{lemma}
+\begin{proof}
+Let $\tilde a=e^{-\omega\theta N}K(\beta-\theta)e_M/A_N$ and $t_\ell=\beta-\ell\theta/2\in[\beta/2,\beta]$ for $\ell=0,1,2$. By the semigroup property, $\|\tilde a\|^2=M_2$ and $\langle\tilde a,\Phi\rangle=M_1$, where $M_\ell=e^{-\ell\omega\theta N}\nu_M(t_\ell)^2/A_N^2$ ($M_0=1$); hence
+\[\|\tilde a-e^{-d_0\xi}\Phi\|^2=(M_2-e^{-2d_0\xi})-2e^{-d_0\xi}(M_1-e^{-d_0\xi})\le|M_2-e^{-2d_0\xi}|+2e^{-d_0\xi}|M_1-e^{-d_0\xi}|,\]
+and $\|a_\theta-e^{-d_0\xi}u\|\le\|\tilde a-e^{-d_0\xi}\Phi\|$. By \eqref{eq:zr-col} at $n=M$, the factor $e^{-\ell\omega\theta N}e^{2\omega(\beta-t_\ell)M}=e^{\ell\omega\theta}$ and the notation $\vartheta=\frac{1+\theta_{M,t_\ell}}{1+\theta_{M,\beta}}-1$, $|\vartheta|\le4B\epsilon$,
+\[M_\ell=\Pi_\ell E_\ell(1+\vartheta),\qquad\Pi_\ell=\frac{C(t_\ell)^2}{C(\beta)^2}e^{\ell\omega\theta},\qquad E_\ell=e^{-2(h-h_{t_\ell})\sqrt M}.\]
+\emph{The factor $\Pi_\ell$.} We have $\frac d{dt}\log C(t)^2=\phi'(t)-h_th_t'-\frac{h_t'}{2h_t}$ with $\phi'(t)=\frac{2g^2}\omega(1-e^{-2\omega t})\in[0,\frac{2g^2}\omega]$, $0<h_t'\le d_0$, $h_t\ge h_-$ and $h_t\le h$ on $[\beta/2,\beta]$. Hence $|\log\Pi_\ell|\le\ell\theta\mathcal M$ with $\mathcal M$ of \eqref{eq:zr-const}, and $|\Pi_\ell-1|\le\ell\mathcal M\theta e^{\beta\mathcal M}$, $\Pi_\ell\le e^{\beta\mathcal M}$ (as $\ell\theta\le\beta$).
+
+\emph{The factor $E_\ell$.} Since $h_t'=2g\cosh\omega t\ge d_*$ on $[\beta/2,\beta]$, $E_\ell\le e^{-\ell d_*\theta\sqrt M}\le e^{-\ell d_*\xi}$. Taylor's formula at $t=\beta$, with $h_\beta'=d_0$ and $0\le h_t''=\omega^2h_t\le H_2$, gives $h-h_{t_\ell}=\frac{\ell\theta}2d_0-R_2$ with $0\le R_2\le\frac{H_2}8\ell^2\theta^2$. Therefore $\log E_\ell+\ell d_0\xi=\kappa$ with
+\[\kappa=-d_0\ell\theta(\sqrt M-\sqrt N)+2R_2\sqrt M,\qquad|\kappa|\le\frac1{\sqrt N}\Big(\frac{\ell d_0\xi}2+\frac{\sqrt2}4H_2\ell^2\xi^2\Big),\]
+using $\sqrt M-\sqrt N\le\frac1{2\sqrt N}$ and $\sqrt{M/N}\le\sqrt2$. As $e^{-\ell d_0\xi}\le e^{-\ell d_*\xi}$ and $E_\ell\le e^{-\ell d_*\xi}$, we get $|E_\ell-e^{-\ell d_0\xi}|=e^{-\ell d_0\xi}|e^\kappa-1|\le|\kappa|e^{-\ell d_*\xi}$ (for $\kappa\ge0$ use $e^\kappa-1\le\kappa e^\kappa$; for $\kappa<0$ use $1-e^\kappa\le|\kappa|$).
+
+\emph{Conclusion.} From $M_\ell-e^{-\ell d_0\xi}=(\Pi_\ell-1)E_\ell+(E_\ell-e^{-\ell d_0\xi})+\Pi_\ell E_\ell\vartheta$, $\theta=\xi/\sqrt N$ and $\epsilon\le z^2$, $N^{-1/2}\le z^2$,
+\[|M_\ell-e^{-\ell d_0\xi}|\le e^{-\ell d_*\xi}Q_\ell,\qquad Q_\ell=z^2\Big[4Be^{\beta\mathcal M}+\ell(\mathcal Me^{\beta\mathcal M}+d_0)\xi+\tfrac{\sqrt2}4H_2\ell^2\xi^2\Big].\]
+Then $\|\tilde a-e^{-d_0\xi}\Phi\|^2\le e^{-2d_*\xi}(Q_2+2Q_1)$, and
+\[Q_2+2Q_1=z^2\Big[12Be^{\beta\mathcal M}+4(\mathcal Me^{\beta\mathcal M}+d_0)\xi+\tfrac{3\sqrt2}2H_2\xi^2\Big]\le L_*^2(1+\xi/\beta)^2z^2,\]
+because $1\le(1+\xi/\beta)^2$, $\xi\le\beta(1+\xi/\beta)^2$ and $\xi^2\le\beta^2(1+\xi/\beta)^2$.
+\end{proof}
+
+\begin{lemma}[The short column]\label{lem:zr-cut}
+Let $\theta\ge0$, $\xi=\theta\sqrt N$ and $v_N=e^{\omega\theta N}K_0(\theta)e_N\in\operatorname{ran}P$. Let $\mathsf J$ be the adjacency operator of $\{0,1,2,\dots\}$, $v(\xi)=e^{g\xi\mathsf J}e_0$, and let $\iota e_j=e_{N-j}$ for $j\le N$, $\iota e_j=0$ for $j>N$. Then \textup{(i)} $\|v_N\|\le C_{\rm sup}e^{d_s\xi}$ if $\theta\le\beta/2$; \textup{(ii)} $\|v(\xi)\|\le e^{2g\xi}$; \textup{(iii)} with $x=2g\xi e^{\omega\xi/\sqrt N}$,
+\[\|v_N-\iota v(\xi)\|\le e^x\Big[\frac{x^2+x}N+\frac{\omega\xi x}{\sqrt N}\Big].\]
+In particular, for $\xi\le\varsigma\sqrt N$, $e^{-d_0\xi}\|v_N-\iota v\|\le N^{-1/2}e^{-\zeta\xi}[(q_*^2+\omega q_*)\xi^2+q_*\xi]$.
+\end{lemma}
+\begin{proof}
+(i) $\|v_N\|\le e^{\omega\theta N}\nu_N(\theta)\le e^{\theta g^2/\omega+h_\theta\sqrt N}$ by \eqref{eq:zl-B1}. Convexity of $h_\cdot$ with $h_0=0$, $h_{\beta/2}=h_-$ gives $h_\theta\le2\theta h_-/\beta$, so $h_\theta\sqrt N\le d_s\xi$, and $\theta g^2/\omega\le\gamma/2$. (ii) $\|\mathsf J\|\le2$.
+
+(iii) In the coordinate $j=N-n$, $\omega n=\omega N-\omega j$ and the matrix element of $\mathsf a+\mathsf a^*$ between $e_{N-j}$ and $e_{N-j-1}$ is $\sqrt{N-j}$, so $v_N=e^{\xi\Gamma_N}e_0$ with $\Gamma_N=\frac\omega{\sqrt N}\operatorname{diag}(j)+g\mathsf W_N$, $(\mathsf W_N)_{j,j+1}=(\mathsf W_N)_{j+1,j}=\sqrt{1-j/N}$ for $0\le j<N$. Expand in $g\mathsf W_N$ about the diagonal (Dyson series): $e^{\xi\Gamma_N}e_0$ is the sum over nearest-neighbour paths $0=j_0,j_1,\dots,j_\ell$ in $[0,N]$ of $e_{j_\ell}$ times $g^\ell y\int_{\Sigma_\ell(\xi)}\exp(\frac\omega{\sqrt N}\sum_is_ij_i)\,ds$, where $\Sigma_\ell(\xi)=\{s_i\ge0,\ \sum_{i=0}^\ell s_i=\xi\}$ has volume $\xi^\ell/\ell!$ and $y=\prod_{i<\ell}\sqrt{1-\min(j_i,j_{i+1})/N}$ is the product of the link weights. Exactly the same expansion of $e^{g\xi\mathsf J}e_0$ has $y=1$, no diagonal factor, and all paths in $\{0,1,\dots\}$. A path of $\ell$ links has $j_i\le\ell$ and $\min(j_i,j_{i+1})\le i$, so the diagonal factor lies in $[1,e^{\omega\ell\xi/\sqrt N}]$ and $1\ge y\ge1-\ell^2/N$; for $\ell>N$ a path may leave $[0,N]$, and then it is absent from $v_N$ and $1\le\ell^2/N$. Hence each of the at most $2^\ell$ paths contributes to $v_N-\iota v$ at most $g^\ell\frac{\xi^\ell}{\ell!}[\frac{\ell^2}N+e^{\omega\ell\xi/\sqrt N}-1]$ in norm, and with $x_0=2g\xi$, $x=x_0e^{\omega\xi/\sqrt N}$,
+\[\|v_N-\iota v\|\le\sum_{\ell\ge0}\frac{x_0^\ell}{\ell!}\Big[\frac{\ell^2}N+e^{\omega\ell\xi/\sqrt N}-1\Big]=\frac{(x_0^2+x_0)e^{x_0}}N+e^x-e^{x_0}\le e^x\Big[\frac{x^2+x}N+\frac{\omega\xi x}{\sqrt N}\Big],\]
+using $\sum\ell^2x_0^\ell/\ell!=(x_0^2+x_0)e^{x_0}$ and $e^x-e^{x_0}\le(x-x_0)e^x\le x\frac{\omega\xi}{\sqrt N}e^x$. For $\xi\le\varsigma\sqrt N$ one has $e^{\omega\xi/\sqrt N}\le q_*/2g$, so $x\le q_*\xi$; and $d_0-q_*=\zeta$, $N^{-1}\le N^{-1/2}$.
+\end{proof}
+
+\begin{lemma}[The inward vector]\label{lem:zr-in}
+$\|PU\Xi P/A_N-u(w^-)^{\mathsf T}\|_1\le K_-z$.
+\end{lemma}
+\begin{proof}
+Since $K_0(\theta)P=PK_0(\theta)$, $e_M^{\mathsf T}P=0$ and $UK(\frac\beta2-\theta)=K(\beta-\theta)$, we have $LK_0(\theta)P=g\sqrt M\,e_M(K_0(\theta)e_N)^{\mathsf T}$ and
+\[\begin{gathered}PU\Xi P/A_N=g\sqrt M\int_0^{\beta/2}\frac{PK(\beta-\theta)e_M}{A_N}\,(K_0(\theta)e_N)^{\mathsf T}d\theta=G_0\int_0^{\Xi_N}a_\theta v_N^{\mathsf T}\,d\xi,\\\qquad G_0=g\sqrt{M/N}\le\sqrt2g,\ \ \Xi_N=\tfrac{\beta\sqrt N}2,\end{gathered}\]
+with $\xi=\theta\sqrt N$ and the vectors of Lemmas~\ref{lem:zr-long} and~\ref{lem:zr-cut}. Next, $d_0>2g\ge\|g\mathsf J\|$, so $g\int_0^\infty e^{-d_0\xi}v(\xi)\,d\xi=g(d_0-g\mathsf J)^{-1}e_0=\sum_{j\ge0}r^{j+1}e_j$: indeed, as $d_0=g(r+r^{-1})$, the vector $\sum_jr^{j+1}e_j$ satisfies $(d_0-g\mathsf J)\sum_jr^{j+1}e_j=ge_0$ (the coefficient of $e_j$ is $r^{j+1}d_0-g(r^j+r^{j+2})=0$ for $j\ge1$ and $d_0r-gr^2=g$ for $j=0$). Thus $w^-=g\,\iota\int_0^\infty e^{-d_0\xi}v\,d\xi$, and
+\[\begin{gathered}PU\Xi P/A_N-u(w^-)^{\mathsf T}=G_0\!\int_0^{\Xi_N}\!\!\big(a_\theta-e^{-d_0\xi}u\big)v_N^{\mathsf T}d\xi\\+G_0\!\int_0^{\Xi_N}\!\!e^{-d_0\xi}u\,(v_N-\iota v)^{\mathsf T}d\xi\\+u\Big[\Big(G_0\!\int_0^{\Xi_N}\!-g\!\int_0^\infty\Big)e^{-d_0\xi}\iota v\,d\xi\Big]^{\mathsf T}.\end{gathered}\]
+Rank-one operators have trace norm equal to the product of the norms, and $\|u\|\le1$. We use $\eta_1>\eta_2>0$ (because $\sinh y/y<\cosh y$) and $\eta_0>0$.
+
+\emph{First term.} By Lemmas~\ref{lem:zr-long} and~\ref{lem:zr-cut}(i), it is at most $\sqrt2gL_*C_{\rm sup}z\int_0^\infty(1+\xi/\beta)e^{-(d_*-d_s)\xi}d\xi=\sqrt2gL_*C_{\rm sup}z\big[\frac1{\eta_2}+\frac1{\beta\eta_2^2}\big]$.
+
+\emph{Second term.} For $\xi\le\varsigma\sqrt N$ ($\varsigma\le\beta/2$, so $\xi\le\Xi_N$) Lemma~\ref{lem:zr-cut} gives the bound $\sqrt2gN^{-1/2}\allowbreak\int_0^\infty e^{-\zeta\xi}[(q_*^2+\omega q_*)\xi^2+q_*\xi]d\xi=\sqrt2gN^{-1/2}\big[\frac{2(q_*^2+\omega q_*)}{\zeta^3}+\frac{q_*}{\zeta^2}\big]$. For $\xi>\varsigma\sqrt N$ use $\|v_N-\iota v\|\le\|v_N\|+\|v\|\le C_{\rm sup}e^{d_s\xi}+e^{2g\xi}$ and $e^{-y}\le1/y$: the contribution is at most $\sqrt2g\big[C_{\rm sup}\frac{e^{-\eta_1\varsigma\sqrt N}}{\eta_1}+\frac{e^{-\eta_0\varsigma\sqrt N}}{\eta_0}\big]\le\sqrt2g\big[\frac{C_{\rm sup}}{\varsigma\eta_1^2}+\frac1{\varsigma\eta_0^2}\big]N^{-1/2}$.
+
+\emph{Third term.} $G_0-g\le\frac g{2N}$ and $\int_0^\infty e^{-\eta_0\xi}d\xi=\eta_0^{-1}$ bound the first part by $\frac{g}{\eta_0}N^{-1}$ (here $\|\iota v\|\le e^{2g\xi}$); the tail $g\int_{\Xi_N}^\infty e^{-\eta_0\xi}d\xi\le\frac{2g}{\beta\eta_0^2\sqrt N}$.
+
+Since $N^{-1/2}\le z$ and $N^{-1}\le N^{-1/2}$, the sum is at most $K_-z$.
+\end{proof}
+
+\begin{lemma}[The remainder $\Xi$]\label{lem:zr-xi}
+$\|\Xi\|_1\le B_*N^{-1/8}e^{-bN/2+h_-\sqrt N}$. Consequently $\|P\Xi^2P\|_1\le B_*^2N^{-1/8}e^{-\delta\sqrt N}F_N\le B_*^2N^{-1/16}F_N$.
+\end{lemma}
+\begin{proof}
+Both terms of $L$ contribute rank-one operators, and $\|K_0(\theta)e_m\|\le\nu_m(\theta)$; so, using the symmetry $\theta\mapsto\frac\beta2-\theta$ for the second term of $L$,
+\[\|\Xi\|_1\le2g\sqrt M\int_0^{\beta/2}\nu_M(\tfrac\beta2-\theta)\,\nu_N(\theta)\,d\theta .\]
+On $\theta\in[0,\beta/4]$ apply \eqref{eq:zr-B14} to $\nu_M(\frac\beta2-\theta)$ and \eqref{eq:zl-B1} to $\nu_N(\theta)$. The exponents $\theta g^2/\omega$ add to at most $\gamma/2$, and
+\[-\omega(\tfrac\beta2-\theta)M-\omega\theta N=-\tfrac b2N-\tfrac b2+\omega\theta\le-\tfrac b2N,\qquad h_{\beta/2-\theta}\sqrt M\le h_{\beta/2-\theta}\sqrt N+h_-.\]
+The function $f(\theta)=h_\theta+h_{\beta/2-\theta}$ is convex on $[0,\frac\beta4]$ with $f(0)=h_-$ and $f(\frac\beta4)=2h_{\beta/4}$, and $h_->2h_{\beta/4}$ because $\sinh\frac b2>2\sinh\frac b4$. So $f(\theta)\le h_--\lambda_*\theta$ with $\lambda_*>0$ of \eqref{eq:zr-const}, and
+\[\begin{gathered}2g\sqrt M\int_0^{\beta/4}\nu_M(\tfrac\beta2-\theta)\nu_N(\theta)\,d\theta\\\le2g\sqrt MM^{-1/8}E_{1/4}e^{\gamma/2+h_-}e^{-bN/2+h_-\sqrt N}\int_0^\infty e^{-\lambda_*\sqrt N\theta}d\theta\\\le\frac{2\sqrt2g}{\lambda_*}E_{1/4}e^{\gamma/2+h_-}N^{-1/8}e^{-bN/2+h_-\sqrt N}.\end{gathered}\]
+On $[\frac\beta4,\frac\beta2]$ substitute $\theta\mapsto\frac\beta2-\theta$ and use \eqref{eq:zl-B1} for $\nu_M$ and \eqref{eq:zr-B14} for $\nu_N$ in the same way: the bound is the same. Adding the two halves gives $\|\Xi\|_1\le\frac{4\sqrt2g}{\lambda_*}E_{1/4}e^{\gamma/2+h_-}N^{-1/8}e^{-bN/2+h_-\sqrt N}\le B_*N^{-1/8}e^{-bN/2+h_-\sqrt N}$. Finally $\|P\Xi^2P\|_1\le\|\Xi\|_1^2\le B_*^2N^{-1/4}e^{-bN+2h_-\sqrt N}=B_*^2N^{-1/8}e^{-\delta\sqrt N}F_N$ because $h-2h_-=\delta$, and $N^{-1/8}e^{-\delta\sqrt N}\le N^{-1/16}$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:zr-Z-exp}, \eqref{eq:zr-Z} and \eqref{eq:zr-U}]
+\emph{Partition function.} Only $N\ge4a/b^2$ is used in this paragraph. By \eqref{eq:zl-blocks}, $Z-Z_N=\Tr\mathcal D=2\Tr Qr^n+2\Tr X_N$, and $\Tr X_N=\Tr(K-K_0)+\Tr QK_0Q$ with both terms $\ge0$ because $K\ge K_0$ entrywise. By Duhamel and cyclicity, $\Tr(K-K_0)=g\sqrt M\int_0^\beta[(K_0(\theta)K(\beta-\theta))_{MN}+(K_0(\theta)K(\beta-\theta))_{NM}]d\theta\le2\beta g\sqrt MK_{NM}$, since $K_0(\theta)K(\beta-\theta)\le K(\theta)K(\beta-\theta)=K$ entrywise, and $K_{NM}\le\sqrt{K_{NN}K_{MM}}\le C_dr^Ne^{2\sqrt{aM}}$ by Lemma~\ref{lem:zr-diag}. Also $\Tr Qr^n=T_nr^N$ and $\Tr QK_0Q\le\Tr QK\le T_cr^Ne^{2\sqrt{aM}}$. Hence
+\[0\le Z-Z_N\le(4\beta gC_d\sqrt M+2T)r^Ne^{2\sqrt{aM}}\le C_{z,{\rm up}}\sqrt M\,e^{-bN+2\sqrt{aM}},\]
+which is \eqref{eq:zr-Z-exp} (it holds for $N\ge4a/b^2$; in particular, with $C_{z,{\rm up}}\le C_{z,{\rm lo}}$, for $N\ge N_{\rm lo}(1)$). Next, $\sqrt M\le\sqrt{2N}$, $2\sqrt{aM}\le2h_-\sqrt N+h_-$, $e^{-bN}=F_NN^{1/8}e^{-h\sqrt N}$ and $h-2h_-=\delta$ give $z_N\le\frac{C_{z,{\rm up}}}Z\sqrt2e^{\sqrt a}N^{5/8}e^{-\delta\sqrt N}F_N$. Now $N^{5/8}e^{-\delta\sqrt N}=N^{-1/16}\,y^{11/8}e^{-\delta y}$ with $y=\sqrt N$, and $\sup_{y>0}y^{11/8}e^{-\delta y}=(\frac{11}{8e\delta})^{11/8}$; this is \eqref{eq:zr-Z}. Alternatively, $e^{-y}\le2/y^2$ gives
+\begin{equation}\label{eq:zr-zN}
+z_N\le\frac{2\sqrt2\,C_{z,{\rm up}}e^{\sqrt a}}{Z\delta^2}N^{-3/8}F_N .
+\end{equation}
+
+\emph{The trace norm.} By Lemmas~\ref{lem:zr-out} and~\ref{lem:zr-in}, $Y=A_N(uw^{\mathsf T}+\mathcal R)$ with $\|\mathcal R\|_1\le(K_++K_-)z$. By \eqref{eq:zl-sym}, $\|u\|\le1$ and $\|w\|\le W$, $\|Y+Y^{\mathsf T}\|_1\le A_N[2W+2(K_++K_-)z]$, and by \eqref{eq:zr-X} and Lemma~\ref{lem:zr-xi},
+\[\|X_N\|_1\le A_N[2W+2(K_++K_-)z]+B_*^2N^{-1/16}F_N+\Tr QKQ .\]
+Moreover $\Tr QKQ\le T_ce^{-2\sqrt a}r^Ne^{2\sqrt{aM}}\le T_cr^Ne^{2\sqrt{aN}}$ (the proof of Lemma~\ref{lem:zr-diag} gives the factor $e^{-2\sqrt a}$ and $2\sqrt{aM}\le2\sqrt{aN}+\sqrt a$). Write $\Delta=\mathcal D/Z+e^{-\beta Ph_xP}(1/Z-1/Z_N)$, so $\|\Delta\|_1\le\|\mathcal D\|_1/Z+z_N$ and $\|\mathcal D\|_1=2T_nr^N+2\|X_N\|_1$. We collect:
+\begin{itemize}
+\item main term: $\frac{4WA_N}Z\le\frac{4WrC_{\rm col}}ZF_N[1+B_AN^{-1/8}]=CF_N[1+B_AN^{-1/8}]$, by \eqref{eq:zr-AN};
+\item $\frac{4A_N(K_++K_-)z}Z\le\frac{4rC_{\rm col}(1+B_A)(K_++K_-)}ZN^{-1/16}F_N$ (as $A_N\le rC_{\rm col}(1+B_A)F_N$ and $z\le N^{-1/16}$);
+\item $\frac2Z\|P\Xi^2P\|_1\le\frac{2B_*^2}ZN^{-1/16}F_N$;
+\item $\frac2Z(T_nr^N+\Tr QKQ)\le\frac{2T}Zr^Ne^{2\sqrt{aN}}=\frac{2T}ZN^{1/8}e^{-\delta\sqrt N}F_N\le\frac{2T}{Z\delta}N^{-3/8}F_N$ (as $e^{-y}\le1/y$);
+\item $z_N$ by \eqref{eq:zr-zN}, with $e^{\sqrt a}\le e^{2\sqrt a}$ and $N^{-3/8}\le N^{-1/16}$.
+\end{itemize}
+Their sum is $\le F_N[C+K_{\rm up}(1)N^{-1/16}]$, which is \eqref{eq:zr-U}.
+\end{proof}
+
+\medskip\noindent\textbf{Part 3. The lower bound.}
+Let $N\ge N_{\rm lo}(1)$, $z=M^{-1/16}$, $\epsilon=z^2$, $\ell=\lfloor1/z\rfloor$, $N_\flat=\lfloor N/8\rfloor$. Only the column bounds at $t=\beta$ are used, so the constants $B,B_J,B_{\rm d}$ do not occur. The choice of $N_{\rm lo}(1)$ gives: $z\le\frac14$; $\ell\ge\frac1{2z}$ and $\ell\epsilon\le z$; $N^{-1/2}\le\epsilon$; $\sqrt M\ge4h$; $h\sqrt M\ge1$; $B_{\rm lo}M^{-1/4}\le\frac12$; $A_0z\le\frac12$; $\ell^2/(h\sqrt M)\le z/h$; $h\ell\le\sqrt M$ (from $M\ge h^{16/7}$); $b(\ell+1)\le\frac12\delta\sqrt M$ (from $M\ge(4b/\delta)^{16/7}$ and $\ell+1\le2M^{1/16}$); $N-\ell+1\ge4a/b^2$; $\ell\le N/2$ and $\ell/N\le z$. Since $\theta_{M,\beta}\ge-A_0\epsilon\ge-\frac12$ in \eqref{eq:zr-col},
+\begin{equation}\label{eq:zr-Alow}
+A_N\ge\tfrac12C_{\rm col}M^{-1/8}e^{-bM+h\sqrt M},\qquad A_N\ge rC_{\rm col}F_N[1-(A_0+1)z]\ge\tfrac14rC_{\rm col}F_N,
+\end{equation}
+the second form being \eqref{eq:zr-ANlow}. Keep $\Phi,\Phi_d,u,w^\pm$ of Part 2 and put
+\[\Pi=\mathbf 1_{\{N_\flat<n\le N-\ell\}},\quad\tilde u=\Pi\Phi,\quad w^+_\ell=\sum_{d<\ell}r^de_{M+d},\quad w^-_\ell=\sum_{j<\ell}r^{j+1}e_{N-j},\quad w_\ell=w^+_\ell+w^-_\ell,\]
+so $\|\tilde u\|\le1$, $\|w_\ell\|\le W$, and $\tilde u,w^+_\ell,w^-_\ell$ have pairwise disjoint supports.
+\begin{lemma}[Localization and outward overlaps]\label{lem:zr-loc}
+For $N\ge N_{\rm lo}(1)$: \textup{(a)} $\|(1-\Pi)\Phi\|\le C_Qz$; \textup{(b)} $\|\Phi_d\|\le C_Gr^d$ for $d<\ell$; \textup{(c)} $\langle\tilde u,\Phi_d\rangle\ge r^d[1-C_{\rm out}z]$ for $d<\ell$. Consequently
+\[\langle\tilde u,K(\beta)w_\ell^+\rangle/A_N\ \ge\ \sum_{d<\ell}r^{2d}-\frac{C_{\rm out}}{1-r^2}z .\]
+\end{lemma}
+\begin{proof}
+(a) Put $\mathsf H=\mathbf 1_{\{n>N-\ell\}}$ and $\mathsf L=\mathbf 1_{\{n\le N_\flat\}}$; then $1-\Pi=\mathsf H+\mathsf L$. By Lemma~\ref{lem:zr-diag},
+\[\begin{aligned}\|\mathsf HKe_M\|^2&=\sum_{n>N-\ell}K_{nM}^2\le K_{MM}\sum_{n\ge N-\ell+1}K_{nn}\\&\le C_dT_cr^{M+N-\ell}e^{2\sqrt{aM}+2\sqrt{aN}}\le C_dT_ce^{-2bM+b(\ell+1)+4h_-\sqrt M}.\end{aligned}\]
+With \eqref{eq:zr-Alow}, $b(\ell+1)\le\frac12\delta\sqrt M$, $h-2h_-=\delta$ and $e^{-y}\le2/y^2$ at $y=\frac34\delta\sqrt M$,
+\[\|\mathsf H\Phi\|\le\frac{2\sqrt{C_dT_c}}{C_{\rm col}}M^{1/8}e^{b(\ell+1)/2-\delta\sqrt M}\le\frac{2\sqrt{C_dT_c}}{C_{\rm col}}M^{1/8}\frac{32}{9\delta^2M}\le\frac{8\sqrt{C_dT_c}}{C_{\rm col}\delta^2}z .\]
+For $\mathsf L$ let $\varrho>0$ and $\mathcal K_\varrho=e^{-\varrho n}Ke^{\varrho n}$. Since $e^{-\varrho n}\mathsf a^*e^{\varrho n}=e^{-\varrho}\mathsf a^*$, \eqref{eq:zl-nf} gives $\mathcal K_\varrho=C_de^{ce^{-\varrho}\mathsf a^*}r^ne^{ce^\varrho\mathsf a}$. With $q=\sqrt r$ one has $\|\mathsf a^jq^n\|^2\le\sup_kq^{2k}\frac{k!}{(k-j)!}\le j!\sum_k\binom kjq^{2k}\le\frac{j!}{(1-q^2)^{j+1}}$, hence, by Cauchy-Schwarz, $\|e^{y\mathsf a}q^n\|\le(1-q^2)^{-1/2}\sum_j\frac{t^j}{\sqrt{j!}}\le\sqrt{\tfrac2{1-q^2}}e^{t^2}$ with $t=|y|/\sqrt{1-q^2}$. So $\|\mathcal K_{\varrho_0}\|\le C_\varrho$ with $\varrho_0=4b$ (the factor $1/r$ in $C_\varrho$ is slack). Writing $\mathsf LKe_M=e^{-\varrho_0M}\mathsf Le^{\varrho_0n}\mathcal K_{\varrho_0}e_M$ and using $M-N_\flat\ge\frac78M$, \eqref{eq:zr-Alow} and $e^{-2bM}\le1/(2bM)$,
+\[\|\mathsf L\Phi\|\le\frac{C_\varrho e^{-\varrho_0(M-N_\flat)}}{A_N}\le\frac{2C_\varrho}{C_{\rm col}}M^{1/8}e^{-\frac52bM}\le\frac{C_\varrho}{bC_{\rm col}}M^{-1/16}.\]
+Since $\mathsf H,\mathsf L$ have disjoint supports, (a) follows from the definition of $C_Q$.
+
+(b) By \eqref{eq:zl-B2} at $\tau=\beta$, $\nu_{M+d}(\beta)\le Ee^\gamma(M+d)^{-1/8}e^{-b(M+d)+h\sqrt{M+d}}$; divide by \eqref{eq:zr-Alow} and use $\sqrt{M+d}-\sqrt M\le\frac\ell{2\sqrt M}\le\frac1{2h}$: $\|\Phi_d\|\le\frac{2Ee^{\gamma+1/2}}{C_{\rm col}}r^d\le C_Gr^d$.
+
+(c) Let $x=h\sqrt M$, $G=\{|j-x|\le\epsilon x\}$. The computation in the proof of Lemma~\ref{lem:zr-out}(b) gives $\langle\Phi,\Phi_d\rangle\ge r^d[\mathbb P_w(G)-d\epsilon-\frac{d^2}{h\sqrt M}]$, with $\mathbb P_w(j)\propto x^{2j}d_j/(j!)^2$. On $G$, $j\le\frac{17}{16}x$ and $j/M\le\frac{17}{64}$, so $\log d_j\ge-\frac{j^2}{2M}-\frac{j^3}{3M^2}\ge-h^2$; with $\mathbb P_x(G)\ge1-B_{\rm lo}M^{-1/4}\ge\frac12$ (Lemma~\ref{lem:zr-bessel}(c)) we get $\mathbb E_xd_J\ge\frac12e^{-h^2}\ge\frac12e^{-4h^2}$, whence $\mathbb P_w(G^c)\le\mathbb P_x(G^c)/\mathbb E_xd_J\le B_1M^{-1/4}\le B_1z$. For $d<\ell$: $d\epsilon\le z$ and $d^2/(h\sqrt M)\le z/h$. Hence $\langle\Phi,\Phi_d\rangle\ge r^d[1-(B_1+1+\frac1h)z]$, and by (a), (b),
+\[\langle\tilde u,\Phi_d\rangle\ge\langle\Phi,\Phi_d\rangle-\|(1-\Pi)\Phi\|\,\|\Phi_d\|\ge r^d[1-C_{\rm out}z].\]
+Finally $\langle\tilde u,Kw^+_\ell\rangle/A_N=\sum_{d<\ell}r^d\langle\tilde u,\Phi_d\rangle$.
+\end{proof}
+
+\begin{lemma}[Inward overlap]\label{lem:zr-ov}
+For $N\ge N_{\rm lo}(1)$, $\langle\tilde u,X_Nw_\ell^-\rangle/A_N\ge\sum_{j<\ell}r^{2j+2}-C_{\rm in}z$.
+\end{lemma}
+\begin{proof}
+\emph{Positivity.} As $\tilde u,w^-_\ell\in\operatorname{ran}P$ and $K_0$ commutes with $P$, $\langle\tilde u,X_Nw^-_\ell\rangle=\langle\tilde u,(K-K_0)w^-_\ell\rangle$. By Duhamel, and because $\langle e_M,K_0(\theta)w^-_\ell\rangle=0$,
+\[\langle\tilde u,(K-K_0)w^-_\ell\rangle=g\sqrt M\int_0^\beta\langle\tilde u,K(\beta-\theta)e_M\rangle\,\langle K_0(\theta)e_N,w^-_\ell\rangle\,d\theta .\]
+All entries of $\tilde u,w^-_\ell,K,K_0$ are nonnegative, so we may restrict to $\theta\le\beta/2$. Put $\xi=\theta\sqrt N$, $\tilde a=e^{-\omega\theta N}K(\beta-\theta)e_M/A_N$ and $v_N$ as in Lemma~\ref{lem:zr-cut}; then $G_0=g\sqrt{M/N}$ and
+\begin{equation}\label{eq:zr-inint}
+\frac{\langle\tilde u,(K-K_0)w^-_\ell\rangle}{A_N}\ge G_0\int_0^{\Xi_N}\langle\Pi\Phi,\tilde a\rangle\,\langle v_N,w^-_\ell\rangle\,d\xi,\qquad\Xi_N=\tfrac{\beta\sqrt N}2 .
+\end{equation}
+
+\emph{The overlap $\langle\Phi,\tilde a\rangle=M_1$.} By the semigroup property and \eqref{eq:zl-nu}, with $t=\beta-\theta/2$ and $\Lambda_M(y)=\sum_j\binom Mjy^j/j!$,
+\[M_1=\frac{e^{-\omega\theta N}\nu_M(t)^2}{\nu_M(\beta)^2}=e^{\omega\theta}\frac{e^{\phi(t)-\phi(\beta)}\,\Lambda_M(h_t^2)}{\Lambda_M(h^2)}\ \ge\ e^{-\theta g^2/\omega}\,\mathbb E_w\big[(h_t/h)^{2J}\big],\]
+because $\phi'\in[0,2g^2/\omega]$ and $\beta-t=\theta/2$, where $\mathbb P_w(j)\propto\binom Mjh^{2j}/j!$ as in Lemma~\ref{lem:zr-loc}. On $G$, $J\le(1+\epsilon)h\sqrt M$ and $h_t<h$, and $\mathbb P_w(G)\ge1-B_1z$. Since $(\log\sinh)''=-\sinh^{-2}$ and $\omega t\ge\frac34b$,
+\[\log\frac{h_t}h\ge-\frac{\omega\theta}2\coth b-\frac{\omega^2\theta^2}{8\sinh^2(b/2)},\qquad h\omega\coth b=d_0,\qquad\sqrt{M/N}\,(1+\epsilon)\le1+3z,\qquad\theta\le z\xi .\]
+Using $\prod(1-x_i)^+\ge1-\sum x_i$ for $x_i\ge0$ and $e^{-x}\ge(1-x)^+$ we obtain, for $\xi\le\Xi_N$,
+\begin{equation}\label{eq:zr-M1}
+M_1\ge e^{-d_0\xi}\big[1-B_1z-(3d_0+g^2/\omega)z\xi-C_2z\xi^2\big],
+\end{equation}
+the bracket possibly being negative (then the bound is trivial). Here $\sqrt M\theta^2\le\sqrt2N^{-1/2}\xi^2\le\sqrt2z\xi^2$ and $\frac{17}{16}\sqrt2\cdot\frac{h\omega^2}{4\sinh^2(b/2)}\le C_2$ were used.
+
+\emph{The part outside $\Pi$.} By \eqref{eq:zl-B2}, \eqref{eq:zr-Alow}, $h-h_{\beta-\theta}=\int_{\beta-\theta}^\beta h'_s\,ds\ge d_*\theta$ (as $h'_s=2g\cosh\omega s\ge d_*$ on $[\frac\beta2,\beta]$), and $e^{\omega\theta}\le e^{b/2}$,
+\[\|\tilde a\|=\frac{e^{-\omega\theta N}\nu_M(\beta-\theta)}{A_N}\le\frac{2Ee^{\gamma}}{C_{\rm col}}e^{\omega\theta}e^{-d_*\theta\sqrt M}\le C_te^{-d_*\xi}.\]
+With Lemma~\ref{lem:zr-loc}(a), $\langle\Pi\Phi,\tilde a\rangle\ge M_1-C_QC_tz\,e^{-d_*\xi}$.
+
+\emph{The short column.} By Lemma~\ref{lem:zr-cut}(i) and $N\ge h^{-2}$ (so $\sqrt{M/N}\le e^{h^2/2}$), $G_0\|v_N\|\le gC_se^{d_s\xi}$, and $0\le\langle v_N,w^-_\ell\rangle\le\|v_N\|W$. Insert \eqref{eq:zr-M1} and the last display into \eqref{eq:zr-inint}. Write the main part $e^{-d_0\xi}\langle v_N,w_\ell^-\rangle$ with the prefactor $G_0\ge g$ and bound the error part with $\langle v_N,w^-_\ell\rangle\le\|v_N\|W$; since $d_0-d_s=\eta_1$ and $d_*-d_s=\eta_2$,
+\[\frac{\langle\tilde u,(K-K_0)w^-_\ell\rangle}{A_N}\ge g\int_0^{\Xi_N}e^{-d_0\xi}\langle v_N,w^-_\ell\rangle d\xi-gWC_s\Big[\frac{B_1}{\eta_1}+\frac{3d_0+g^2/\omega}{\eta_1^2}+\frac{2C_2}{\eta_1^3}+\frac{C_QC_t}{\eta_2}\Big]z .\]
+
+\emph{The main term.} In the coordinate $j=N-n$, $e^{\xi\Gamma_N}$ has nonnegative entries and, on $j<\ell$, the off-diagonal entries of $\Gamma_N$ are $\ge g(1-\ell/N)$ (Lemma~\ref{lem:zr-cut}); by monotonicity of the Dyson series, $\langle v_N,w^-_\ell\rangle\ge\langle w^-_\ell,e^{g(1-\ell/N)\xi\mathsf J_\ell}e_0\rangle$, where $\mathsf J_\ell$ is the adjacency operator of the path $\{0,\dots,\ell-1\}$. Since $\|e^{A}-e^{B}\|\le\|A-B\|e^{\max(\|A\|,\|B\|)}$ for commuting $A,B$ and $\|\mathsf J_\ell\|\le2$, replacing $g(1-\ell/N)$ by $g$ changes the overlap by at most $W\frac{2g\ell\xi}Ne^{2g\xi}$; with $\ell/N\le z$ this costs, after integration against $ge^{-d_0\xi}$, at most $\frac{2g^2W}{\eta_0^2}z$. Moreover $\langle w^-_\ell,e^{g\xi\mathsf J_\ell}e_0\rangle\le We^{2g\xi}$, so extending the integral from $\Xi_N$ to $\infty$ costs at most $gW\int_{\Xi_N}^\infty e^{-\eta_0\xi}d\xi\le\frac{2gW}{\beta\eta_0^2}z$. Finally, as $d_0>2g\ge\|g\mathsf J_\ell\|$,
+\[\begin{gathered}g\int_0^\infty e^{-d_0\xi}\langle w^-_\ell,e^{g\xi\mathsf J_\ell}e_0\rangle d\xi=\langle w^-_\ell,y\rangle,\\\qquad y=g(d_0-g\mathsf J_\ell)^{-1}e_0,\\\qquad y_j=\frac{r^{j+1}-r^{2\ell+1-j}}{1-r^{2\ell+2}}\ (0\le j<\ell).\end{gathered}\]
+Indeed $d_0=g(r+r^{-1})$, so $r^{j+1}$ and $r^{2\ell+1-j}$ solve $d_0y_j=g(y_{j-1}+y_{j+1})$, and the given $y$ has $y_{-1}=1$, $y_\ell=0$, i.e. $(d_0-g\mathsf J_\ell)y=ge_0$. As $0\le r^{j+1}-r^{2\ell+1-j}\le(1-r^{2\ell+2})y_j$, $\langle w^-_\ell,y\rangle\ge\sum_{j<\ell}r^{2j+2}-\ell r^{2\ell+2}$, and $e^{-y}\le4e^{-2}y^{-2}$ with $\ell\ge\frac1{2z}$ gives $\ell e^{-2b\ell}\le\frac{1}{e^2b^2\ell}\le\frac{2z}{eb^2}$. Collecting the four costs gives $C_{\rm in}$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:zr-L}]
+If $C_{\rm local}z>1$ there is nothing to prove, so let $C_{\rm local}z\le1$. Let $\Omega=(\tilde uw_\ell^{\mathsf T}+w_\ell\tilde u^{\mathsf T})/W$. It is self-adjoint with $\|\Omega\|=\|\tilde u\|\|w_\ell\|/W\le1$ (disjoint supports), and $H_N\Omega H_N=\Omega$ because $\operatorname{supp}\tilde u\cup\operatorname{supp}w_\ell\subset\{n>N_\flat\}$. By duality and symmetry of $X_N$, $\|H_NX_NH_N\|_1\ge\Tr(\Omega X_N)=\frac2W\langle\tilde u,X_Nw_\ell\rangle$. Since $Pw^+_\ell=0$, $\langle\tilde u,X_Nw_\ell^+\rangle=\langle\tilde u,Kw^+_\ell\rangle$. By Lemmas~\ref{lem:zr-loc} and~\ref{lem:zr-ov}, using $\sum_{d<\ell}r^{2d}+\sum_{j<\ell}r^{2j+2}=W^2(1-r^{2\ell})$ and $r^{2\ell}\le\frac1{2b\ell}\le\frac zb$,
+\[\|H_NX_NH_N\|_1\ge\frac{2A_N}W\Big[W^2-\Big(\frac{W^2}b+\frac{C_{\rm out}}{1-r^2}+C_{\rm in}\Big)z\Big]=2A_NW\Big[1-\frac{C_{\rm sum}}{W^2}z\Big].\]
+Now $H_N$ acts as the identity on the electronic factor, so $H_N\mathcal DH_N$ is the direct sum of $H_N(Qr^n)H_N$ (twice) and $H_NX_NH_N$ (twice), and
+\[H_N\Delta H_N=\frac{H_N\mathcal DH_N}Z-\frac{Z-Z_N}{ZZ_N}H_Ne^{-\beta Ph_xP}H_N,\qquad\|H_N\Delta H_N\|_1\ge\frac2Z\|H_NX_NH_N\|_1-z_N .\]
+By the partition-function paragraph above, \eqref{eq:zr-Alow}, $e^{-y}\le6/y^3$ and $M^{-7/8}\le z$, $Z-Z_N\le C_{z,{\rm lo}}\sqrt Me^{-bN+2\sqrt{aM}}\le C_{\rm zrel}z\,A_N$, hence $z_N\le\frac{4WA_N}Z\cdot\frac{C_{\rm zrel}}{4W}z$. Therefore $\|H_N\Delta H_N\|_1\ge\frac{4WA_N}Z\big[1-\frac{C_{\rm sum}}{W^2}z-\frac{C_{\rm zrel}}{4W}z\big]$, and \eqref{eq:zr-Alow} with $\frac{4WrC_{\rm col}}Z=C$ gives $\|H_N\Delta H_N\|_1\ge CF_N[1-C_{\rm local}z]\ge CF_N[1-C_{\rm local}N^{-1/16}]$, because $[1-(A_0+1)z]\ge\frac14>0$ and $z\le N^{-1/16}$.
+\end{proof}
+
+\medskip\noindent\textbf{Part 4. The sharp expansion.}
+Throughout this part $N$ is large, $M=N+1$, and
+\[\varepsilon:=M^{-1/4},\quad\mathsf m:=\log M,\quad\mathcal A:=\frac3{\min\{b,\eta_0,\eta_2\}},\quad\ell_1:=\lceil\mathcal A\mathsf m\rceil,\quad\mathcal K_0:=8+4d_0\mathcal A\]
+(this $\varepsilon$ is not the $\epsilon=M^{-1/8}$ of Parts 2 and 3). ``Large'' means $N\ge N_1$, where $N_1\ge\max\{N_{\rm up},N_{\rm lo}(1)\}$ depends only on $(\beta,\omega,|g|)$. We write $\mathsf O(f)$ for a number, a vector norm or a trace norm bounded by $C\mathsf m^kf$, with $C,k$ depending only on $(\beta,\omega,|g|)$; thus $\mathsf O(M^{-1/2})=\mathsf O(\varepsilon^2)=o(\varepsilon)$. Also $e^{-c\ell_1}\le M^{-3}$ for $c\ge\min\{b,\eta_0,\eta_2\}$. The operators $Y$, $\Xi$, $P$, $Q$, $U$, $K$ and the vectors $\Phi_d$, $u$, $w^\pm$, $w=w^++w^-$ are those of Parts 1 and 2; $\Phi_d$ and $\Phi=\Phi_0$ are real.
+
+\smallskip\noindent\emph{Von Mises law.}
+
+\begin{lemma}\label{lem:zr-vm}
+For $\kappa\ge2$ let $\psi\in(-\pi,\pi]$ have density $e^{-\kappa(1-\cos\psi)}/\mathcal Z_\kappa$. There is an absolute constant $C$ with $C^{-1}\kappa^{-1/2}\le\mathcal Z_\kappa\le C\kappa^{-1/2}$ and \textup{(i)} $\mathbb P(|\psi|>\psi_0)\le C\kappa^{-1/2}\psi_0^{-1}e^{-2\kappa\psi_0^2/\pi^2}$ for $\psi_0>0$; \textup{(ii)} $\mathbb E\psi^4\le C\kappa^{-2}$; \textup{(iii)} $|\mathbb E[\kappa(1-\cos\psi)]-\frac12|\le C/\kappa$.
+\end{lemma}
+\begin{proof}
+$\mathcal Z_\kappa=2\pi e^{-\kappa}\mathcal I(\kappa/2)$, so Lemma~\ref{lem:zr-bessel}(a),(b) give the first claim. With $\varkappa=2\kappa/\pi^2$ and $\kappa(1-\cos\psi)\ge\varkappa\psi^2$ on $[-\pi,\pi]$, (i) follows from $\int_{\psi_0}^\infty e^{-\varkappa\psi^2}d\psi\le\frac1{2\varkappa\psi_0}e^{-\varkappa\psi_0^2}$ and (ii) from $\int\psi^4e^{-\varkappa\psi^2}d\psi=\frac{3\sqrt\pi}{4\varkappa^{5/2}}$. For (iii), integration by parts gives $\int_{-\pi}^{\pi}\kappa\psi\sin\psi\,e^{-\kappa(1-\cos\psi)}d\psi=\mathcal Z_\kappa-2\pi e^{-2\kappa}$, so $\mathbb E[\kappa\psi\sin\psi]=1-O(e^{-2\kappa}\sqrt\kappa)$. Finally $f(\psi)=1-\cos\psi-\frac12\psi\sin\psi$ is even with $f(0)=0$ and $f'=\frac12(\sin\psi-\psi\cos\psi)\in[0,\psi^3/6]$ on $[0,\pi]$ (its derivative is $\frac12\psi\sin\psi\ge0$), so $0\le f\le\psi^4/24$ and $|\mathbb E\kappa(1-\cos\psi)-\frac12\mathbb E\kappa\psi\sin\psi|\le\frac\kappa{24}\mathbb E\psi^4\le C/\kappa$.
+\end{proof}
+Consequently $\mathbb E[1-\cos\psi]=\frac1{2\kappa}+O(\kappa^{-2})\le\frac1\kappa$ for $\kappa$ large.
+
+\smallskip\noindent\emph{The column laws.} Realise $\mathcal F=\ell^2(\mathbb N_0)$ as the Bargmann space, $e_n\mapsto\chi^n/\sqrt{n!}$, with $\|f\|^2=\pi^{-1}\int|f|^2e^{-|\chi|^2}dA(\chi)$; then $\mathsf a^*=\chi\cdot$, $\mathsf a=\partial_\chi$, $e^{c\mathsf a}f(\chi)=f(\chi+c)$, $r^nf(\chi)=f(r\chi)$, and by \eqref{eq:zl-nf}, $(K(t)f)(\chi)=\kappa_te^{c_t\chi}f(r_t\chi+c_t)$. Put $x_t=c_t/r_t=\alpha(e^{\omega t}-1)$, so that $x_t+c_t=h_t$, and $\varpi=\chi+x_t$. Then
+\begin{equation}\label{eq:zr-Kcol}
+K(t)e_l=\kappa_tr_t^l\,e^{c_t\chi}\,\varpi^l/\sqrt{l!},\qquad |K(t)e_l|^2e^{-|\chi|^2}=c_0\frac{r_t^{2l}}{l!}|\varpi|^{2l}e^{-|\varpi|^2+2h_t\operatorname{Re}\varpi},
+\end{equation}
+with $c_0=\kappa_t^2e^{c_t^2-h_t^2}$ independent of $l$ (complete the square, using $2c_tx_t+x_t^2=h_t^2-c_t^2$). Write $\varpi=\mathsf re^{i\psi}$. For $t\in[\beta/2,\beta]$ let $\mathbb P_t$ be the law of $\varpi$ under the probability measure $\pi^{-1}|K(t)e_M|^2e^{-|\chi|^2}dA/\nu_M(t)^2$, and $\mathbb P=\mathbb P_\beta$. Let $\mathcal B_\lambda=\{|\mathsf r-\sqrt M|\le\lambda\mathsf m,\ |\psi|\le\lambda\varepsilon\mathsf m\}$ and $\mathcal B=\mathcal B_1$.
+
+\begin{lemma}\label{lem:zr-conc}
+Let $c_h=h/2+1$ and $t\in[\beta/2,\beta]$. \textup{(a)} Under $\mathbb P_t$ the pair $(\mathsf r,\psi)$ has density $\propto\mathsf r^{2M+1}e^{-\mathsf r^2+2h_t\mathsf r\cos\psi}$; given $\mathsf r$, $\psi$ is von Mises with $\kappa=2h_t\mathsf r$. \textup{(b)} $\mathbb P_t(|\mathsf r-\sqrt M|>u_0)\le CM^{1/4}e^{-(u_0-c_h)^2/2}$ for $u_0\ge c_h$; $\mathbb E_t(\mathsf r-\sqrt M)^2=\mathsf O(1)$; and $\mathbb P_t(\mathcal B_\lambda^c)\le M^{-\mathcal K_0}$ for $\lambda\in\{\frac12,1\}$. \textup{(c)} Pointwise, $\Phi_d=r^d\mu_d\Phi$ with $\mu_d:=\varpi^d/\sqrt{(M+1)\cdots(M+d)}$, and $\mathbb E|\mu_d|^4\le C$ for $0\le d\le\ell_1$ (expectation under $\mathbb P$).
+\end{lemma}
+\begin{proof}
+(a) is \eqref{eq:zr-Kcol} in polar coordinates, since $\frac1{2\pi}\int_{-\pi}^\pi e^{2x\cos\psi}d\psi=\mathcal I(x)$.
+
+(b) Let $h'=h_t\in[h_-,h]$. By (a) the density of $\mathsf r$ is $\propto f(\mathsf r)=\mathsf r^{2M+1}e^{-\mathsf r^2}\mathcal I(h'\mathsf r)$. Put $\tilde f=\mathsf r^{2M+1/2}e^{-\mathsf r^2+2h'\mathsf r}$. Since $\mathcal I(x)\le e^{2x}$, $f\le\mathsf r^{1/2}\tilde f$. Now $(\log\tilde f)'=\frac{2M+1/2}{\mathsf r}-2\mathsf r+2h'$ vanishes at $\mathsf r_*=\frac{h'}2+\sqrt{M+\frac14+\frac{h'^2}4}$, so $|\mathsf r_*-\sqrt M|\le c_h$, and $(\log\tilde f)''=-\frac{2M+1/2}{\mathsf r^2}-2\le-2$, whence $\tilde f(\mathsf r)\le\tilde f(\mathsf r_*)e^{-(\mathsf r-\mathsf r_*)^2}$. On $|\mathsf r-\mathsf r_*|\le1$ one has $\mathsf r\ge\sqrt M/2$, $-(\log\tilde f)''\le5$, and $f\ge\tilde f/(10\sqrt{h'})$ by Lemma~\ref{lem:zr-bessel}(a), so $\int f\ge c\,\tilde f(\mathsf r_*)$ with $c>0$ depending only on $h$. Therefore, using $\mathsf r^{1/2}\le\mathsf r_*^{1/2}(1+|\mathsf r-\mathsf r_*|)^{1/2}$,
+\[\mathbb P_t(|\mathsf r-\mathsf r_*|>u_0)\le C\mathsf r_*^{1/2}\int_{|\upsilon|>u_0}(1+|\upsilon|)e^{-\upsilon^2}d\upsilon\le C\mathsf r_*^{1/2}e^{-u_0^2/2},\]
+which gives the first claim; integrating the tail from $\mathsf m$ on gives $\mathbb E_t(\mathsf r-\mathsf r_*)^2\le\mathsf m^2+1$, hence the second. For the third, $\mathbb P_t(|\mathsf r-\sqrt M|>\lambda\mathsf m)\le CM^{1/4}e^{-(\mathsf m/2-c_h)^2/2}$ is smaller than any power of $M$. If $\mathsf r\ge\sqrt M/2$ then $\kappa\ge h_-\sqrt M$, and Lemma~\ref{lem:zr-vm}(i) with $\psi_0=\lambda\varepsilon\mathsf m$ gives $\mathbb P_t(|\psi|>\psi_0\,|\,\mathsf r)\le C\mathsf m^{-1}e^{-h_-\mathsf m^2/(2\pi^2)}$, again smaller than any power of $M$; and $\mathbb P_t(\mathsf r<\sqrt M/2)$ is negligible. 
+
+(c) Dividing the first formula of \eqref{eq:zr-Kcol} for $l=M+d$ by that for $l=M$ gives $\Phi_d=r^d\mu_d\Phi$. Moreover, by the second formula in \eqref{eq:zr-Kcol}, $\int|\varpi|^{2l}e^{-|\varpi|^2+2h\operatorname{Re}\varpi}dA=\pi\nu_l^2\,l!\,r^{-2l}/c_0$, so $\mathbb E|\varpi|^{2k}=\frac{(M+k)!}{M!}r^{-2k}\|\Phi_k\|^2$. By Lemma~\ref{lem:zr-out}(a) with $k=2d$,
+\[\begin{gathered}\mathbb E|\mu_d|^4=\frac{(M+2d)!\,M!}{((M+d)!)^2}\,r^{-4d}\|\Phi_{2d}\|^2\\\le(1+4BM^{-1/8})e^{2hd/\sqrt M}\prod_{i=1}^d\frac{M+d+i}{M+i}\\\le(1+4BM^{-1/8})e^{2hd/\sqrt M+d^2/M},\end{gathered}\]
+which is bounded for $d\le\ell_1$.
+\end{proof}
+
+\smallskip\noindent\emph{Normalisation.}
+
+\begin{lemma}\label{lem:zr-norm}
+$A_N^2=C_{\rm col}^2M^{-1/4}e^{-2bM+2h\sqrt M}\,[1+\mathsf O(M^{-1/2})]$; consequently $A_N=rC_{\rm col}F_N\,[1+\mathsf O(N^{-1/2})]$.
+\end{lemma}
+\begin{proof}
+In the notation of the proof of Lemma~\ref{lem:zr-columns}, $A_N^2=e^{\phi(\beta)}e^{-2bM}\mathcal I(x)\,\mathbb E_xd_J$ with $x=h\sqrt M$, $d_j=\prod_{i<j}(1-i/M)$ and $J$ of law $x^{2j}/((j!)^2\mathcal I(x))$. Write $J=x+\tau$. Since $\frac{j}{(j!)^2}\cdot j=\frac1{((j-1)!)^2}$, $\mathbb EJ^2=x^2$ exactly. Also $\mathbb EJ=\frac{x\mathcal I'(x)}{2\mathcal I(x)}=x\,\mathbb E\cos y$, where $y$ is von Mises with $\kappa=2x$. Hence, by Lemma~\ref{lem:zr-vm}(iii), $|\mathbb E\tau|=x\mathbb E(1-\cos y)\le\frac12$ and $\mathbb E\tau^2=2x^2\mathbb E(1-\cos y)\le x$. Let $\mathsf W=\{|\tau|\le\sqrt x\,\mathsf m\}$; by Lemma~\ref{lem:zr-bessel}(c) with $\epsilon=\mathsf m/\sqrt x$, $\mathbb P(\mathsf W^c)\le20\sqrt xe^{-\mathsf m^2/4}$, smaller than any power of $M$.
+
+For $j\le M/2$, $\log(1-y)\le-y$ and $\log(1-y)\ge-y-y^2$ ($y\le\frac12$) give $-\frac{j(j-1)}{2M}-\frac{j^3}{3M^2}\le\log d_j\le-\frac{j(j-1)}{2M}$. On $\mathsf W$, with $j=x+\tau$, $\frac{j(j-1)}{2M}=\frac{h^2}2+\frac{h\tau}{\sqrt M}+\mathsf O(M^{-1/2})$ and $\frac{j^3}{M^2}=\mathsf O(M^{-1/2})$, so $e^{h^2/2}d_J=1-\frac{h\tau}{\sqrt M}+\mathsf O(M^{-1/2})$ (note $h\tau/\sqrt M=\mathsf O(M^{-1/4})$). Using $0\le d_J\le1$, $|\mathbb E\tau\mathbf 1_{\mathsf W^c}|\le(\mathbb E\tau^2)^{1/2}\mathbb P(\mathsf W^c)^{1/2}$ and $|\mathbb E\tau|\le\frac12$,
+\[e^{h^2/2}\mathbb E_xd_J=1-\frac h{\sqrt M}\mathbb E\tau+\mathsf O(M^{-1/2})=1+\mathsf O(M^{-1/2}).\]
+Finally $\mathcal I(x)=\frac{e^{2x}}{2\sqrt{\pi x}}[1+O(1/x)]$ by Lemma~\ref{lem:zr-bessel}(a),(b), and $C_{\rm col}^2=\frac{e^{\phi(\beta)-h^2/2}}{2\sqrt\pi h^{1/2}}$. For the consequence, $e^{-bM}=re^{-bN}$, $(N/M)^{1/8}=1+O(1/N)$ and $h(\sqrt M-\sqrt N)=O(N^{-1/2})$.
+\end{proof}
+
+\smallskip\noindent\emph{Outward columns.} Put $\Psi_1:=\varepsilon^{-1}(\Phi_1/r-\Phi)=\varepsilon^{-1}(\mu_1-1)\Phi$, a real vector, $w_0^+:=w^+=\sum_{d\ge0}r^de_{M+d}$ and $w_1^+:=\sum_{d\ge0}dr^de_{M+d}$.
+
+\begin{lemma}\label{lem:zr-outward}
+\textup{(a)} $\|\Psi_1\|^2=\frac1{2h}+\mathsf O(M^{-1/2})$ and $\langle\Phi,\Psi_1\rangle=\mathsf O(\varepsilon)$. \textup{(b)} $\big\|PKQ/A_N-P\Phi(w_0^+)^{\mathsf T}-\varepsilon P\Psi_1(w_1^+)^{\mathsf T}\big\|_1=\mathsf O(\varepsilon^2)$.
+\end{lemma}
+\begin{proof}
+(a) We have $|\mu_1-1|^2=(\mathsf s-1)^2+2\mathsf s(1-\cos\psi)$ with $\mathsf s=\mathsf r/\sqrt{M+1}$. By Lemma~\ref{lem:zr-conc}(b), $\mathbb E(\mathsf s-1)^2=\mathsf O(M^{-1})$. On $\{\mathsf r\ge\sqrt M/2\}$, Lemma~\ref{lem:zr-vm}(iii) with $\kappa=2h\mathsf r$ gives $\mathbb E[1-\cos\psi\,|\,\mathsf r]=\frac1{4h\mathsf r}+O(M^{-1})$, hence $\mathbb E[2\mathsf s(1-\cos\psi)\mathbf 1_{\mathsf r\ge\sqrt M/2}]=\frac1{2h\sqrt{M+1}}+O(M^{-1})$; the complement of $\{\mathsf r\ge\sqrt M/2\}$ is negligible by Lemma~\ref{lem:zr-conc}(b),(c) and Cauchy-Schwarz. Multiplying by $\varepsilon^{-2}=M^{1/2}$ gives the first claim. For the second, the sine part of $\mathbb E\mu_1$ vanishes by the symmetry $\psi\mapsto-\psi$, so $\mathbb E(\mu_1-1)=\frac{\mathbb E\mathsf r-\sqrt{M+1}}{\sqrt{M+1}}-\frac{\mathbb E[\mathsf r(1-\cos\psi)]}{\sqrt{M+1}}=\mathsf O(M^{-1/2})$, because $\mathbb E[\mathsf r(1-\cos\psi)\,|\,\mathsf r]\le\frac1{2h}$ for $\mathsf r\ge\sqrt M/2$. Thus $\langle\Phi,\Psi_1\rangle=\varepsilon^{-1}\mathbb E(\mu_1-1)=\mathsf O(\varepsilon)$.
+
+(b) The operator is $\sum_{d\ge0}P(\Phi_d-r^d\Phi-dr^d\varepsilon\Psi_1)e_{M+d}^{\mathsf T}$, whose trace norm is at most $\sum_d\|\Phi_d-r^d\Phi-dr^d\varepsilon\Psi_1\|$, and $\Phi_d-r^d\Phi-dr^d\varepsilon\Psi_1=r^df_d\Phi$ with $f_d=(\mu_d-1)-d(\mu_1-1)$. Let $d\le\ell_1$. On $\mathcal B$, $\mathsf r=\sqrt M(1+\mathsf O(M^{-1/2}))$, so $\mathsf r^d/\sqrt{(M+1)\cdots(M+d)}=1+\mathsf O(M^{-1/2})$, and $|e^{id\psi}-1-id\psi|\le\frac12d^2\psi^2=\mathsf O(\varepsilon^2)$; hence $\mu_d-1=id\psi+\mathsf O(\varepsilon^2)$ and $f_d=\mathsf O(\varepsilon^2)$ on $\mathcal B$. Off $\mathcal B$, by Cauchy-Schwarz and Lemma~\ref{lem:zr-conc}(b),(c), $\|\mathbf 1_{\mathcal B^c}f_d\Phi\|\le(\mathbb E|f_d|^4)^{1/4}\mathbb P(\mathcal B^c)^{1/4}\le C(1+d)M^{-2}$. For $d>\ell_1$, Lemma~\ref{lem:zr-out}(a) and $h/\sqrt M\le b$ give $\|\Phi_d\|\le Ce^{-bd/2}$, so the term is at most $C(1+d)e^{-bd/2}$ and $\sum_{d>\ell_1}\le C\ell_1e^{-b\ell_1/2}\le C\mathsf mM^{-3/2}$.
+\end{proof}
+
+\smallskip\noindent\emph{Inward columns.} Let $\mathsf J$, $v=e^{g\xi\mathsf J}e_0$ and $\iota$ be as in Lemma~\ref{lem:zr-cut}, and let $\hat w_0^-=\sum_{j\ge0}r^{j+1}e_j$, $\hat w_1^-=\sum_{j\ge0}(j+1)r^{j+1}e_j$ on $\ell^2(\mathbb N_0)$, $w_i^-=\iota\hat w_i^-$ (so $w_0^-=w^-$). With $\mathcal H=d_0-g\mathsf J$ (invertible, since $\|g\mathsf J\|\le2g<d_0$) and $r+1/r=d_0/g$, $1/r-r=\omega h/g$, direct computation gives $\mathcal H\hat w_0^-=ge_0$ and $\mathcal H\hat w_1^-=\omega h\,\hat w_0^-$: for $j\ge1$, $d_0r^{j+1}-g(r^j+r^{j+2})=0$ and $d_0(j+1)r^{j+1}-g[jr^j+(j+2)r^{j+2}]=g[r^j-r^{j+2}]=\omega hr^{j+1}$; for $j=0$, $d_0r-gr^2=g$ and $d_0r-2gr^2=g(1-r^2)=\omega hr$. Since $\int_0^\infty e^{-d_0\xi}e^{g\xi\mathsf J}d\xi=\mathcal H^{-1}$ and $\int_0^\infty\xi e^{-d_0\xi}e^{g\xi\mathsf J}d\xi=\mathcal H^{-2}$,
+\begin{equation}\label{eq:zr-wint}
+w_0^-=g\int_0^\infty e^{-d_0\xi}\,\iota v\,d\xi,\qquad w_1^-=g\omega h\int_0^\infty\xi e^{-d_0\xi}\,\iota v\,d\xi.
+\end{equation}
+
+\begin{lemma}\label{lem:zr-inward}
+$\big\|PU\Xi P/A_N-P\Phi(w_0^-)^{\mathsf T}-\varepsilon P\Psi_1(w_1^-)^{\mathsf T}\big\|_1=\mathsf O(\varepsilon^2)$.
+\end{lemma}
+\begin{proof}
+For $0\le\theta\le\beta/2$, $\xi=\theta\sqrt N$, $t'=\beta-\theta$, let $\tilde a_\theta=e^{-\omega\theta N}K(t')e_M/A_N$, so that $a_\theta=P\tilde a_\theta$. By Lemma~\ref{lem:zr-columns} at $t'$ and \eqref{eq:zr-ANlow} (using $h_{t'}\le h$), $\|\tilde a_\theta\|\le C$. By \eqref{eq:zr-Kcol}, $\tilde a_\theta=\mathcal S_\theta\Phi$ with
+\[\mathcal S_\theta=e^{\omega\theta}\frac{\kappa_{t'}}{\kappa_\beta}\,e^{(c'-c)\chi}\Big(1+\frac{x'-x}\varpi\Big)^M,\qquad x'-x=-\alpha e^b(1-e^{-\omega\theta}),\quad c'-c=-\alpha e^{-b}(e^{\omega\theta}-1),\]
+where $x,c$ and $x',c'$ refer to $t=\beta$ and $t'$ (we used $r_{t'}^M/r_\beta^M=e^{\omega\theta M}$ and $M-N=1$). Let $\xi\le\ell_1$ and work on $\mathcal B$. Then $|\varpi|\ge\sqrt M/2$, $\theta\sqrt M=\xi(1+O(1/N))$, $\alpha\omega=g$, and with $e^b=1/r$,
+\[M\log\Big(1+\frac{x'-x}\varpi\Big)=-\frac{g\xi}re^{-i\psi}+\mathsf O(M^{-1/2}),\qquad(c'-c)\chi=-gr\xi e^{i\psi}+\mathsf O(M^{-1/2}),\]
+and $\log(\kappa_{t'}/\kappa_\beta)+\omega\theta=O(\theta)=\mathsf O(M^{-1/2})$. Here $e^{\pm i\psi}=1\pm i\psi+\mathsf O(\varepsilon^2)$, $g(r+1/r)=d_0$ and $g(1/r-r)=\omega h$, so
+\[\log\mathcal S_\theta=-d_0\xi+i\omega h\xi\psi+\mathsf O(M^{-1/2}).\]
+With $\Gamma:=\Phi+\omega h\xi\varepsilon\Psi_1=(1+\omega h\xi(\mu_1-1))\Phi$ and $\mu_1-1=i\psi+\mathsf O(\varepsilon^2)$ on $\mathcal B$, this gives $|\mathcal S_\theta-e^{-d_0\xi}(1+\omega h\xi(\mu_1-1))|\le\mathsf O(\varepsilon^2)(1+\xi)^2e^{-d_0\xi}$ on $\mathcal B$. Off $\mathcal B$: $\mathcal B_{1/2}'=\{|\mathsf r'-\sqrt M|\le\frac12\mathsf m,\ |\psi'|\le\frac12\varepsilon\mathsf m\}$, the box for $\varpi'=\chi+x_{t'}$, satisfies $\{\varpi'\in\mathcal B'_{1/2}\}\subset\{\varpi\in\mathcal B\}$, because $|\varpi-\varpi'|=|x-x'|\le C\ell_1/\sqrt N$ and $|\psi-\psi'|\le C|\varpi-\varpi'|/\sqrt M$. So Lemma~\ref{lem:zr-conc}(b) at $t'$ gives $\|\mathbf 1_{\mathcal B^c}\tilde a_\theta\|\le\|\tilde a_\theta\|M^{-\mathcal K_0/2}$, while $\|\mathbf 1_{\mathcal B^c}\Gamma\|\le C(1+\xi)M^{-\mathcal K_0/4}$ by Cauchy-Schwarz and Lemma~\ref{lem:zr-conc}(c). As $M^{-d_0\mathcal A}\le e^{d_0}e^{-d_0\xi}$ for $\xi\le\ell_1$ and $\mathcal K_0/4=2+d_0\mathcal A$, both are $\le C(1+\xi)M^{-2}e^{-d_0\xi}$. Since $(1+\xi)^2e^{-d_0\xi}\le Ce^{-d_*\xi}$ ($d_0>d_*$), with $\mathsf e_\theta:=a_\theta-e^{-d_0\xi}P\Gamma$,
+\begin{equation}\label{eq:zr-eth}
+\|\mathsf e_\theta\|\le\|\tilde a_\theta-e^{-d_0\xi}\Gamma\|\le\mathsf O(\varepsilon^2)e^{-d_*\xi}\qquad(\xi\le\ell_1).
+\end{equation}
+
+By the proof of Lemma~\ref{lem:zr-in}, $PU\Xi P/A_N=G_0\int_0^{\beta\sqrt N/2}a_\theta v_N^{\mathsf T}d\xi$ with $G_0=g\sqrt{M/N}$, and by \eqref{eq:zr-wint}, $P\Phi(w_0^-)^{\mathsf T}+\varepsilon P\Psi_1(w_1^-)^{\mathsf T}=g\int_0^\infty e^{-d_0\xi}P\Gamma(\iota v)^{\mathsf T}d\xi$. On $[0,\ell_1]$ write
+\[\begin{aligned}G_0a_\theta v_N^{\mathsf T}-ge^{-d_0\xi}P\Gamma(\iota v)^{\mathsf T}={}&G_0\mathsf e_\theta v_N^{\mathsf T}+G_0e^{-d_0\xi}P\Gamma(v_N-\iota v)^{\mathsf T}\\&+(G_0-g)e^{-d_0\xi}P\Gamma(\iota v)^{\mathsf T}.\end{aligned}\]
+Their integrals are bounded in trace norm as follows. Here $G_0\le\sqrt2g$, $\|v_N\|\le C_{\rm sup}e^{d_s\xi}$, $\|P\Gamma\|\le C$ (as $\varepsilon\xi\le\varepsilon\ell_1\le1$).
+\begin{itemize}
+\item By \eqref{eq:zr-eth}, $\int_0^{\ell_1}\|G_0\mathsf e_\theta\|\|v_N\|d\xi\le\mathsf O(\varepsilon^2)\int_0^\infty e^{-\eta_2\xi}d\xi=\mathsf O(\varepsilon^2)$.
+\item By Lemma~\ref{lem:zr-cut}(iii) ($\ell_1\le\varsigma\sqrt N$ for large $N$), $\int_0^{\ell_1}e^{-d_0\xi}\|v_N-\iota v\|d\xi\le N^{-1/2}\int_0^\infty e^{-\zeta\xi}[(q_*^2+\omega q_*)\xi^2+q_*\xi]d\xi=O(N^{-1/2})$.
+\item $G_0-g\le g/(2N)$ and $\|\iota v\|\le e^{2g\xi}$ give $O(N^{-1})\int_0^\infty e^{-(d_0-2g)\xi}d\xi=O(N^{-1})$.
+\end{itemize}
+On $[\ell_1,\infty)$, Lemma~\ref{lem:zr-long} gives $\|a_\theta\|\le(1+L_*(1+\xi/\beta))e^{-d_*\xi}$ (use $z\le1$ and $\|e^{-d_0\xi}u\|\le e^{-d_*\xi}$), so $\int_{\ell_1}^\infty\|G_0a_\theta\|\|v_N\|d\xi\le C\int_{\ell_1}^\infty(1+\xi)e^{-\eta_2\xi}d\xi\le C\mathsf mM^{-3}$, and $\|P\Gamma\|\le C(1+\xi)$, $\|\iota v\|\le e^{2g\xi}$ give $g\int_{\ell_1}^\infty e^{-d_0\xi}\|P\Gamma\|\|\iota v\|d\xi\le C\mathsf mM^{-3}$ (as $\eta_0\ell_1\ge3\mathsf m$). Altogether the error is $\mathsf O(\varepsilon^2)$.
+\end{proof}
+
+\smallskip\noindent\emph{Two rank-one terms.}
+
+\begin{lemma}\label{lem:zr-two}
+Let $x_1,x_2,y_1,y_2$ be real vectors with $y_1\ne0$, $\mu=\langle y_1,y_2\rangle/\|y_1\|^2$, $y_2^\perp=y_2-\mu y_1\ne0$, $x_1'=x_1+\mu x_2$ and $Y'=x_1y_1^{\mathsf T}+x_2y_2^{\mathsf T}$. With $p_1=\|y_1\|\|x_1'\|$, $p_2=\|y_2^\perp\|\|x_2\|$ and $c_{12}=\|y_1\|\|y_2^\perp\|\langle x_1',x_2\rangle$, if $p_1+p_2>0$ then
+\[p_1+p_2-\frac{2|c_{12}|}{p_1+p_2}\le\|Y'\|_1\le p_1+p_2.\]
+\end{lemma}
+\begin{proof}
+$Y'=x_1'y_1^{\mathsf T}+x_2y_2^{\perp\mathsf T}$ with $y_1\perp y_2^\perp$. Let $\tilde Y$ have the orthonormal columns $y_1/\|y_1\|$, $y_2^\perp/\|y_2^\perp\|$ and $\tilde X=[x_1',x_2]\operatorname{diag}(\|y_1\|,\|y_2^\perp\|)$; then $Y'=\tilde X\tilde Y^{\mathsf T}$, and $\|Y'\|_1=\operatorname{tr}\sqrt G$ with $G=\tilde X^{\mathsf T}\tilde X=\begin{pmatrix}p_1^2&c_{12}\\c_{12}&p_2^2\end{pmatrix}$. Hence $(\operatorname{tr}\sqrt G)^2=p_1^2+p_2^2+2\sqrt{p_1^2p_2^2-c_{12}^2}\le(p_1+p_2)^2$. By Cauchy-Schwarz $|c_{12}|\le p_1p_2$, and $\sqrt{p_1^2p_2^2-c_{12}^2}\ge p_1p_2-|c_{12}|$, so $(\operatorname{tr}\sqrt G)^2\ge(p_1+p_2)^2-2|c_{12}|\ge(p_1+p_2-2|c_{12}|/(p_1+p_2))^2$, because $4c_{12}^2/(p_1+p_2)^2\le2|c_{12}|$ as $|c_{12}|\le p_1p_2\le\frac12(p_1+p_2)^2$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:zr-sharp} and \eqref{eq:zr-sharp-loc}]
+\emph{The model operator.} Put $w_i=w_i^++w_i^-$ ($i=0,1$; $w_0=w$) and $Y_0=P\Phi w_0^{\mathsf T}+\varepsilon P\Psi_1w_1^{\mathsf T}$. Since $Y=PKQ+PU\Xi P$, Lemmas~\ref{lem:zr-outward} and~\ref{lem:zr-inward} give $\|Y/A_N-Y_0\|_1=\mathsf O(\varepsilon^2)$. Let $\Pi_L=\mathbf 1_{\{N_\flat<n\le N-\ell_1\}}\le P$ and $\Pi_R=\mathbf 1_{\{n>N-\ell_1\}}$, so $\Pi_L\Pi_R=0$, and
+\[Y_\sharp:=\Pi_LY_0\Pi_R=x_1y_1^{\mathsf T}+x_2y_2^{\mathsf T},\quad x_1=\Pi_L\Phi,\ x_2=\varepsilon\Pi_L\Psi_1,\ y_1=\Pi_Rw_0,\ y_2=\Pi_Rw_1.\]
+The proof of Lemma~\ref{lem:zr-loc}(a) is valid with $\ell=\ell_1$ ($b(\ell_1+1)\le\frac12\delta\sqrt M$) and applies verbatim to $e_{M+1}$ (the diagonal entry $K_{M+1,M+1}$ obeys the bound of $K_{MM}$ up to the factor $e^{\sqrt a}$, and $\|\mathcal K_{\varrho_0}\|\le C_\varrho$ is independent of the vector). Thus for $\Phi_0=\Phi$ and $\Phi_1$,
+\[\|(1-\Pi_L)\Phi_d\|\le CM^{1/8}\big(e^{b(\ell_1+1)/2-\delta\sqrt M}+e^{-\frac52bM}\big)\le M^{-2}\quad(d=0,1).\]
+Hence $\|(1-\Pi_L)\Phi\|$ and $\|(1-\Pi_L)\varepsilon\Psi_1\|=\|(1-\Pi_L)(\Phi_1/r-\Phi)\|$ are $O(M^{-2})$. Also $\|(1-\Pi_R)w_i\|\le C\ell_1r^{\ell_1}\le CM^{-2}$. Since $Y_0=PY_0$ and $P-\Pi_L=P(1-\Pi_L)$, writing $Y_0-Y_\sharp$ as four rank-one terms, $\|Y_0-Y_\sharp\|_1\le CM^{-2}$. In particular $\|x_1\|=1-O(M^{-4})$, and by Lemma~\ref{lem:zr-outward}(a) $\|x_2\|=\frac\varepsilon{\sqrt{2h}}+\mathsf O(\varepsilon^3)$ and
+\[\langle x_1,x_2\rangle=\varepsilon\langle\Phi,\Psi_1\rangle-\langle(1-\Pi_L)\Phi,(1-\Pi_L)\varepsilon\Psi_1\rangle=\mathsf O(\varepsilon^2).\]
+
+\emph{The boundary vectors.} Let $w_i^\infty$ ($i=0,1$) be given by the formulas for $w_i$ with $j$ running over all $j\ge0$ (vectors on $\mathbb Z$, indexed by $n=N-j\in\mathbb Z$ on the left); then $\|w_0^\infty\|^2=\frac{1+r^2}{1-r^2}=W^2$ exactly. Since $\Pi_R$ keeps all $d\ge0$ and the terms $j<\ell_1$, $\|\Pi_Rw_i-w_i^\infty\|\le C\ell_1r^{\ell_1}=O(M^{-2})$. Let $\mathsf k$ be the function equal to $d$ on $e_{M+d}$ ($d\ge0$) and to $j+1$ on $e_{N-j}$ ($j\ge0$), so $w_1^\infty=\mathsf kw_0^\infty$, and give weight $w_0^\infty(n)^2/W^2$ to $n$ (total mass exactly $1$). Then $\mathbb P_w(\mathsf k=0)=1/W^2$ and $\mathbb P_w(\mathsf k=k)=2r^{2k}/W^2$ ($k\ge1$), so $\mathbb E_w\mathsf k=\frac{2r^2}{1-r^4}$, $\mathbb E_w\mathsf k^2=\frac{2r^2}{(1-r^2)^2}$ and
+\[\Big\|w_1^\infty-\frac{\langle w_0^\infty,w_1^\infty\rangle}{\|w_0^\infty\|^2}w_0^\infty\Big\|^2=W^2\operatorname{Var}_w\mathsf k=W^2V,\qquad V=\frac{2r^2(1+r^4)}{(1-r^2)^2(1+r^2)^2}.\]
+Since $\|y_1\|\ge W/2$, replacing $(y_1,y_2)$ by $(w_0^\infty,w_1^\infty)$ changes $\|y_1\|$, $\mu$ and $\|y_2^\perp\|$ by $O(M^{-2})$. So $\|y_1\|=W+O(M^{-2})$, $\|y_2^\perp\|=W\sqrt V+O(M^{-2})$ and $|\mu|\le C$.
+
+\emph{Trace norm of $Y_\sharp$.} Lemma~\ref{lem:zr-two} applies with $Y'=Y_\sharp$: $\|x_1'\|^2=\|x_1\|^2+2\mu\langle x_1,x_2\rangle+\mu^2\|x_2\|^2$, so $p_1=\|x_1\|\|y_1\|+\mathsf O(\varepsilon^2)=W+\mathsf O(\varepsilon^2)$, $p_2=\|x_2\|\|y_2^\perp\|=\varepsilon W\sqrt{V/(2h)}+\mathsf O(\varepsilon^3)$, and $|c_{12}|\le C\varepsilon^2$. Hence
+\[\|Y_\sharp\|_1=W\big[1+A\varepsilon\big]+\mathsf O(\varepsilon^2),\qquad A=\sqrt{V/(2h)}.\]
+
+\emph{The charged block.} Put $X^\sharp=A_N(Y_\sharp+Y_\sharp^{\mathsf T})$. As $\Pi_L\Pi_R=0$, $Y_\sharp+Y_\sharp^{\mathsf T}$ is off-diagonal with blocks $Y_\sharp,Y_\sharp^{\mathsf T}$, so $\|X^\sharp\|_1=2A_N\|Y_\sharp\|_1$. By \eqref{eq:zr-X}, $X_N-X^\sharp=(Y-A_NY_\sharp)+(Y-A_NY_\sharp)^{\mathsf T}-P\Xi^2P+QKQ$, and $\|Y-A_NY_\sharp\|_1=A_N\mathsf O(\varepsilon^2)$. By Lemma~\ref{lem:zr-xi}, $\|P\Xi^2P\|_1\le B_*^2N^{-1/8}e^{-\delta\sqrt N}F_N$, and $\Tr QKQ\le T_cr^Ne^{2\sqrt{aM}}\le CN^{1/8}e^{-\delta\sqrt N}F_N$ (Lemma~\ref{lem:zr-diag}, $e^{-bN}=F_NN^{1/8}e^{-h\sqrt N}$). Since $A_N\ge\frac14rC_{\rm col}F_N$ by \eqref{eq:zr-ANlow}, 
+\begin{equation}\label{eq:zr-Xerr}
+\|X_N-X^\sharp\|_1=o(\varepsilon F_N),\qquad\|X_N\|_1=2A_NW[1+A\varepsilon]+o(\varepsilon F_N).
+\end{equation}
+
+\emph{Proof of \eqref{eq:zr-sharp}.} $\Delta=\mathcal D/Z+(1/Z-1/Z_N)e^{-\beta Ph_xP}$ with $\mathcal D=e^{-\beta h_x}-e^{-\beta Ph_xP}$, and $\|e^{-\beta Ph_xP}\|_1=Z_N$, so $|\|\Delta\|_1-\|\mathcal D\|_1/Z|\le z_N=O(N^{-3/8}F_N)$ by \eqref{eq:zr-zN}. Moreover $\|\mathcal D\|_1=2\|Qr^n\|_1+2\|X_N\|_1$, and $\|Qr^n\|_1=T_ne^{-bN}=T_nN^{1/8}e^{-h\sqrt N}F_N=o(\varepsilon F_N)$. With \eqref{eq:zr-Xerr}, Lemma~\ref{lem:zr-norm}, $\varepsilon=N^{-1/4}(1+O(1/N))$ and $C=4rC_{\rm col}W/Z$,
+\[\|\Delta\|_1=\frac{4WA_N}Z[1+A\varepsilon]+o(\varepsilon F_N)=CF_N\,[1+AN^{-1/4}+o(N^{-1/4})].\]
+
+\emph{Proof of \eqref{eq:zr-sharp-loc}.} $H_N=\mathbf 1_{\{n>N_\flat\}}$ fixes $X^\sharp$ (support in $n>N_\flat$) and $Qr^n$ and $QKQ$-type blocks ($H_NQ=Q$), and $\|B-H_NBH_N\|_1\le2\|B\|_1$. As in the proof of \eqref{eq:zr-L}, $H_N\mathcal DH_N$ is the direct sum of $H_N(Qr^n)H_N=Qr^n$ (twice) and $H_NX_NH_N$ (twice), so
+\[\|\Delta-H_N\Delta H_N\|_1\le\frac4Z\|X_N-X^\sharp\|_1+2z_N=o(\varepsilon F_N).\]
+\end{proof}
+
+\medskip\noindent\textbf{Part 5. From one site to $s$ sites.} Write $P_B=1-H_N=\mathbf 1_{\{n\le N_\flat\}}$, $p_B=\Tr(P_B\rho)$, $q_B=1-p_B=\Tr(H_N\rho)$, $\varphi=\|H_N\Delta H_N\|_1\le\|\Delta\|_1$ and $\mathcal T=\rho^{\otimes s}-\sigma_N^{\otimes s}$, so that $D_N(S)=\|\mathcal T\|_1$ by \eqref{eq:zl-D}. For a one-site operator $Y$, $Y_x$ acts on the factor $x\in S=\{1,\dots,s\}$, and $Y_{\ne x}=\bigotimes_{y\ne x}Y_y$.
+
+\begin{lemma}\label{lem:zr-product}
+(a) $F_N\le C_FN^{-1/16}$ for all $N\ge1$, and $q_B\le C_\rho/(2N)$ for $N\ge16(\lceil4a/b^2\rceil+2)$.
+(b) $D_N(S)\le s\|\Delta\|_1$.
+(c) If $s\|\Delta\|_1\le1$, then $D_N(S)\ge s\varphi\,p_B^{s-1}-s(s-1)q_B\|\Delta\|_1-\frac e2s^2\|\Delta\|_1^2$.
+\end{lemma}
+\begin{proof}
+(a) The maximum of $-by^2+hy$ is $h^2/(4b)$, so $F_N\le e^{h^2/(4b)}N^{-1/8}\le C_FN^{-1/16}$. The four blocks of $h_x$ give $Z\,q_B=2\sum_{n>N_\flat}r^n+2\sum_{n>N_\flat}K_{nn}$ (the sign conjugation $(-1)^n$ commutes with $H_N$). Here $\sum_{n>N_\flat}r^n=T_nr^{N_\flat}$, and \eqref{eq:zr-tail} with $n_0=N_\flat+1>N/8\ge4a/b^2$ gives $\sum_{n\ge n_0}K_{nn}\le T_ce^{-2\sqrt a}r^{N_\flat}e^{2\sqrt{a(N_\flat+1)}}$. Hence $q_B\le\frac{2T}Zr^{N_\flat}e^{2\sqrt{a(N_\flat+1)}}$. By $2\sqrt{ay}\le\frac b2y+\frac{2a}b$ and $N_\flat\ge N/8-1$,
+\[r^{N_\flat}e^{2\sqrt{a(N_\flat+1)}}\le e^{-\frac b2N_\flat+\frac b2+\frac{2a}b}\le e^{-bN/16+b+2a/b}\le\frac{16}{bN}e^{b+2a/b},\]
+using $e^{-y}\le1/y$ at $y=bN/16$. Thus $q_B\le\frac{32Te^{2a/b+b}}{bZ}\,N^{-1}=\frac{C_\rho}{2N}$.
+
+(b) Telescoping, $\mathcal T=\sum_{x=1}^s\rho^{\otimes(x-1)}\otimes\Delta\otimes\sigma_N^{\otimes(s-x)}$, and $\|\rho\|_1=\|\sigma_N\|_1=1$.
+
+(c) Since $\sigma_N=\rho-\Delta$, expanding $\sigma_N^{\otimes s}=\bigotimes_y(\rho_y-\Delta_y)$ gives $\mathcal T=\sum_x\Delta_x\rho_{\ne x}-\mathcal T_{\ge2}$, where $\mathcal T_{\ge2}=\sum_{|X|\ge2}(-1)^{|X|}\Delta_X\otimes\rho_{S\setminus X}$ and, by $\|\rho\|_1=1$ and the binomial theorem,
+\[\|\mathcal T_{\ge2}\|_1\le(1+\|\Delta\|_1)^s-1-s\|\Delta\|_1\le e^{s\|\Delta\|_1}-1-s\|\Delta\|_1\le\tfrac12s^2\|\Delta\|_1^2e^{s\|\Delta\|_1}\le\tfrac e2s^2\|\Delta\|_1^2 .\]
+Let $\Pi_x=H_N^{(x)}\prod_{y\ne x}P_B^{(y)}$. These are mutually orthogonal projections (at site $x$ one has $H_N$ and the other has $P_B$, and $H_NP_B=0$). The pinching $Y\mapsto\sum_x\Pi_xY\Pi_x+\Pi_0Y\Pi_0$, $\Pi_0=1-\sum_x\Pi_x$, contracts the trace norm and has block-diagonal output, so $\sum_x\|\Pi_xY\Pi_x\|_1\le\|Y\|_1$. Apply this to $\mathcal T$ and to $\mathcal T_{\ge2}$. The matched term is $\Pi_x\Delta_x\rho_{\ne x}\Pi_x=(H_N\Delta H_N)_x\otimes\bigotimes_{y\ne x}(P_B\rho P_B)_y$, of trace norm $\varphi\,p_B^{s-1}$ because $P_B\rho P_B\ge0$. For $x'\ne x$, $\Pi_x\Delta_{x'}\rho_{\ne x'}\Pi_x=(H_N\rho H_N)_x\otimes(P_B\Delta P_B)_{x'}\otimes\bigotimes_{y\ne x,x'}(P_B\rho P_B)_y$ has trace norm at most $q_B\|\Delta\|_1p_B^{s-2}\le q_B\|\Delta\|_1$. The triangle inequality gives $\|\Pi_x\mathcal T\Pi_x\|_1\ge\varphi p_B^{s-1}-(s-1)q_B\|\Delta\|_1-\|\Pi_x\mathcal T_{\ge2}\Pi_x\|_1$. Summing over $x$,
+\[D_N(S)\ge\sum_x\|\Pi_x\mathcal T\Pi_x\|_1\ge s\varphi p_B^{s-1}-s(s-1)q_B\|\Delta\|_1-\|\mathcal T_{\ge2}\|_1 .\qedhere\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zero-rate}]
+(ii) Upper bound. For $N\ge N_{\rm up}$, Lemma~\ref{lem:zr-product}(b) and \eqref{eq:zr-U} give $R_N(S)\le s\|\Delta\|_1/F_N\le sC+sK_{\rm up}(1)N^{-1/16}=sC+K_{\rm up}(s)N^{-1/16}$.
+
+Lower bound. Let $N\ge\max\{N_{\rm lo}(s),N_{\rm up}\}$. Then $N\ge N_{\rm lo}(1)$, $N\ge16(\lceil4a/b^2\rceil+2)$, and $\|\Delta\|_1\le DF_N\le DC_FN^{-1/16}$ by Proposition~\ref{prop:zr-one-site} and Lemma~\ref{lem:zr-product}(a). As $N\ge(sDC_F)^{16}$, we get $s\|\Delta\|_1\le1$, so Lemma~\ref{lem:zr-product}(c) applies. Put $\ell_0=CF_N[1-C_{\rm local}N^{-1/16}]\le CF_N$, so that $\varphi\ge\ell_0$ by \eqref{eq:zr-L}. By Bernoulli, $p_B^{s-1}=(1-q_B)^{s-1}\ge1-(s-1)q_B$. If $\ell_0\ge0$, then $p_B^{s-1}\varphi\ge p_B^{s-1}\ell_0\ge\ell_0-(s-1)q_B\ell_0\ge\ell_0-(s-1)q_BCF_N$. If $\ell_0<0$, then $p_B^{s-1}\varphi\ge0>\ell_0-(s-1)q_BCF_N$. So in both cases, with $\|\Delta\|_1\le DF_N$,
+\[D_N(S)\ge sCF_N[1-C_{\rm local}N^{-1/16}]-s(s-1)q_B(C+D)F_N-\tfrac e2s^2D^2F_N^2 .\]
+Divide by $F_N$ and use $q_B\le C_\rho/(2N)\le C_\rho N^{-1/16}$ and $F_N\le C_FN^{-1/16}$:
+\[R_N(S)\ge sC-\big[sCC_{\rm local}+s(s-1)C_\rho(C+D)+\tfrac e2s^2D^2C_F\big]N^{-1/16}=sC-K_{\rm lo}(s)N^{-1/16}.\]
+
+(i) By Proposition~\ref{prop:zr-one-site}, $\|\Delta\|_1\le DF_N\to0$, so $s\|\Delta\|_1\le1$ for large $N$. Since $\varphi\le\|\Delta\|_1$ and $p_B^{s-1}\ge1-(s-1)q_B$, Lemma~\ref{lem:zr-product}(c) yields
+\[s\|\Delta\|_1\ \ge\ D_N(S)\ \ge\ s\varphi-2s(s-1)q_B\|\Delta\|_1-\tfrac e2s^2\|\Delta\|_1^2 .\]
+Here $\varphi\ge\|\Delta\|_1-\|\Delta-H_N\Delta H_N\|_1=\|\Delta\|_1-o(N^{-1/4}F_N)$ by \eqref{eq:zr-sharp-loc}; $q_B\|\Delta\|_1\le\frac{C_\rho}{2N}DF_N=o(N^{-1/4}F_N)$ by Lemma~\ref{lem:zr-product}(a); and $\|\Delta\|_1^2\le D^2F_N^2=o(N^{-1/4}F_N)$ because $F_N\to0$ exponentially. Hence $D_N(S)=s\|\Delta\|_1+o(N^{-1/4}F_N)$, and by \eqref{eq:zr-sharp},
+\[R_N(S)=\frac{s\|\Delta\|_1}{F_N}+o(N^{-1/4})=sC\,[\,1+AN^{-1/4}+o(N^{-1/4})\,].\]
+Since $A>0$, the bracket exceeds $1$ for all large $N$.
+
+\emph{Remark.} Only the displayed inequalities and \eqref{eq:zr-sharp} were used, with $s$ fixed and $N$ the only variable; no numerical value enters any step.
+\end{proof}

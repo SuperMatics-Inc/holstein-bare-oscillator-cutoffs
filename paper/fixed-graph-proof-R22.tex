@@ -1,0 +1,392 @@
+\section{Proof of the fixed-graph asymptotics}\label{app:fg-proof}
+
+We use the same one-oscillator and one-site estimates as in the
+windowed proof. The comparison below sums single-copy words globally;
+it uses neither the two-copy estimates nor their hopping restrictions.
+
+\subsection*{Mixed cutoffs and the one-site inputs}
+
+Write $n=|X|$, $M_\Lambda=|E|$, $\Delta_\Lambda=\max_{x\in X}\deg x$,
+$s=|S|$ and $u=\beta|t|$. We allow real edge strengths $|t_e|\le |t|$
+for comparisons on subgraphs or during interpolation. Put
+$\mathfrak h_y=\omega\mathfrak n_y+gq_y(\mathfrak a_y+\mathfrak a_y^*)$
+and let $B_U$ be the onsite sum on the space with $p_y(N)$ imposed at
+$y\in U$, where $p_y(L)=\mathbf 1_{\{\mathfrak n_y\le L\}}$. Thus its
+summand is the compression of $\mathfrak h_y$ at $y\in U$, and the full
+operator at other sites. Let $V_E=\sum_{e\in E}V_e$ be the hopping,
+$H_U^\Lambda=B_U+V_E$, and define
+\[
+ Z_U^\Lambda=\Tr\ee^{-\beta H_U^\Lambda},\qquad
+ \langle A\rangle_U^\Lambda=(Z_U^\Lambda)^{-1}
+             \Tr(A\ee^{-\beta H_U^\Lambda}).
+\]
+For $e=\{y,y'\}$ the hopping convention is
+\[
+ -V_e=t_e\sum_{\sigma\in\{\uparrow,\downarrow\}}
+          (c^*_{y\sigma}c_{y'\sigma}+c^*_{y'\sigma}c_{y\sigma}) .
+\]
+Hopping preserves each retained space and $\|V_e\|\le2|t_e|$ by the
+CAR. The construction and trace bounds of
+Lemma~\ref{lem:onsite-construction}(vi) apply; only heat and word
+operators are extended by zero. Use $Z_{\rm ons}(Y;U)$ for the product
+of onsite partition functions on $Y$ with the cut imposed at $Y\cap U$
+(cf.\ \eqref{eq:cmp-ons}). On the empty graph the partition function
+and density are both the scalar $1$.
+
+Use the constants $J=W_b$, $N_{\rm b}=N_b$, $T_b$, $a$, $\delta_{\rm sh}$
+and $\lambda_0$ of Lemma~\ref{lem:rank-two-path}, so $\delta_{\rm sh}>0$.
+For $G=|g|$, the constants $R_\vartheta$ and $\widetilde R_N^\vartheta$
+in \eqref{eq:cav-rem} use $T_{\rm b}=T_b$ and the same $\delta_{\rm sh}$.
+Here $\vartheta\in\{1/8,7/16\}$ and $\nu_\vartheta=\vartheta-1/16$.
+The oscillator results involve imaginary time on $[0,\beta]$; $b$,
+$u$ and the gap fractions used below are dimensionless.
+
+Let $Z_{1,N}$ be the retained one-site partition function and let
+$L_N$ be the difference of full and retained one-site heat operators
+divided by $Z_1$, in that order. Put $z_N=\Tr L_N=1-Z_{1,N}/Z_1$ and
+$B=\lfloor N/8\rfloor$. On one site let $Q=\mathbf1_{\{\mathfrak n>B\}}$.
+With $N_{\rm up},N_{\rm lo}(1),K_{\rm up}(1),H_z,C_{\rm local}$ as in
+\eqref{eq:zr-const}, define
+\begin{align*}
+ N_{\rm zr}&=\max\{N_{\rm up},N_{\rm lo}(1)\}, &
+ M_{\rm up}&=K_{\rm up}(1)+H_z,\\
+ M_{\rm hi}&=C_1C_{\rm local}+H_z, &
+ M_{\rm lo}&=M_{\rm up}+M_{\rm hi},\\
+ J_L&=C_1+M_{\rm up}, & C_\varphi&=\ee^{h^2/(4b)},\qquad
+ B_\varphi=\sqrt2\,C_\varphi .
+\end{align*}
+For $N\ge N_{\rm zr}\ge N_{\rm b}$, Proposition~\ref{prop:zr-one-site}
+and Lemma~\ref{lem:cavity-onesite} give
+\begin{equation}\label{eq:fg-onesite}
+\begin{aligned}
+ 0\le z_N&\le H_zN^{-1/16}F_N,\\
+ \|L_N\|_1&\le (C_1+M_{\rm up}N^{-1/16})F_N\le J_LF_N,\\
+ \|QL_NQ\|_1&\ge (C_1-M_{\rm hi}N^{-1/16})F_N,\\
+ \|(1-Q)L_N(1-Q)\|_1&\le M_{\rm lo}N^{-1/16}F_N .
+\end{aligned}
+\end{equation}
+Completing the square gives $F_N\le C_\varphi N^{-1/8}$, and
+$F_B\le B_\varphi N^{-1/8}$ if $B\ge N/16$. Also $F_N\le1$ for
+$N\ge N_{\rm zr}$ since $N_{\rm up}\ge(h/b)^2$.
+
+\subsection*{Single-copy words and factorial summation}
+
+Fix $x\notin U$ and $W=U\cup\{x\}$. For a directed spin-hopping letter
+$\lambda=(y,y',\sigma)$ on an edge $e(\lambda)$, put
+$J_\lambda=c^*_{y\sigma}c_{y'\sigma}$, a contraction. For a length-$m$
+word $w=(\lambda_1,\dots,\lambda_m)$ and $U'\in\{U,W\}$, use
+\begin{equation}\label{eq:fg-word}
+\begin{aligned}
+ T_w^{U'}&=a_w\int_{\Sigma_m(\beta)}
+   \ee^{-s_0B_{U'}}J_{\lambda_1}\ee^{-s_1B_{U'}}\cdots
+     J_{\lambda_m}\ee^{-s_mB_{U'}}\,\mathrm ds_1\cdots\mathrm ds_m,\\
+ a_w&=\prod_{j=1}^m t_{e(\lambda_j)},\qquad
+ \Sigma_m(\beta)=\bigl\{(s_1,\dots,s_m)\in[0,\infty)^m:
+                         \textstyle\sum_{j=1}^m s_j\le\beta\bigr\},\\
+ s_0&=\beta-\textstyle\sum_{j=1}^m s_j .
+\end{aligned}
+\end{equation}
+For $m=0$ this is the onsite heat operator. By Lemma~\ref{lem:cmp-words}
+(and its edge-strength variant preceding Definition~\ref{def:cavity-ratio}),
+the words over the $4M_\Lambda$ letters give the heat operator in an
+absolutely trace-norm convergent series. A subset of letters closed
+under adjoint gives the series for its restricted hopping.
+
+Write $\Delta T_w=T_w^U-T_w^W$. Separating the oscillator at $x$ leaves
+the same spectator space (all fermions and the other retained or full
+oscillators) on both sides. On it let $B'$ be the remaining onsite sum
+and $\Pi_\eta$ the projection onto the two occupations
+$\eta\in\{0,1\}^2$ at $x$. These commute with $B'$. Insert the four
+terminal projections at the right of a word. A letter either annihilates
+the projected chain or determines the preceding occupation at $x$ from
+the next one. For each surviving chain $\eta^m=\eta,\ldots,\eta^0$ the
+oscillator factor is the ordered product $\mathcal K_\eta$ at the
+charges $q(\eta^j)=\eta^j_\uparrow+\eta^j_\downarrow-1$ and times $s_j$
+(with the rightmost factor acting first). For $W$ it is
+$p_x(N)\mathcal K_{\eta,0}p_x(N)$, the link-cut product compressed to
+the retained space by Lemma~\ref{lem:onsite-construction}(i). The
+spectator factor on either side is
+$D_0J_{\lambda_1}D_1\cdots J_{\lambda_m}D_m$, where
+$D_j=\ee^{-s_jB'}\Pi_{\eta^j}$.
+
+At positive gaps each projected trace $\Tr(\ee^{-\beta B'}\Pi_{\eta^j})$
+is $Z_{\rm ons}(X\setminus\{x\};U)$, independent of the occupation at
+$x$. Schatten H\"older with exponents $\beta/s_j$ bounds the spectator
+trace norm by that same product of partition functions, also for the
+empty word. Let $P=p_x(N)$ and $Z_W^{\rm ons}=Z_{\rm ons}(X;W)$. The
+occupation sum is bounded by four times the largest surviving-chain
+bound (and is zero if none survive). The factor four is absorbed by
+$Z_{1,N}\ge4$ at $x$ from \eqref{eq:cmp-zcut}. Separately, the simplex
+integral is its exact volume $\beta^m/m!$ times the uniform gap average.
+The resulting inequality is
+\begin{equation}\label{eq:fg-chain}
+ \|\Delta T_w\|_1\le \frac{u^m}{m!}Z_W^{\rm ons}\,
+    \max_\eta\operatorname{avg}_{\Sigma_m(\beta)}
+    \|\mathcal K_\eta-P\mathcal K_{\eta,0}P\|_1 .
+\end{equation}
+The maximum is over surviving chains. Lemma~\ref{lem:rank-two-path}
+bounds the last factor by $JF_N$ for $N\ge N_{\rm b}$.
+
+Call a word incident if it uses an edge at $x$. In every surviving
+chain for such a word, a hop at $x$ changes one occupation by one, so
+one of the two adjacent charges is zero. For $m\ge1$ take
+$e_N=\beta N^{-\vartheta}/4$. Under the uniform gap average the
+probability that a given gap is smaller than $e_N$ is
+$1-(1-e_N/\beta)^m\le m e_N/\beta$, by the volume of the translated
+simplex. The probability that any gap is small is at most
+$(m+1)^2N^{-\vartheta}/4$. On that event use the all-path bound.
+Otherwise the neutral gap contains a centered interval of length
+$e_N/2$ in $[e_N/4,\beta-e_N/4]$. Apply Lemma~\ref{lem:neutral-gain}
+with $\eta=e_N/4$, $\ell=e_N/2$. Its parameter is
+$d=d_0 N^{-\vartheta}$ with the $d_0$ preceding \eqref{eq:cav-rem}.
+Using $\sqrt{N+1}\le\sqrt{2N}$ bounds the path defect by
+$F_N\widetilde R_N^\vartheta$. With \eqref{eq:cav-rem} the incident
+estimate becomes
+\begin{equation}\label{eq:fg-incident-word}
+ \|\Delta T_w\|_1\le \frac{u^m}{m!}Z_W^{\rm ons} F_N N^{-\nu_\vartheta}
+       \left[\frac{J(m+1)^2}{4}+R_\vartheta\right].
+\end{equation}
+Thus the gain holds after averaging, not for arbitrary individual gaps.
+
+Put $v=M_\Lambda u$ and $R_{U,x}=\sum_{w\ {\rm incident}}\Delta T_w$.
+The min--max trace bound in Lemma~\ref{lem:onsite-construction}(vi)(b)
+gives $Z_W^{\rm ons}\le\ee^{2v}Z_W^\Lambda$. Summing the all-path
+estimate with $(4M_\Lambda)^m$ words of length $m$ gives the first of
+\begin{equation}\label{eq:fg-sums}
+\begin{aligned}
+ \|\ee^{-\beta H_U^\Lambda}-\ee^{-\beta H_W^\Lambda}\|_1
+    &\le \ee^{6v}JF_N Z_W^\Lambda,\\
+ \|R_{U,x}\|_1 &\le \mathsf M_\vartheta N^{-\nu_\vartheta}F_N Z_W^\Lambda,\\
+ \mathsf M_\vartheta&=4v\ee^{6v}[J(v+1)+R_\vartheta].
+\end{aligned}
+\end{equation}
+For the second, sum \eqref{eq:fg-incident-word} over $m\ge1$. The two
+series are bounded using
+\begin{align*}
+ \sum_{m\ge1}\frac{(4v)^m}{m!}
+   &=\ee^{4v}-1\le4v\ee^{4v},\\
+ \sum_{m\ge1}\frac{(4v)^m}{m!}(m+1)^2
+   &=(16v^2+12v+1)\ee^{4v}-1\le16v(v+1)\ee^{4v}.
+\end{align*}
+This sums the rescaled incident estimate at every real hopping, with
+constants depending on the edge count. The zero-hopping and edgeless
+cases are included with $\mathsf M_\vartheta=0$.
+
+\subsection*{Mixed comparison and cavity ratios}
+
+Define $\mathsf K_{\rm mix}=2n\ee^{6v}J$. For a single step $W=U\cup\{x\}$ with $x\notin U$, the
+normalized expectation difference is bounded by $2\|A\|$ times the
+unnormalized heat difference in trace norm divided by $Z_W^\Lambda$:
+one term is the numerator difference and the other is the change in
+partition function, which is at most the same trace norm. Telescoping
+over at most $n$ steps using \eqref{eq:fg-sums} gives, for $N\ge N_{\rm b}$,
+\begin{equation}\label{eq:fg-mixed}
+ |\langle A\rangle_U-\langle A\rangle_{U'}|
+ \le \mathsf K_{\rm mix}F_N\|A\|\qquad(U\subseteq U').
+\end{equation}
+This holds for bounded $A$ on the full space, also on subgraphs of
+$\Lambda$ and for edge strengths bounded by $|t|$, since the same word
+and perturbation bounds apply. In particular, for $B\ge N_{\rm b}$,
+if $\tau_x$ is the uncut reduction of $\Lambda-x$ to $S\setminus\{x\}$,
+\begin{equation}\label{eq:fg-tail}
+ \Tr[(1-p_y(B))\tau_x]\le\mathsf K_{\rm mix}F_B
+ \qquad(y\in S\setminus\{x\}).
+\end{equation}
+Indeed, the expectation of $1-p_y(B)$ vanishes when all cavity sites
+are cut at $B$.
+
+The explicit constants in Theorem~\ref{thm:fg-asymptotic} are
+\begin{equation}\label{eq:fg-constants}
+\begin{aligned}
+ N_{0,\mathrm{fg}}&=\Big\lceil\max\Big\{16N_{\rm zr},\ (2H_zC_\varphi)^8,\\[-2pt]
+ &\hspace{4.5em}(4\Delta_\Lambda u\,\mathsf K_{\rm mix}C_\varphi)^{16}
+                   \Big\}\Big\rceil,\\
+ K_{1,\mathrm{fg}}&=2n\mathsf M_{1/8}+(4n-2s)H_z\\
+ &\quad+sJ_L[(8\Delta_\Lambda u+1)\mathsf K_{\rm mix}C_\varphi+2H_z],\\
+ K_{\mathrm{fg}}&=K_{1,\mathrm{fg}}+s\max\{M_{\rm up},M_{\rm hi}\}\\
+ &\quad+s(s-1)[J_L\mathsf K_{\rm mix} B_\varphi+M_{\rm lo}].
+\end{aligned}
+\end{equation}
+For $N\ge N_{0,\mathrm{fg}}$, $B=\lfloor N/8\rfloor\ge N/16\ge N_{\rm b}$.
+From \eqref{eq:fg-onesite} and $F_N\le C_\varphi N^{-1/8}$ we get
+$z_N\le H_z C_\varphi N^{-1/8}\le1/2$ (using the weaker exponent).
+Also $2\Delta_\Lambda u\,\mathsf K_{\rm mix}F_N\le1/2$, using
+$F_N\le C_\varphi N^{-1/16}$.
+
+Positivity and the upper bound by $1$ for both $w_{\Lambda,x}$ and
+$w_W=Z_{1,N} Z_U^{\Lambda-x}/Z_W^\Lambda$ (for a single step $W=U\cup\{x\}$ with $x\notin U$) follow by the Jensen argument
+in Lemma~\ref{lem:cmp-cavity}: in a decoupled eigenbasis of definite
+site-$x$ fermion parity, the incident hopping has zero diagonal. To
+compare the ratios, use the interpolation identity of
+Lemma~\ref{lem:cavity-pweight}, not its windowed bound. Scale the
+incident hopping $V_x=\sum_{e\ni x}V_e$ by $\theta\in[0,1]$. At
+$\theta=0$ the two mixed and uncut partition functions factor, and
+$\partial_\theta\log Z=-\beta\langle V_x\rangle$. Thus
+\begin{equation}\label{eq:fg-log}
+ \log w_W-\log w_{\Lambda,x}
+   =\beta\int_0^1(\langle V_x\rangle_W^\theta
+                      -\langle V_x\rangle_\emptyset^\theta)\,\mathrm d\theta.
+\end{equation}
+Since $\|V_x\|\le 2\Delta_\Lambda|t|$, its absolute value is at most
+$2\Delta_\Lambda u\,\mathsf K_{\rm mix}F_N$ by \eqref{eq:fg-mixed}.
+For $N\ge N_{0,\mathrm{fg}}$ apply $|\ee^z-1|\le2|z|$ for real
+$|z|\le1/2$ to the log difference. Using $z_N\le1/2$, we obtain
+\begin{equation}\label{eq:fg-pweight}
+\begin{aligned}
+ \mathsf p&=\frac{Z_1Z_U^{\Lambda-x}}{Z_W^\Lambda}
+            =\frac{w_W}{1-z_N}\le2,\\
+ |\mathsf p-w_{\Lambda,x}|&\le8\Delta_\Lambda u\,\mathsf K_{\rm mix}F_N+2z_N .
+\end{aligned}
+\end{equation}
+For the last inequality use $(w_W-w_{\Lambda,x}+z_Nw_{\Lambda,x})/(1-z_N)$
+for the difference.
+
+\subsection*{Exact normalization and the cavity expansion}
+
+The nonincident words are the entire series on the graph with edges
+at $x$ removed. By Lemmas~\ref{lem:cmp-words} and
+\ref{lem:onsite-construction}(vi)(c), their difference is the one-site
+heat difference tensored with the cavity heat operator. In the graded
+factorization with $x$ first this gives
+\begin{equation}\label{eq:fg-heat-split}
+ \ee^{-\beta H_U^\Lambda}-\ee^{-\beta H_W^\Lambda}
+    = Z_1L_N^{(x)}\otimes\ee^{-\beta H_U^{\Lambda-x}}+R_{U,x}.
+\end{equation}
+The factors are even, so Lemma~\ref{lem:cmp-copies}(c) gives the
+ordinary tensor product in this representation. Define
+\[
+ \mathsf L_x^U(A)=\frac{\Tr[A(L_N^{(x)}\otimes\ee^{-\beta H_U^{\Lambda-x}})]}
+                       {Z_U^{\Lambda-x}} .
+\]
+Tracing \eqref{eq:fg-heat-split} gives the partition function change
+$Z_1z_NZ_U^{\Lambda-x}+\Tr R_{U,x}$. Subtracting that change times
+$\langle A\rangle_U^\Lambda$ from the trace with insertion $A$, and
+dividing by $Z_W^\Lambda$, gives the exact normalized difference:
+\begin{equation}\label{eq:fg-normalize}
+\begin{aligned}
+ \langle A\rangle_U^\Lambda-\langle A\rangle_W^\Lambda
+   &=\mathsf p[\mathsf L_x^U(A)-z_N\langle A\rangle_U^\Lambda]\\
+   &\quad+\frac{\Tr(AR_{U,x})-\langle A\rangle_U^\Lambda\Tr R_{U,x}}
+                 {Z_W^\Lambda} .
+\end{aligned}
+\end{equation}
+For an even contraction $A$ the last line is bounded in modulus by
+$2\mathsf M_\vartheta N^{-\nu_\vartheta}F_N$ by \eqref{eq:fg-sums}.
+If $x\notin S$, the even observable acts on the cavity alone and the
+first line is $\mathsf p z_N(\langle A\rangle_U^{\Lambda-x}-\langle A\rangle_U^\Lambda)$,
+of modulus at most $4z_N$ by \eqref{eq:fg-pweight}.
+
+Use one fixed graded Fock representation with the modes of $S$ first.
+Write $\varrho_T^{\Lambda,U}$ for the reduction to modes and oscillators
+of $T$. Each reduction is even since the full density commutes with
+total fermion parity. Set
+\begin{equation}\label{eq:fg-cavity-operators}
+\begin{aligned}
+ \mathcal T&=\varrho_S^{\Lambda,\emptyset}-\varrho_S^{\Lambda,X},\\
+ \mathcal O&=\sum_{x\in S}w_{\Lambda,x}\mathcal O_x,\qquad
+ \mathcal O_x=L_N^{(x)}\otimes\tau_x,\qquad
+ \tau_x=\varrho_{S\setminus\{x\}}^{\Lambda-x,\emptyset} .
+\end{aligned}
+\end{equation}
+Each tensor product is formed with $x$ first within $S$, then
+transported by the canonical Fock unitary and oscillator reordering to
+the fixed representation on $S$ before addition or compression.
+Evenness removes strings from products on the disjoint factors
+(Lemma~\ref{lem:cmp-copies}(c)). For an even self-adjoint trace-class
+operator on $S$, its sign is even, so the supremum over even local
+contractions attains the trace norm. In particular
+$D_N^\Lambda(S)=\|\mathcal T\|_1$ with no factor of $1/2$.
+
+Telescope \eqref{eq:fg-normalize} over the $n$ steps of adding one site
+to the cut, starting at $U=\emptyset$. The incident terms and the steps
+outside $S$ already have the bounds just obtained. For each $x\in S$,
+keep the step with this $x$ and replace $\mathsf p$ by $w_{\Lambda,x}$
+and $\mathsf L_x^U(A)$ by $\mathsf L_x^\emptyset(A)=\Tr(A\mathcal O_x)$.
+The first replacement costs at most $J_LF_N$ times the difference in
+\eqref{eq:fg-pweight}. For the second, diagonalize $L_N$ at $x$ with
+orthonormal definite-parity eigenvectors. The partial matrix elements
+of $A$ in these vectors, taken with $x$ first within $S$, are even
+contractions supported on $S\setminus\{x\}$. (For $s=1$, $S\setminus\{x\}=\emptyset$, so these partial matrix elements are scalar multiples of the identity on the cavity and the difference vanishes trivially.) Apply \eqref{eq:fg-mixed}
+on the cavity to each one (for $s\ge2$), weighted by the corresponding eigenvalue.
+Since $\|L_N\|_1\le J_LF_N$, this costs at most
+$J_L\mathsf K_{\rm mix}F_N^2$. The subtracted scalar in the first line
+of \eqref{eq:fg-normalize} costs at most $2z_N$ for each $x\in S$.
+Thus the even trace duality applied to $\mathcal T-\mathcal O$ gives
+\begin{equation}\label{eq:fg-expansion}
+\begin{aligned}
+ \|\mathcal T-\mathcal O\|_1&\le E_N^\vartheta,\\
+ E_N^\vartheta&=2n\mathsf M_\vartheta N^{-\nu_\vartheta}F_N+(4n-2s)z_N\\
+   &\quad+sJ_LF_N[(8\Delta_\Lambda u+1)\mathsf K_{\rm mix}F_N+2z_N].
+\end{aligned}
+\end{equation}
+For $\vartheta=1/8$, use $z_N/F_N\le H_zN^{-1/16}$,
+$z_N\le H_zN^{-1/16}$ (since $F_N\le1$), and
+$F_N\le C_\varphi N^{-1/16}$. This gives
+$E_N^{1/8}\le K_{1,\mathrm{fg}}N^{-1/16}F_N$.
+
+\subsection*{Pinching and both orders of the asymptotics}
+
+Use the high-at-one-site blocks of the proof of
+Theorem~\ref{thm:cavity-asymptotic}. Let
+$Q^{(y)}=\mathbf1_{\{\mathfrak n_y>B\}}$ on the support and define
+\[
+ P''_x=\prod_{y\in S\setminus\{x\}}(1-Q^{(y)}),\qquad
+ P_x=Q^{(x)}P''_x .
+\]
+These projections are parity-diagonal oscillator projections; in each
+site-first representation they act by the displayed local products.
+The $P_x$ are mutually orthogonal. Pinching with these blocks and the
+complement is contractive in trace norm, so
+\begin{equation}\label{eq:fg-pinch}
+\begin{aligned}
+ D_N^\Lambda(S)&\le\sum_{x\in S}w_{\Lambda,x}\|L_N\|_1+E_N^\vartheta,\\
+ D_N^\Lambda(S)&\ge\sum_{x\in S}\|P_x\mathcal O P_x\|_1-E_N^\vartheta .
+\end{aligned}
+\end{equation}
+For $x'\ne x$, the block $P_x\mathcal O_{x'}P_x$ has trace norm at most
+$\|(1-Q)L_N(1-Q)\|_1$, because it compresses $x'$ to the low sector
+and $\tau_{x'}$ is a density. On the matching block the tensor factors
+are $QL_NQ$ at $x$ and $P''_x\tau_x P''_x$ on the cavity support, so
+\[
+ \|P_x\mathcal O_xP_x\|_1=\|QL_NQ\|_1\Tr(P''_x\tau_x),\qquad
+ 1-\Tr(P''_x\tau_x)\le(s-1)\mathsf K_{\rm mix}F_B
+\]
+by the union bound and \eqref{eq:fg-tail}. Use the reverse triangle
+inequality for the matching term minus the nonmatching terms in each
+block. Since $w_{\Lambda,x}\le1$, the summed spectator loss is at most
+$s(s-1)\|QL_NQ\|_1\mathsf K_{\rm mix}F_B$, and the summed
+nonmatching loss is at most $s(s-1)\|(1-Q)L_N(1-Q)\|_1$.
+
+Inserting \eqref{eq:fg-onesite} into these bounds with $\vartheta=1/8$
+and using $F_B\le B_\varphi N^{-1/16}$ proves \eqref{eq:fg-rate}.
+The errors on the upper and lower sides, in units of $N^{-1/16}F_N$,
+are bounded respectively by $K_{1,\mathrm{fg}}+sM_{\rm up}$ and
+\[
+ K_{1,\mathrm{fg}}+sM_{\rm hi}
+       +s(s-1)[J_L\mathsf K_{\rm mix}B_\varphi+M_{\rm lo}].
+\]
+Both are bounded by $K_{\mathrm{fg}}$ of \eqref{eq:fg-constants}.
+
+For the sharper expansion, \eqref{eq:zr-Z-exp} gives
+$z_N/F_N=O(N^{5/8}\ee^{-\delta_{\rm sh}\sqrt N})$. In particular this is
+$o(N^{-1/4})$. If $\Delta_N$ is the normalized one-site difference
+and $\sigma_N$ the retained one-site density, then
+$L_N=\Delta_N+z_N\sigma_N$ by Lemma~\ref{lem:cavity-onesite}.
+The sharp norm \eqref{eq:zr-sharp} and localization
+\eqref{eq:zr-sharp-loc} imply that both $\|L_N\|_1/F_N$ and
+$\|QL_NQ\|_1/F_N$ equal
+$C_1(1+\mathsf A_1N^{-1/4})+o(N^{-1/4})$. Indeed the high compression
+changes the norm of $\Delta_N$ by at most the localization error,
+and the normalization correction costs at most $z_N$ for either norm.
+Pinching on one site then gives $\|(1-Q)L_N(1-Q)\|_1=o(N^{-1/4}F_N)$.
+
+Now choose $\vartheta=7/16$. In \eqref{eq:fg-expansion} the first term
+is $O(N^{-3/8}F_N)$; all other terms divided by $F_N$ decay faster
+than any inverse power for fixed parameters by the sharp trace deficit
+and the form of $F_N$. Also $F_B=o(N^{-1/4})$ since $B\ge N/16$ and
+$F_B\le\ee^{-bB/2}$ for $B\ge(2h/b)^2$. Thus in \eqref{eq:fg-pinch}
+the expansion, spectator and nonmatching errors are all
+$o(N^{-1/4}F_N)$. The matching blocks and the upper bound have the
+same sharp one-site coefficient, giving \eqref{eq:fg-sharp}. No
+quantitative estimate of its little-o follows from the qualitative
+sharp localization and norm inputs. \hfill$\square$

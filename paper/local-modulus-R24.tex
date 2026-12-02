@@ -1,0 +1,113 @@
+\section{A volume-uniform local cutoff modulus}\label{sec:local-modulus}
+
+
+
+\subsection{Supporting exponential estimates}
+The following preliminary estimates supply a cutoff-independent hopping
+window and the fixed-support error notation for the sharper result below.
+
+\begin{lemma}[Two-sided exponential cutoff bounds]\label{thm:two-sided}
+Under the assumptions and notation of Theorem~\ref{thm:exp-modulus},
+write
+\begin{align*}
+ r&=\ee^{-b/2},& z&=\ee^{3b/8},\\
+ D_3&=\frac{\ee^{2\gamma}}{1-rz}
+       \exp\!\left(\alpha^2\frac{(z-1)(1-r)}{1-rz}\right),&
+ B_3&=\ee^\gamma\sqrt{D_3F},\\
+ A_3&=(1+F)B_3(1+\beta|g|)(1+16/b),&
+ K_3(s,d)&=32(s+1)A_3C_0^{2s}\ee^s
+       \left(1+\frac{2^{\Delta s+1}}{15}\right).
+\end{align*}
+For every integer $N\ge0$, $|t|\le t_9$, and bounded even $O$ on
+nonempty finite support $S$ of size $s$,
+\[
+ \bigl|\langle O\rangle_{T,N}-\langle O\rangle_{T,\infty}\bigr|
+ \le K_3(s,d)\norm O\,\ee^{-bN/8}.
+\]
+For each site $x$, the full-Fock number-tail projection
+$Q_{x,N}=\mathbf1_{\{n_x>N\}}$ satisfies
+\[
+ \langle Q_{x,N}\rangle_{T,\infty}
+ \ge \frac{\ee^{-b-2/15}}{1+\ee^\gamma}\,\ee^{-bN}.
+\]
+Consequently, if $\mathcal E_{T,N}(x)$ is the supremum of the
+absolute cutoff error over even onsite observables at $x$ of norm at
+most one, then
+\[
+ \frac{\ee^{-b-2/15}}{1+\ee^\gamma}\,\ee^{-bN}
+ \le\mathcal E_{T,N}(x)\le K_3(1,d)\ee^{-bN/8}.
+\]
+The same inequalities hold for the paired even-torus limit states.
+For empty support the cutoff difference is zero.
+\end{lemma}
+
+For any real $t$ and fixed nonempty $S$, let $D_N(S)$ be the
+supremum of the absolute full-versus-cutoff expectation difference over
+even observables supported in $S$ with norm at most one, either in a
+fixed allowed finite volume or in paired limiting states. The observable
+may depend on $N$.
+
+\begin{lemma}[Exact fixed-support exponential rate]\label{thm:exact-rate}
+Under the assumptions and notation of Theorem~\ref{thm:exp-modulus},
+fix $0<\varepsilon<1$ and let $\delta=\varepsilon/4$. Define
+\begin{align*}
+ H&=\frac{\exp(2\gamma+2b+2\alpha^2b\ee^{4b}/\delta)}
+          {2\delta\omega},\\
+ E&=H\left[\frac1{\beta\sqrt{\delta(1-\delta)}}+
+             \pi|g|\left(1+\frac2{\varepsilon b}\right)\right],\\
+ A&=(1+F)E,\quad
+ K_\varepsilon(s,d)=32(s+1)AC_0^{2s}\ee^s
+                    \left(1+\frac{2^{\Delta s+1}}{15}\right).
+\end{align*}
+For every bounded even $O$ on a nonempty finite set $S$ of size $s$,
+every $N\ge0$ and $|t|\le t_9$,
+\[
+ |\langle O\rangle_{T,N}-\langle O\rangle_{T,\infty}|
+ \le K_\varepsilon(s,d)\norm O\,\ee^{-(1-\varepsilon)bN}.
+\]
+The bound is uniform in finite volume, remains valid in paired
+even-torus limit states, and is zero for empty support. The threshold
+$t_9$ is independent of $\varepsilon$ and $N$.
+
+On the stated window,
+\[
+ \lim_{N\to\infty}-\frac1N\log D_N(S)=b.
+\]
+The same limit holds for the onsite supremum and for the supremum
+over allowed finite volumes and $|t|\le t_9$.
+\end{lemma}
+
+
+
+\input{zero-order-R23.tex}
+\input{zero-rate-R23.tex}
+\input{cavity-asymptotic-R23.tex}
+
+\paragraph{Comparison of local moduli.}
+Theorem~\ref{thm:exp-modulus} gives an exponential upper bound at fixed
+support on the smaller window $|t|\le t_9$. The stretched-exponential
+upper bound of Theorem~\ref{thm:local-modulus} remains valid throughout
+the larger window $|t|\le t_*$. The exact-rate result does not claim
+that an endpoint upper estimate at exponent $b$ is attained.
+
+
+\paragraph{Comparison with Theorem~\ref{thm:local}.}
+That theorem assumes $d\ge2$ and $X=2(g/\omega)^2\ge2$, but applies to
+any bounded local observable, without a parity restriction, and to a
+strictly larger hopping window. In fact $\log(1+x)\ge x/(1+x)$ for
+$x\ge0$ and $\ee^2<9$ give
+\[
+ t_1=\frac{\log(1+1/(16G\ee^2))}{4\beta}
+ \ge \frac{1}{4\beta(144G+1)}>t_*.
+\]
+Its displayed constant $C_k=(512/15)\ee^{19k/60}$ is exponential in the
+support size $k$. With fixed parameters, the leading term of its $z_N$
+is $2\sqrt{m-1}K/\sqrt{N+1}$ in that theorem's notation, of order
+$(N+1)^{-1/8}$. Hence $v_N$ is of order $(N+1)^{-1/16}$ and the stated
+rate at fixed support is of order $(\log(N+1))^{-1/2}$.
+Theorem~\ref{thm:local-modulus} instead covers all real $g$ and $d\ge1$
+for even observables. Its localization term is linear in $|\partial S|$,
+but the other terms depend on $|S|$ through $M$ and $m$; there is no
+claim of an overall boundary-linear prefactor. The faster rate here
+compares the displayed upper bounds at fixed support, not their
+optimality.

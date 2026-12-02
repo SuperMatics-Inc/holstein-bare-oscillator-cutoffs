@@ -1,0 +1,44 @@
+\section{All-hopping bounds and fixed-graph cavity asymptotics}\label{sec:all-hopping-fg}
+
+
+\begin{proposition}[Diagonal tails have a smaller coefficient]
+\label{prop:diagonal-tail}
+Under the assumptions of Theorem~\ref{thm:all-hopping}, let
+$Q_{z,N}=\mathbf1_{\{n_z>N\}}$ and
+\[
+ T_{\rm h}=\frac{4\ee^{\beta(B_{\rm h}+I_{\rm h})+S_{\rm h}}}
+ {Z_1(1-\ee^{-b/2})}.
+\]
+For $N+1\ge4a/b^2$, uniformly in finite volume and local limits,
+\[
+ \langle Q_{z,N}\rangle\le
+ T_{\rm h}\ee^{-b(N+1)+2\sqrt{a(N+1)}}.
+\]
+Since $2\sqrt a<h$, no fixed polynomial loss makes this diagonal
+tail attain the lower coefficient $h$; the theorem's witness is
+off diagonal.
+\end{proposition}
+
+\begin{proposition}[Finite-volume all-hopping upper bound]
+\label{prop:finite-volume-power}
+Under the assumptions of Theorem~\ref{thm:all-hopping}, let
+$W_{\rm b},N_{\rm b}$ be defined in Theorem~\ref{thm:sqrt-correction}.
+For every $N\ge N_{\rm b}$ and every allowed finite volume $\Lambda$,
+\[
+ D_N(S)\le\min\left\{2,\,
+ |\Lambda|\,2\ee^{\beta(B_{\rm h}+I_{\rm h})}W_{\rm b}
+ N^{-1/8}\ee^{-bN+h\sqrt N}\right\}.
+\]
+Combined with Theorem~\ref{thm:all-hopping}, this gives the exact
+two-sided power $-1/8$ for each fixed finite volume at every real $t$.
+The upper bound is not uniform in volume and does not pass to an
+infinite-volume limit. It does not establish a volume-uniform upper
+bound outside the hopping window.
+\end{proposition}
+
+\begin{proposition}[Endpoint obstruction]\label{prop:endpoint}
+Fix $\beta,\omega>0$, $g\ne0$ and any real $t$. In every allowed
+finite volume and every paired local limit, no finite $C>0$ and real
+$m$ satisfy $D_N(S)\le C(N+1)^m\ee^{-bN}$ for all $N\ge0$, for
+any nonempty finite $S$. The same holds for the onsite supremum.
+\end{proposition}

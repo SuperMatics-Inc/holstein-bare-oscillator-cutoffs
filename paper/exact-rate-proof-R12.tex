@@ -1,0 +1,120 @@
+\section{Proof of the exact cutoff rate and endpoint obstruction}
+\label{sec:exact-rate-proof}
+\begin{proof}[Proof of Lemma~\ref{thm:exact-rate}]
+We use the onsite paths $K$ and $K_0$, the projections $P$ and $Q=I-P$,
+and the majorant $h_*$ of Appendix~\ref{sec:exp-modulus-proof}. Put
+$T_M=\mathbf1_{\{n\ge M\}}$. For any interval of length $u>0$,
+entrywise domination \eqref{eq:exp-domination}, symmetry of the
+positive majorant kernel, and its semigroup property give
+\begin{equation}\label{eq:exact-hs-first}
+ \norm{K T_M}_2^2,\ \norm{T_M K}_2^2
+ \le\Tr(T_M\ee^{-2u h_*}).
+\end{equation}
+The same bounds hold for $K_0$. Indeed, sum the squared dominated
+matrix entries and use the semigroup identity; finite number
+projections and monotone convergence justify the infinite sums. This
+holds independently of the number and locations of occupation changes.
+
+For $0<u\le\beta$, set $r=\ee^{-2\omega u}$ and
+$z=\ee^{2(1-\delta)\omega u}$, so $rz<1$. The displaced-oscillator
+identity derived in Appendix~\ref{sec:local-modulus-proof} gives
+\[
+ \Tr(z^n\ee^{-2u h_*})=
+ \frac{\ee^{2u g^2/\omega}}{1-rz}
+ \exp\!\left[\alpha^2\frac{(z-1)(1-r)}{1-rz}\right].
+\]
+Markov's inequality for the positive diagonal supplies $z^{-M}$.
+Using $1-\ee^{-x}\ge x\ee^{-x}$ and $\ee^x-1\le x\ee^x$ yields
+\[
+ \frac1{1-rz}\le\frac{\ee^{2b}}{2\delta\omega u},\qquad
+ \frac{(z-1)(1-r)}{1-rz}\le\frac{2b\ee^{4b}}{\delta},\qquad
+ \ee^{2u g^2/\omega}\le\ee^{2\gamma}.
+\]
+Together with \eqref{eq:exact-hs-first}, this proves, for both path
+types and either orientation,
+\begin{equation}\label{eq:exact-hs}
+ \norm{K T_M}_2,\ \norm{T_M K}_2
+ \le\sqrt{H/u}\,\ee^{-(1-\delta)\omega u M}.
+\end{equation}
+For $M=0$ it also bounds the unprojected path norm.
+
+Let $T=\mathbf1_{\{n=N,N+1\}}\le T_N$. The Duhamel identity in
+Appendix~\ref{sec:exp-modulus-proof} has $W_q=TW_qT$ and
+$\norm{W_q}\le |g|\sqrt{N+1}$. Applying the Schatten product inequality
+and \eqref{eq:exact-hs} to both arcs of lengths $u$ and $\beta-u$
+gives
+\[
+ \norm{K(\beta,u)W_{q(u)}K_0(u,0)}_1
+ \le \frac{|g|\sqrt{N+1}H}{\sqrt{u(\beta-u)}}
+       \ee^{-(1-\delta)bN}.
+\]
+The two projected arc lengths add to $\beta$ and the singularity is
+integrable, with $\int_0^\beta du/\sqrt{u(\beta-u)}=\pi$.
+Thus this is also a trace-norm integrable domination of the Duhamel
+integrand.
+
+For the discarded block, $K_0$ commutes with $Q$. Split the path into
+arcs of lengths $(1-\delta)\beta$ and $\delta\beta$; place $Q$ at the
+outer end of the first arc. Applying \eqref{eq:exact-hs} with $M=N$ to
+that arc and with $M=0$ to the other gives
+\[
+ \norm{QK_0(\beta,0)}_1\le
+ \frac{H}{\beta\sqrt{\delta(1-\delta)}}
+ \ee^{-(1-\delta)^2bN}.
+\]
+As $K_0-PK_0P=QK_0$, the two estimates combine. Here
+$(1-\delta)^2-(1-\varepsilon)=\varepsilon/2+\varepsilon^2/16$ and
+$1-\delta\ge(1-\delta)^2$. With $h=\varepsilon b/2$,
+$\sqrt{N+1}\ee^{-hN}\le(N+1)\ee^{-hN}\le1+1/h$ by
+$\ee^{hN}\ge1+hN$. Consequently
+\begin{equation}\label{eq:exact-path-difference}
+ \norm{K(\beta,0)-PK_0(\beta,0)P}_1
+ \le E\ee^{-(1-\varepsilon)bN}.
+\end{equation}
+No actual path has been commuted with oscillator number, and the
+compressed heat kernel has not been identified with a compression of
+the full heat kernel.
+
+The unweighted path norms are bounded by $F$ and both one-site
+partition functions are at least $4$, as proved in
+Appendix~\ref{sec:exp-modulus-proof}. Applying
+\eqref{eq:exact-path-difference} to each of the four fixed-electron
+onsite sectors bounds their partition-function difference by
+$4E\ee^{-(1-\varepsilon)bN}$. Hence the normalized path difference is
+at most $(A/4)\ee^{-(1-\varepsilon)bN}$. Repeating the tensor
+replacement and source-seam argument there with
+$\delta_N=A\ee^{-(1-\varepsilon)bN}$, and using its edge-word shuffles,
+surjection sums, rooted KP estimate and interpolation, gives the
+stated $K_\varepsilon$. The large-interpolation-parameter case follows
+from the same $2\norm O$ positivity bound. In particular, the KP
+smallness condition depends on $C_0$ and $t_9$, not on $E$, $A$,
+$\varepsilon$, or $N$; the positivity alternative handles arbitrarily
+large activity-difference constants. Thus one may choose
+$\varepsilon$ separately for each $N$ without shrinking the window.
+The source is a single bounded even operator on its whole support,
+not a product assumption. Fixed-$N$ passage to paired limits
+preserves the bound; the empty-support difference is zero.
+
+Choose $x\in S$. The norm-one even observable $I-Q_{x,N}$ has cutoff
+expectation one and full expectation $1-\langle Q_{x,N}\rangle$.
+Lemma~\ref{thm:two-sided} therefore gives the uniform lower bound
+\[
+ D_N(S)\ge\frac{\ee^{-b-2/15}}{1+\ee^\gamma}\ee^{-bN}.
+\]
+The upper bound gives $\liminf[-\log D_N(S)]/N\ge(1-\varepsilon)b$
+for every $\varepsilon>0$; the lower bound gives the corresponding
+limsup at most $b$. Thus the limit is $b$. The bounds are uniform in
+volume, site and allowed hopping, so the same argument applies to the
+stated volume supremum and paired limits.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:endpoint}]
+For any fixed real $t$, Theorem~\ref{thm:all-hopping} gives
+\[
+ \frac{D_N(S)}{(N+1)^m\ee^{-bN}}\ge
+ L_{\rm all}(t)(N+1)^{-m-1/8}\ee^{h\sqrt N}\longrightarrow\infty,
+\]
+since $h>0$. This applies to each finite volume and paired local
+limit. Its witness is supported on one site of $S$, so the same
+argument applies to the onsite supremum.
+\end{proof}

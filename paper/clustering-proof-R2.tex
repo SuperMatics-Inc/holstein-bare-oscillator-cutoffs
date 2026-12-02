@@ -1,0 +1,358 @@
+\section{Proofs for weakly biased products}\label{sec:bias-proofs}
+\begin{proof}[Proof of Theorem~\ref{thm:biased}]
+If a factor is zero the conclusion is immediate. Otherwise
+$\norm B=\prod_x\norm{A_x}$ by tensor-product norm factorization for even
+operators at distinct sites. Put $a=1/64$, $\xi=2\beta|t|$,
+$\delta=\ee^{\xi}-1$, and $\delta_2=\ee^{2\xi}-1\ge2\delta$.
+
+\paragraph{Words and counting.}
+In either ensemble, divide the hopping expansion by the product of the
+onsite partition functions. A dimensionless hopping letter on an edge has
+norm at most $\xi$: each spin term has norm $\beta|t|$, and the cutoff
+commutes with the hopping. A full or cutoff normalized heat gap on a site
+set $V$ is a power $\rho_V^s$ or $\sigma_{V,N}^s$ of the corresponding
+product density. Its Schatten $1/s$ norm is one for $s>0$, so H\"older, with
+the gap fractions summing to one, bounds a normalized word by the product of
+its letter norms. The same bound on the trace norm before taking the trace
+justifies summability of the bounded-perturbation Dyson expansion in finite
+volume. In the cutoff words the positive gaps already supply the retaining
+projections, so the same bounded letters may be used with zero-extended
+cutoff heat factors. Zero gaps have measure zero.
+
+Insert one source by differentiating $\Tr\exp(-\beta H+zB)$ at $z=0$ (using
+the compressed operators at the cutoff). Cyclicity in the Duhamel derivative
+identifies its normalized value, after dividing by the interacting
+partition function, with the Gibbs expectation of $B$. Each hopping word
+splits into components of its occupied edge set, with all components meeting
+$S$ collected into one marked root $F$, possibly empty. The root occupies
+$S\cup V(F)$, where $V(F)$ is the set of endpoints of its edges. The other
+components are ordinary polymers, each a nonempty connected edge set.
+Evenness gives factorization over disjoint supports. The interleavings of
+separately ordered time lists partition the product of their simplices, so
+summing the words gives the hard-core gas with intersection of site
+supports as incompatibility. Writing $\operatorname{surj}(j,n)$ for the
+number of onto assignments of $j$ ordered letters to $n$ distinct edges,
+\begin{equation}\label{eq:bias-surjections}
+ \sum_{j\ge0}\operatorname{surj}(j,n)\frac{\xi^j}{j!}=\delta^n.
+\end{equation}
+Indeed each edge has positive multiplicity and contributes one factor
+$\sum_{l\ge1}\xi^l/l!$. For a source word the $j+1$ positions of the marked
+letter have total simplex volume $(j+1)/(j+1)!=1/j!$. In particular the
+ordinary $n$-edge activity is at most $\delta^n$ in modulus.
+
+For a given $S$ and $n$, explore from the sites of $S$ in a fixed
+breadth-first order, testing each candidate edge only at its first
+encounter and enqueuing any new endpoint of a selected edge. There are at
+most $\Delta(k+2n)$ decisions and exactly $n$ affirmative decisions. Padding
+with zeros to this length is still injective, since the queue and the
+selected edges are recovered from the decisions up to the deterministic
+termination of the exploration. With $u=1/(4\Delta)$, the number of
+admissible roots is at most
+\begin{equation}\label{eq:bias-root-count}
+ \binom{\Delta(k+2n)}n\le
+ (1+u)^{\Delta k}\left(\frac{(1+u)^{2\Delta}}{u}\right)^n,
+\end{equation}
+by the binomial theorem. For ordinary polymers containing a specified site,
+the same exploration from one vertex gives at most
+$2^{\Delta(1+2n)}\le G^n$ choices for $n\ge1$.
+
+\paragraph{Damping under comparison.}
+Write $h=|S\setminus V(F)|$ for the untouched source sites, so that
+$h\ge\max(k-2n,0)$ when $n=|F|$. At each untouched site the heat factors and
+the single $A_x$ give its onsite mean by cyclicity. Applying H\"older on the
+remaining sites, then \eqref{eq:bias-surjections}, shows that at each
+physical endpoint the root activity $r(F)$ satisfies
+\begin{equation}\label{eq:bias-root-endpoint}
+ |r(F)|\le \norm B\,a^h\delta^n.
+\end{equation}
+This treats the product as one source, even if its support is disconnected.
+
+For $0<v_N<1$, abbreviate $L=L_N$, $\ell=\ell_N$ and $\eta=\eta_{N,k}$.
+The onsite trace comparison gives $\norm{\rho_x-\sigma_{x,N}}_1\le v_N$.
+For $0<s<1$ the fractional-power inequality and telescoping over the sites
+of $V$ give
+\[
+ \norm{\rho_V^s-\sigma_{V,N}^s}_{1/s}\le |V|v_N^s,
+\]
+since every unchanged tensor factor has norm one in this Schatten class.
+In a word with $j$ hoppings and one integrated source, telescoping the
+$j+2$ gaps and applying H\"older thus contributes at most $|V|$ times the
+simplex average of $\sum_i v_N^{s_i}$, relative to the letter norms.
+A gap has density $(j+1)(1-s)^j$ on $[0,1]$, giving
+\[
+ \mathbb E\sum_i v_N^{s_i}
+ \le (j+2)(j+1)\int_0^1\ee^{-Ls}\,ds
+ \le \frac{(j+1)(j+2)}{L}\le\frac{4\cdot2^j}{L}.
+\]
+For ordinary words with $j\ge1$ the density is $j(1-s)^{j-1}$ and the
+numerator is $j(j+1)$, so the same bound holds.
+
+For $n\le\ell$ split a marked word into the touched-site trace and the $h$
+untouched means before taking its difference. The normalized touched-site
+trace difference, integrated and divided by the corresponding simplex
+volume, costs at most $[4(k+2\ell+2)/L]2^j$ times the touched letter norms;
+the touched site set has at most $k+2\ell+2$ sites. The product of the
+unchanged means contributes $a^h$ times their factor norms. In the other
+term, telescope the product of the means. Each changed mean is at most
+$v_N\norm{A_x}$ in modulus, so the cost is at most $h v_Na^{h-1}$ times
+those factor norms (zero for $h=0$), while the unchanged touched trace is
+bounded by its letter norms. Since $v_N=\ee^{-L}\le1/L$ and $h\le k$,
+\[
+ \frac{4(k+2\ell+2)}{L}2^j a^h + h v_Na^{h-1}
+ \le 64\,\frac{4(k+2\ell+2)}{L}2^j a^h.
+\]
+In fact $4(k+2\ell+2)+64h\le64\cdot4(k+2\ell+2)$. The factor $2^j$ in the
+word sum replaces $\xi$ by $2\xi$ in \eqref{eq:bias-surjections}. For
+$n>\ell$, \eqref{eq:bias-root-endpoint} at the two endpoints bounds the
+activity difference by $\norm B a^h 2\delta^n\le
+\norm B a^h 2^{1-\ell}\delta_2^n$. Denote cutoff activities by the subscript
+$N$ and ordinary activities by $z_\gamma$. The resulting bounds, also
+covering the empty root, are
+\begin{equation}\label{eq:bias-root-difference}
+ |r_N(F)-r(F)|\le64\eta\norm B\,a^h\delta_2^n,
+ \qquad |z_{\gamma,N}-z_\gamma|\le\eta\delta_2^{|\gamma|}.
+\end{equation}
+Here $r_N(F)$ denotes a root activity, distinct from the scalar rate $r_N$
+in the theorem. For the ordinary inequality there are no means to change;
+use the ordinary gap estimate for $n\le\ell$ and the two ordinary endpoint
+bounds for $n>\ell$.
+
+\paragraph{Analytic disk and rooted majorant.}
+For $|t|\le t_3$, $\delta_2\le1/(144G)$, by
+$4\beta|t|\le1/(144G+1)$ and $\ee^s-1\le s/(1-s)$ for $0\le s<1$. Since
+$\ee^2<9$, $G\ee^2\delta_2\le1/16$. Thus ordinary activities of modulus at
+most $\delta_2^n$ obey the Koteck\'y-Preiss (KP) criterion of
+Appendix~\ref{sec:kp-appendix} with polymer size $|V(\gamma)|$: the one-site
+sum of activity magnitudes times $\exp(|V(\gamma)|)$ is at most
+$\sum_{n\ge1}(G\ee^2\delta_2)^n\le1/15$. For a fixed marked root with at most
+$k+2n$ sites, the incompatible sum over ordinary polymers is at most
+$(k+2n)/15$. The rooted bound of the appendix therefore bounds the
+absolute sum with that marked root by $\exp[(k+2n)/15]$ times its activity
+magnitude.
+
+On the branch $\eta\le1/512$, interpolate all activities affinely,
+with full and cutoff coefficients at $w=0,1$. On the disk
+$|w|\le R=1/(256\eta)$ each ordinary activity, with $n\ge1$, is bounded
+by $(1/2+1/256)\delta_2^n$. By \eqref{eq:bias-root-endpoint} and
+\eqref{eq:bias-root-difference}, each marked activity is at most
+$(1+64/256)\norm B\,a^h\delta_2^n\le2\norm B\,a^h\delta_2^n$,
+including $n=0$. The one-root cluster series defines an analytic function
+$f(w)$ with $f(0)=\langle B\rangle$, $f(1)=\langle B\rangle_N$; the
+endpoints follow by taking the coefficient of the source in the log gas.
+No interpolating Gibbs density is required. The same activity majorants
+apply independently at the two physical endpoints for all $N$.
+
+Combining \eqref{eq:bias-root-count} with the attachment estimate and
+$(1+u)^{\Delta k}\le\exp(k/4)$ gives
+\begin{equation}\label{eq:bias-majorant}
+ |f(w)|\le 2\norm B\,\ee^{E_0 k}
+       \sum_{n\ge0}Q^n a^{\max(k-2n,0)},\qquad
+ E_0=\frac{19}{60},\quad
+ Q=\frac{\ee^{2/15}(1+u)^{2\Delta}\delta_2}{u}.
+\end{equation}
+Here $E_0=1/15+1/4$. Using $\ee^{2/15}\le15/13$,
+$(1+u)^{2\Delta}\le\ee^{1/2}\le2$, and $1/u=4\Delta$ gives
+\[
+ Q\le \frac{5\Delta}{78G}\le\frac{5}{78\cdot4096}<\frac1{256}.
+\]
+The second inequality holds because $\Delta/G$ equals $1/4096$ at
+$\Delta=4$ and decreases, with successive ratio $(\Delta+1)/(8\Delta)$.
+For $n<k/4$, the damping in \eqref{eq:bias-majorant} is at most $8^{-k}$.
+For $n\ge k/4$, the geometric tail is at most $4^{-k}/(1-Q)$ since
+$Q^{\lceil k/4\rceil}\le4^{-k}$. Hence the series is bounded by
+$(8^{-k}+4^{-k})/(1-Q)$. With $\ee^{E_0}\le60/41$ and
+$1/(1-Q)\le16/15$, we obtain
+\begin{equation}\label{eq:bias-small-root}
+ |f(w)|\le \frac{64}{15}\norm B\left(\frac{15}{41}\right)^k.
+\end{equation}
+This also bounds each physical expectation separately, using the endpoint
+majorants in place of the interpolation disk.
+
+\paragraph{Cutoff rate.}
+For $0<v_N<1$, let $b_N=4(2\ell+3)/L+2^{1-\ell}$, the uncapped expression
+for the rate. Then $b_N\le\eta\le k b_N$. On the disk branch $R\ge2$ and
+$r_N=b_N$, so Cauchy's derivative estimate along $[0,1]$, at distance at
+least $R-1$ from the boundary, gives
+\[
+ \abs{f(1)-f(0)}\le512\eta\,\frac{64}{15}\norm B
+       \left(\frac{15}{41}\right)^k
+ \le \frac{32768}{15}\norm B\,r_N.
+\]
+Here $(R-1)^{-1}\le2/R$ and $k(15/41)^k\le k/2^k\le1$.
+If $v_N\ge1$ or $0<v_N<1$ with $\eta>1/512$, one has $512 k r_N\ge1$:
+this follows either from $r_N=1$ or from $k b_N\ge\eta$ and $r_N=b_N$.
+The two endpoint bounds \eqref{eq:bias-small-root} then give
+\[
+ \abs{\langle B\rangle_N-\langle B\rangle}
+ \le \frac{128}{15}\norm B\left(\frac{15}{41}\right)^k
+ \le \frac{65536}{15}\norm B\,r_N.
+\]
+If $v_N=0$, the onsite densities and hence all normalized words coincide.
+The limit assertion follows from $r_N\to0$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:clustering}]
+If a factor vanishes the claim is immediate. Otherwise normalize both
+product norms to one; tensor-product norm factorization gives the product
+of the onsite norms in each case. Use the same $a$, $\xi$, $\delta$ and $u$
+as in the preceding proof.
+
+\paragraph{Two sources at a fixed time.}
+Expand the normalized trace
+\[
+ Z(z_1,z_2)=Z_{\rm os}^{-1}\Tr\!\left[
+     \ee^{-\beta H_*}(1+z_1 B_1)(1+z_2 B_2)\right],
+\]
+where $H_*$ and $Z_{\rm os}$ are the Hamiltonian and the zero-hopping
+partition function of the chosen ensemble, and observables in the cutoff
+trace are compressed. The two source insertions are fixed at the same
+imaginary-time boundary, not integrated as perturbations of $H_*$. The
+operators are even on disjoint supports and commute; their compressions
+multiply to the compression of $B_1 B_2$. Since $Z(0,0)>0$,
+extraction of the $z_1z_2$ coefficient of $\log Z$ gives exactly
+$\langle B_1B_2\rangle_* - \langle B_1\rangle_*\langle B_2\rangle_*$,
+by expanding the logarithm of $Z/Z(0,0)$. This is valid for complex
+sources and non-self-adjoint factors.
+
+For any word insert a source vertex for each label present, adjacent to
+all sites of its support. Decompose the augmented graph into connected
+components. Components without source vertices are the ordinary polymers;
+a marked polymer has label set $J=\{1\}$, $\{2\}$ or $\{1,2\}$. Its site
+support consists of all source sites of its labels and all endpoints of
+its occupied hopping edges. The components have disjoint site supports.
+Factorization of even words gives the product of their local traces, and
+summing time shuffles gives the product of their hopping-time integrals.
+The boundary source letters do not participate in those shuffles. A polymer
+with label set $J$ has activity equal to a coefficient independent of the
+sources times $z_J=\prod_{i\in J}z_i$. Two polymers sharing a label are
+incompatible, since both contain that label's nonempty support. Conversely,
+a collection of pairwise compatible polymers and a shuffle of their
+underlying words reconstruct the occupied components of a word. This
+identifies $Z$ with the hard-core gas through bidegree $(1,1)$, which is
+all that is needed for the coefficient of its logarithm.
+
+A marked polymer with $n$ occupied edges and $k=|\bigcup_{i\in J}S_i|$
+source sites has at least $\max(k-2n,0)$ untouched source sites. Each gives
+an onsite mean, and the remaining normalized trace satisfies the same
+H\"older bound as before. With both sources fixed at the boundary the
+hopping simplex of order $j$ has volume $1/j!$, so
+\eqref{eq:bias-surjections} bounds the marked activity by
+$|z_J|a^{\max(k-2n,0)}\delta^n$. The ordinary bound is $\delta^n$.
+
+\paragraph{Weighted KP estimate.}
+For every polymer $\gamma$, multiply its activity by $2^{n(\gamma)}$ where
+$n(\gamma)$ is its number of occupied hopping edges, and use the KP size
+$A(\gamma)=|V(\gamma)|$, now including all source sites of a marked
+polymer. Each occupied component of the hopping edges of a marked polymer
+meets its total source support. The exploration bound
+\eqref{eq:bias-root-count} therefore applies. Allow the overcount $3^n$ for
+assigning edges to either single-label component or their joint component;
+for a given marked polymer this is unnecessary but only increases the
+bound. With $A(\gamma)\le k+2n$, the sum of weighted marked magnitudes,
+times $\exp(A(\gamma))$, over the whole torus for a fixed label set is at
+most
+\begin{equation}\label{eq:cluster-weighted-sum}
+ |z_J|\,\ee^k(1+u)^{\Delta k}
+     \sum_{n\ge0} Q_*^n a^{\max(k-2n,0)},\qquad
+ Q_*=\frac{6\ee^2(1+u)^{2\Delta}\delta}{u}.
+\end{equation}
+The factor $6$ is the distance weight $2$ times the overcount $3$.
+For $n=0$ only the single-label cases occur, but retaining that term also
+in the two-label upper bound is harmless.
+
+Put $z_*=4\beta t_6=1/(4096G+1)$. Because $\xi\le z_*/2$,
+\[
+ \delta\le\frac{z_*/2}{1-z_*/2}=\frac1{8192G+1}<\frac1{8192G}.
+\]
+The positive exponential series gives $\ee\le 5/2+(1/6)/(1-1/4)<11/4$,
+so $\ee^2<8$. Also $(1+u)^{2\Delta}\le\ee^{1/2}<2$. It follows that
+\[
+ Q_*<\frac{3\Delta}{64G}\le\frac{3}{64\cdot4096}<\frac1{4096}.
+\]
+Since $\ee^{1/4}\le4/3$, the prefactor in \eqref{eq:cluster-weighted-sum}
+without $|z_J|$ is at most $\ee^{5k/4}<(11/3)^k$. For $n<k/4$ the damping
+is at most $8^{-k}$, and for $n\ge k/4$ the tail of the geometric sum is
+at most $8^{-k}/(1-Q_*)$, using $Q_*^{\lceil k/4\rceil}\le8^{-k}$. The
+bound in \eqref{eq:cluster-weighted-sum} thus simplifies to
+\[
+ |z_J|\frac{2}{1-Q_*}\left(\frac{11}{24}\right)^k<3|z_J|
+ \quad\text{when } |z_J|>0,
+\]
+and it is zero when $z_J=0$.
+
+For the ordinary polymers the weighted one-site KP sum is at most $1/15$:
+using the ordinary count, it is bounded by
+$\sum_{n\ge1}(G\ee^2\,2\delta)^n$, with $G\ee^2\,2\delta<1/512$.
+On $|z_i|\le1/100$, the sum of weighted marked magnitudes times
+$\exp(A(\gamma))$ is at most
+\begin{equation}\label{eq:cluster-marked-sum}
+ 3\left(\frac1{100}+\frac1{100}+\frac1{10000}\right)=\frac{603}{10000}.
+\end{equation}
+This is a global sum, not a per-site estimate. At each site the sum for all
+weighted polymers is consequently at most $1/15+603/10000<1$. Summing
+this over any test polymer's support gives the criterion of
+Appendix~\ref{sec:kp-appendix} with size $A(\gamma)$ for the weighted gas.
+It also holds for the unweighted gas.
+
+Use the absolute log expansion of Appendix~\ref{sec:kp-appendix}. Counting
+each term once per marked occurrence can only increase the absolute sum.
+In the ordered-tuple log formula with factor $1/m!$, symmetry makes the
+sum over the $m$ distinguished positions equal to $m$ times the sum with
+a marked first entry. This gives the rooted factor $1/(m-1)!$.
+The remaining entries may repeat types, including the type of the root:
+the sum is over occurrences, not compatible sets. In the incompatibility
+graph of the tuple, distinct occurrences of the same type are adjacent
+by self-incompatibility. For a root of type $\gamma$, its weighted
+incompatible sum is at most $A(\gamma)$, so the appendix bounds its
+rooted sum by its weighted activity magnitude times $\exp(A(\gamma))$.
+Summing the resulting root bounds and using
+\eqref{eq:cluster-marked-sum} shows that the weighted absolute log sum
+containing marks is at most $603/10000$ throughout the source polydisc.
+
+\paragraph{Coefficient and distance.}
+The cluster terms are monomials in the sources. The $z_1z_2$ terms contain
+either a joint marked polymer or two single-label marked polymers.
+Termwise Cauchy extraction on $|z_i|=1/100$ bounds the sum of absolute
+weighted coefficients by $100^2(603/10000)=603$. Equivalently, each such
+coefficient is its term's value in modulus on these circles divided by
+$(1/100)^2$, while the absolute bound also includes other marked terms.
+
+In each contributing cluster, the union of the augmented polymers is
+connected: each augmented polymer is connected and every incompatibility
+is an overlap at a site. A simple path in that union between the two
+source vertices uses no source vertex in its interior, since these are
+the only two labels and each occurs just once in this coefficient.
+After removing the first and last source links, this gives a hopping path
+between $S_1$ and $S_2$. This argument covers both a joint marked polymer
+and two separate marked polymers in one connected cluster. Thus the
+cluster's total hopping edge count, including multiplicities across
+polymers, is at least $D$. Undoing the weight multiplies each coefficient
+by $2^{-\sum_\gamma n(\gamma)}\le2^{-D}$. The unweighted absolute sum is
+therefore at most $603\cdot2^{-D}$. Restoring the product norms and using
+$603\le10000$ gives the stated bound.
+
+Fix the model parameters, the ensemble (full or cutoff), and $N$ in the
+cutoff case. Embed the fixed finite lattice supports into the tori, carrying
+the same actual local factors $A_x$ to each torus. For each fixed $M_0$,
+the contribution to the connected coefficient from clusters of total
+hopping edge count at most $M_0$ stabilizes as all torus periods grow:
+all sites in such a contributing cluster lie within hopping distance
+$M_0$ of the source union by connectivity. This finite neighborhood
+eventually agrees with the corresponding lattice neighborhood, and the
+activities there are given by the same local words. There are at most
+$M_0$ ordinary polymer occurrences and at most two marked ones, so this
+truncated coefficient is a finite sum. The absolute unweighted tail is
+at most $603\cdot2^{-M_0}$ by the weighted estimate, uniformly in volume.
+Together these facts give convergence of the connected correlation. The
+one-source coefficients of $\log Z$ have the same argument independently,
+with one Cauchy factor $100$ in place of $100^2$, and the expectation of
+$B_1B_2$ converges as the connected correlation plus the product of the
+one-source expectations.
+
+The fixed-support distance is eventually equal to the infinite-lattice
+distance. Thus the finite-torus estimate passes to this limit and to any
+existing limit for fixed supports under the uniform hypotheses, with
+uniform bounds on the product norms if the operators vary. No
+stabilization or convergence is inferred from the estimate for arbitrary
+sequences with varying cutoffs and cutoff-dependent factors. No comparison
+of full and cutoff onsite means is used here.
+\end{proof}

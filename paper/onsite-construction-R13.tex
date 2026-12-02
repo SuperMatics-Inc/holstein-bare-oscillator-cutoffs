@@ -1,0 +1,187 @@
+\medskip\noindent\textbf{Setting and notation.}
+Throughout $\omega>0$, $g\in\mathbb R\setminus\{0\}$, $\ell^2=\ell^2(\{0,1,2,\dots\})$ with basis $(|j\rangle)_{j\ge0}$,
+$\mathfrak a|j\rangle=\sqrt j\,|j-1\rangle$, $\mathfrak n=\mathfrak a^*\mathfrak a$ on
+$D(\mathfrak n)=\{\psi:\sum_jj^2|\psi_j|^2<\infty\}$, $\mathcal F$ the finite vectors, $P_M=\mathbf 1_{\{\mathfrak n\le M\}}$,
+$Q_M=1-P_M$, $\mathbf 1_J$ the projection onto $\overline{\operatorname{span}}\{|j\rangle:j\in J\}$, and
+$X_{ij}=\langle i|X|j\rangle$ for bounded $X$. For real $\kappa$ and an integer $N\ge0$ put on $D(\mathfrak n)$
+\[
+ h_\kappa=\omega\mathfrak n+\kappa(\mathfrak a+\mathfrak a^*),\qquad
+ \mathfrak c_N=\sqrt{N+1}\,(|N\rangle\langle N+1|+|N+1\rangle\langle N|),\qquad
+ h_\kappa^{(N)}=h_\kappa-\kappa\mathfrak c_N ,
+\]
+so $h^{(N)}_\kappa$ is $h_\kappa$ with the link between the number states $N$ and $N+1$ removed. Write
+$h_*=h_{-|g|}=\omega\mathfrak n-|g|(\mathfrak a+\mathfrak a^*)$ and $c(\tau)=\ee^{2\tau g^2/\omega}/(1-\ee^{-\tau\omega/2})$.
+A \emph{segment} is $\ee^{-\tau h_\kappa}$ or $\ee^{-\tau h^{(N)}_\kappa}$ ($\tau\ge0$, $|\kappa|\le|g|$, $N\ge0$), of heat
+time $\tau$, or a diagonal contraction $\Theta=\sum_j\theta_j|j\rangle\langle j|$, $|\theta_j|\le1$ (for example $1$,
+$P_M$, $Q_M$, $\mathbf 1_J$), of heat time $0$. A \emph{word} is a product $L=L_p\cdots L_1$ of segments with
+independent parameters (full, cut and projected segments may be mixed, with independent cutoffs); its heat time $T$
+is the sum of those of its factors. Since $\ee^{-\tau h}$ is self-adjoint, $L^*$ is a word of heat time $T$. For a
+piecewise constant charge path $q_k\in\{-1,0,1\}$, $\kappa_k=gq_k$, the ordered products $K(v,u)$ (generators
+$h_{\kappa_k}$) and $K_0(v,u)$ (generators $h^{(N)}_{\kappa_k}$) are words of heat time $v-u$, and so are $PK_0P$,
+$QK_0$, $K_0Q$ ($P=P_N$, $Q=Q_N$) and all their adjoints.
+
+\begin{lemma}[Onsite construction and entrywise domination]\label{lem:onsite-construction}
+Let $|\kappa|\le|g|$, $N\ge0$ an integer, and $H\in\{h_\kappa,h_\kappa^{(N)}\}$.
+\begin{enumerate}
+\item[(i)] $H$ is self-adjoint on $D(\mathfrak n)$ with core $\mathcal F$, and for $\psi\in D(\mathfrak n)$
+$\langle\psi,H\psi\rangle\ge-\frac{g^2}\omega\|\psi\|^2$ and
+$\langle\psi,H\psi\rangle\ge\frac\omega2\langle\psi,\mathfrak n\psi\rangle-\frac{2g^2}\omega\|\psi\|^2$. Moreover
+$h^{(N)}_\kappa=P_Nh_\kappa P_N+Q_Nh_\kappa Q_N$; so $P_N$ commutes with $\ee^{-\tau h^{(N)}_\kappa}$, and
+$\ee^{-\tau h^{(N)}_\kappa}P_N$ is the matrix exponential of $P_Nh_\kappa P_N$ on $P_N\ell^2$.
+\item[(ii)] $H$ has compact resolvent, with eigenvalues $\lambda_j(H)\ge\omega j/2-2g^2/\omega$;
+$\lambda_j(P_Nh_\kappa P_N)\ge\lambda_j(h_\kappa)$ for $j\le N$; $\|\ee^{-\tau H}\|\le\ee^{\tau g^2/\omega}$; and for
+$\tau>0$, $\operatorname{Tr}\ee^{-\tau H}\le c(\tau)$ and $\operatorname{Tr}\ee^{-\tau P_Nh_\kappa P_N}\le c(\tau)$.
+\item[(iii)] (Truncations.) $H_M=P_MHP_M+\omega\mathfrak nQ_M$ is
+self-adjoint and bounded below by $-g^2/\omega$. For every $\tau\ge0$,
+\[
+ \ee^{-\tau H_M}=\ee^{-\tau P_MHP_M}\oplus\ee^{-\tau\omega\mathfrak n}Q_M
+ \longrightarrow\ee^{-\tau H}\quad\text{strongly}.
+\]
+Thus $(\ee^{-\tau H})_{ij}$ is the limit of the entries
+$(\ee^{-\tau P_MHP_M})_{ij}$ of finite matrix exponentials.
+\item[(iv)] (Bounded perturbations.) Let $B\ge-c_B$ be self-adjoint, $V$ bounded self-adjoint, $A=B+V$,
+$D(A)=D(B)$. Then:
+\begin{enumerate}
+\item[(a)] $A$ is self-adjoint and $A\ge-c_B-\|V\|$. For $\tau\ge0$,
+the following strong integrals satisfy
+\[
+ \ee^{-\tau A}-\ee^{-\tau B}
+ =-\int_0^\tau\ee^{-(\tau-s)A}V\ee^{-sB}ds
+ =-\int_0^\tau\ee^{-(\tau-s)B}V\ee^{-sA}ds.
+\]
+Write $\Sigma_m(\tau)=\{(\tau_1,\dots,\tau_m):\tau_i\ge0,\
+\sum_{i=1}^m\tau_i\le\tau\}$ and $\tau_0=\tau-\sum_{i=1}^m\tau_i$. Put
+\[
+ T_m(\tau;B,V)=\int_{\Sigma_m(\tau)}
+ \ee^{-\tau_mB}V\ee^{-\tau_{m-1}B}V\cdots V\ee^{-\tau_0B}
+ d\tau_1\cdots d\tau_m.
+\]
+Then $\|T_m\|\le\ee^{c_B\tau}(\tau\|V\|)^m/m!$ and
+$\ee^{-\tau A}=\sum_{m\ge0}(-1)^mT_m(\tau;B,V)$ in norm.
+\item[(b)] If $B$ has compact resolvent so has $A$, $|\lambda_j(A)-\lambda_j(B)|\le\|V\|$, and for $\beta>0$
+$\ee^{-\beta\|V\|}\operatorname{Tr}\ee^{-\beta B}\le\operatorname{Tr}\ee^{-\beta A}\le
+\ee^{\beta\|V\|}\operatorname{Tr}\ee^{-\beta B}$.
+\item[(c)] (Link cutting.) With $|\kappa_k|\le|g|$ set
+$A_k=\ee^{-\tau_kh_{\kappa_k}}$ and $B_k=\ee^{-\tau_kh^{(N)}_{\kappa_k}}$.
+Then
+\[
+ A_p\cdots A_1-B_p\cdots B_1
+ =-\sum_k A_p\cdots A_{k+1}
+ \Bigl[\int_0^{\tau_k}\ee^{-(\tau_k-s)h_{\kappa_k}}
+ \kappa_k\mathfrak c_N\ee^{-sh^{(N)}_{\kappa_k}}ds\Bigr]
+ B_{k-1}\cdots B_1.
+\]
+Apart from $\kappa_k\mathfrak c_N$, whose norm is
+$|\kappa_k|\sqrt{N+1}$, every factor in the integrand is a segment.
+\end{enumerate}
+\item[(v)] (Entrywise domination.) $(\ee^{-Th_*})_{ij}=(\ee^{-Th_*})_{ji}\ge0$, and every word $L$ of heat time $T$
+satisfies $|L_{ij}|\le(\ee^{-Th_*})_{ij}$ and $|(L^*)_{ij}|\le(\ee^{-Th_*})_{ij}$ for all $i,j$. Hence
+$\|L|m\rangle\|^2,\|L^*|m\rangle\|^2\le(\ee^{-2Th_*})_{mm}$ and, for every $J$,
+$\|L\mathbf 1_J\|_2^2,\|\mathbf 1_JL\|_2^2\le\sum_{m\in J}(\ee^{-2Th_*})_{mm}\le\operatorname{Tr}\ee^{-2Th_*}\le c(2T)$
+($T>0$). In particular $K$, $K_0$, $PK_0P$, $QK_0$, $K_0Q$ and their adjoints are entrywise dominated by
+$\ee^{-(v-u)h_*}$; this is \eqref{eq:exp-domination}.
+\item[(vi)] (Many oscillators.) Let $\Gamma$ be finite, $\mathcal K$ finite dimensional, $(q_x)_{x\in\Gamma}$ commuting
+self-adjoint operators on $\mathcal K$ with spectrum in $\{-1,0,1\}$, $\mathcal V$ self-adjoint on $\mathcal K$,
+$\mathcal H=\mathcal K\otimes\bigotimes_x\ell^2_x$, $h_x=\omega\mathfrak n_x+gq_x(\mathfrak a_x+\mathfrak a_x^*)$,
+$H=\sum_xh_x+\mathcal V$ on finite vectors. For $U\subset\Gamma$, integers $N_x$ ($x\in U$), $\Pi_U=\prod_{x\in U}P^{(x)}_{N_x}$,
+$\mathcal H_U=\Pi_U\mathcal H$, $\mathcal F_U$ its finite vectors, $h^{[U]}_x=P_{N_x}h_xP_{N_x}$ ($x\in U$),
+$h^{[U]}_x=h_x$ ($x\notin U$), let $B_U$ be the closure of $\sum_xh^{[U]}_x$ on $\mathcal F_U$, and $H_U=B_U+\mathcal V$.
+\begin{enumerate}
+\item[(a)] $B_U$, $H_U$ are self-adjoint, bounded below, with common domain and core $\mathcal F_U$; $H_U=\Pi_UH\Pi_U$
+on $\mathcal F_U$; $H_\emptyset$ is the closure of $H$.
+\item[(b)] $B_U$, $H_U$ have compact resolvent, $\operatorname{Tr}\ee^{-\beta B_U}\le\dim\mathcal K\,c(\beta)^{|\Gamma|}$, and
+$\ee^{-\beta\|\mathcal V\|}\operatorname{Tr}\ee^{-\beta B_U}\le\operatorname{Tr}\ee^{-\beta H_U}\le
+\ee^{\beta\|\mathcal V\|}\operatorname{Tr}\ee^{-\beta B_U}$.
+\item[(c)] (Decoupling.) Let $x\in\Gamma$, $\Gamma'=\Gamma\setminus\{x\}$, $U'=U\setminus\{x\}$, $\mathcal K=\mathcal K^\circ\otimes\mathcal K'$,
+$q_x=q^\circ\otimes1$, $q_y=1\otimes q'_y$ ($y\in\Gamma'$), $\mathcal V=\mathcal V_x+1\otimes\mathcal V'$ with $\mathcal V_x$
+self-adjoint on $\mathcal K$. Let $\tilde h_x$ be the operator $B_{U\cap\{x\}}$ for the single site $x$ with data
+$(\mathcal K^\circ,q^\circ,\mathcal V=0,N_x)$ and $H'_{U'}$ the operator $H_{U'}$ for $(\Gamma',\mathcal K',q',\mathcal V',N)$. Then
+$H_U-\mathcal V_x=\tilde h_x\otimes1+1\otimes H'_{U'}$ and for $\beta>0$
+$\operatorname{Tr}\ee^{-\beta H_U}\ge\ee^{-\beta\|\mathcal V_x\|}\operatorname{Tr}\ee^{-\beta\tilde h_x}\operatorname{Tr}\ee^{-\beta H'_{U'}}$,
+all traces finite.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i), (ii).} From $\sum_j(j+1)|\psi_j|^2\le\varepsilon^2\|\mathfrak n\psi\|^2+(1+\frac1{4\varepsilon^2})\|\psi\|^2$ and
+$\|(\mathfrak a+\mathfrak a^*)\psi\|\le2(\sum_j(j+1)|\psi_j|^2)^{1/2}$, the symmetric operator $\kappa(\mathfrak a+\mathfrak a^*)$ is
+$\mathfrak n$-bounded with relative bound $0$, and $\kappa\mathfrak c_N$ is bounded. By Kato-Rellich, $H$ is self-adjoint on
+$D(\mathfrak n)$ and every core of $\mathfrak n$ is a core of $H$; $\mathcal F$ is one ($P_M\psi\to\psi$, $\mathfrak nP_M\psi\to\mathfrak n\psi$).
+For $\psi\in D(\mathfrak n)$, $\langle\psi,h_\kappa\psi\rangle=\omega\|\mathfrak a\psi\|^2+2\kappa\operatorname{Re}\langle\mathfrak a\psi,\psi\rangle
+=\omega\|(\mathfrak a+\kappa/\omega)\psi\|^2-\frac{\kappa^2}\omega\|\psi\|^2\ge-\frac{g^2}\omega\|\psi\|^2$, and
+$2|\kappa||\langle\mathfrak a\psi,\psi\rangle|\le\frac\omega2\|\mathfrak a\psi\|^2+\frac{2\kappa^2}\omega\|\psi\|^2$ gives the second
+bound for $h_\kappa$. The only matrix elements of $\mathfrak a+\mathfrak a^*$ between $\{0,\dots,N\}$ and $\{N+1,\dots\}$ are
+$(N,N+1)$, $(N+1,N)$, equal to $\sqrt{N+1}$; so $\mathfrak a+\mathfrak a^*=P_N(\mathfrak a+\mathfrak a^*)P_N+Q_N(\mathfrak a+\mathfrak a^*)Q_N+\mathfrak c_N$.
+As $\mathfrak n$ commutes with $P_N,Q_N$ this is the splitting of $h^{(N)}_\kappa$, whence
+$\langle\psi,h^{(N)}_\kappa\psi\rangle=\langle P_N\psi,h_\kappa P_N\psi\rangle+\langle Q_N\psi,h_\kappa Q_N\psi\rangle$; adding the
+two form bounds for $P_N\psi$, $Q_N\psi$ gives them for $h^{(N)}_\kappa$. $P_N$ preserves $D(\mathfrak n)$ and commutes with
+$h^{(N)}_\kappa$, hence with its resolvent and its functions; on $P_N\ell^2$, $h^{(N)}_\kappa=P_Nh_\kappa P_N$. This is (i). For
+(ii) let $\mu_j(H)$ be the min-max values over $(j+1)$-dimensional subspaces of $D(\mathfrak n)$. Each such subspace contains a unit
+$\psi\perp|0\rangle,\dots,|j-1\rangle$, with $\langle\psi,\mathfrak n\psi\rangle\ge j$, so (i) gives
+$\mu_j(H)\ge\omega j/2-2g^2/\omega\to\infty$; by the min-max principle $H$ has compact resolvent and $\lambda_j=\mu_j$. The
+eigenvalues of $P_Nh_\kappa P_N$ are min-max values over a subfamily of subspaces ($\subset\mathcal F$), so are $\ge\lambda_j(h_\kappa)$.
+Finally $\|\ee^{-\tau H}\|\le\ee^{\tau g^2/\omega}$ by (i), and $\operatorname{Tr}\ee^{-\tau H}\le\sum_j\ee^{-\tau(\omega j/2-2g^2/\omega)}=c(\tau)$;
+likewise $\operatorname{Tr}\ee^{-\tau P_Nh_\kappa P_N}\le\sum_{j\le N}\ee^{-\tau\lambda_j(h_\kappa)}\le c(\tau)$.
+
+\emph{(iii).} $P_MHP_M$ is a Hermitian matrix on $P_M\ell^2$ with $P_MHP_M\ge-g^2/\omega$ by (i), which gives the first three
+assertions. $H\psi\in\operatorname{span}\{|0\rangle,\dots,|m+1\rangle\}$ for $\psi\in\operatorname{span}\{|0\rangle,\dots,|m\rangle\}$, so
+$H_M\psi=H\psi$ for $M\ge m+1$; $\mathcal F\subset D(H_M)$ is a common core on which $H_M\to H$ strongly, hence $H_M\to H$ in the strong
+resolvent sense. All spectra lie in $[-g^2/\omega,\infty)$, where $\lambda\mapsto\ee^{-\tau\lambda}$ is the restriction of a bounded
+continuous function, so $\ee^{-\tau H_M}\to\ee^{-\tau H}$ strongly. Matrix entries converge, and for $M\ge\max\{i,j\}$ the entry of
+$\ee^{-\tau H_M}$ is that of $\ee^{-\tau P_MHP_M}$.
+
+\emph{(iv).} (a): $A$ is self-adjoint by Kato-Rellich and $A\ge-c_B-\|V\|$. For $\psi\in D(B)$ let $\Phi(s)=\ee^{-(\tau-s)A}\ee^{-sB}\psi$;
+it is $C^1$ with $\Phi'(s)=\ee^{-(\tau-s)A}(A-B)\ee^{-sB}\psi=\ee^{-(\tau-s)A}V\ee^{-sB}\psi$; integrating over $[0,\tau]$ and using density
+of $D(B)$ gives the first identity, and $(A,B,V)\to(B,A,-V)$ the second.
+Repeated insertion of Duhamel's identity (Dyson expansion) gives
+\[
+ \ee^{-\tau A}=\sum_{m\le K}(-1)^mT_m
+ +(-1)^{K+1}\int_{\Sigma_{K+1}(\tau)}
+ \ee^{-\tau_{K+1}B}V\cdots V\ee^{-\tau_1B}V\ee^{-\tau_0A}.
+\]
+The remainder has norm at most
+$\ee^{(c_B+\|V\|)\tau}(\tau\|V\|)^{K+1}/(K+1)!\to0$.
+The simplex volume $\tau^m/m!$ gives the bound on $T_m$.
+For (b), $|\langle\psi,A\psi\rangle-\langle\psi,B\psi\rangle|\le\|V\|\|\psi\|^2$
+gives $|\mu_j(A)-\mu_j(B)|\le\|V\|$ for the min-max values, and compact resolvent is equivalent to $\mu_j\to\infty$; the trace bounds are termwise.
+(c): $h_\kappa=h^{(N)}_\kappa+\kappa\mathfrak c_N$ by (i); apply the first identity of (a) with $B=h^{(N)}_{\kappa_k}$, $V=\kappa_k\mathfrak c_N$, and
+the telescoping identity $A_p\cdots A_1-B_p\cdots B_1=\sum_kA_p\cdots A_{k+1}(A_k-B_k)B_{k-1}\cdots B_1$.
+
+\emph{(v).} Let $D=\operatorname{diag}(d_0,\dots,d_M)\ge0$ and $V,W$ real symmetric with $|V_{ij}|\le W_{ij}$. By (iv)(a) with $B=D$, for $V$ and
+for $-W$ (note $T_m(\tau;D,-W)=(-1)^mT_m(\tau;D,W)$), $\ee^{-\tau(D+V)}=\sum_m(-1)^mT_m(\tau;D,V)$ and $\ee^{-\tau(D-W)}=\sum_mT_m(\tau;D,W)$.
+The $(i,j)$ entry of the integrand of $T_m(\tau;D,V)$ is a sum over index paths $j=k_0,\dots,k_m=i$ of
+$\ee^{-\tau_md_{k_m}}V_{k_mk_{m-1}}\cdots V_{k_1k_0}\ee^{-\tau_0d_{k_0}}$, whose modulus is at most the same path sum with $W$, which is $\ge0$.
+Hence $|(\ee^{-\tau(D+V)})_{ij}|\le(\ee^{-\tau(D-W)})_{ij}$ and $(\ee^{-\tau(D-W)})_{ij}\ge0$ (Claim A).
+Now let $H\in\{h_\kappa,h^{(N)}_\kappa\}$ and $A_M=P_M(\mathfrak a+\mathfrak a^*)P_M$, real symmetric tridiagonal with entries $\sqrt{k+1}\ge0$. Then
+$P_MHP_M=D_M+V$, $D_M=\omega\operatorname{diag}(0,\dots,M)$, $V=\kappa A_M$ or $V=\kappa(A_M-P_M\mathfrak c_NP_M)$, so $|V_{ij}|\le|g|(A_M)_{ij}=:W_{ij}$,
+and $D_M-W=P_Mh_*P_M$. By Claim A, $|(\ee^{-\tau P_MHP_M})_{ij}|\le(\ee^{-\tau P_Mh_*P_M})_{ij}$, and $(\ee^{-\tau P_Mh_*P_M})_{ij}\ge0$. Letting
+$M\to\infty$ by (iii) (for $H$ and for $h_*=h_{-|g|}$) gives Claim B: $|(\ee^{-\tau H})_{ij}|\le(\ee^{-\tau h_*})_{ij}$, with $(\ee^{-\tau h_*})_{ij}\ge0$;
+the real symmetric operator $\ee^{-\tau h_*}$ has symmetric entries. For words put $E_t=\ee^{-th_*}$, so $E_sE_t=E_{s+t}$. For bounded
+$X,Y$, $(XY)_{ij}=\sum_kX_{ik}Y_{kj}$ converges absolutely ($\le\|X^*|i\rangle\|\|Y|j\rangle\|$), so $|X_{ik}|\le\hat X_{ik}$, $|Y_{kj}|\le\hat Y_{kj}$ for
+all $k$ and bounded $\hat X,\hat Y$ give $|(XY)_{ij}|\le(\hat X\hat Y)_{ij}$. Induct on $p$: for $p=1$ use Claim B, or $|\Theta_{ij}|\le\delta_{ij}=(E_0)_{ij}$; for
+$L=L_pL'$, apply the product bound with $\hat X=E_{\tau_p}$, $\hat Y=E_{T'}$ to get $|L_{ij}|\le(E_{\tau_p}E_{T'})_{ij}=(E_T)_{ij}$; $L^*$ is a word of the same
+heat time. Then $\|L|m\rangle\|^2=\sum_i|L_{im}|^2\le\sum_i(E_T)_{im}^2=(E_T^2)_{mm}$, same for $L^*$, $\|L\mathbf 1_J\|_2^2=\sum_{m\in J}\|L|m\rangle\|^2$,
+$\|\mathbf 1_JL\|_2=\|L^*\mathbf 1_J\|_2$, and the sum of the diagonal entries of the positive trace-class $E_{2T}$ is its trace, $\le c(2T)$ by (ii). The
+last sentence of (v) lists words.
+
+\emph{(vi).} Let $\mathcal K=\bigoplus_\eta\mathcal K_\eta$ be the joint eigenspace decomposition, $q_x=\eta_x$ on $\mathcal K_\eta$, $\mathcal G=\bigotimes_x\mathcal G_x$,
+$\mathcal G_x=P_{N_x}\ell^2$ ($x\in U$), $\ell^2$ otherwise. On $\mathcal K_\eta\otimes\mathcal G$, $\sum_xh^{[U]}_x$ acts on $\mathcal F_U$ as the tensor sum of
+$b^\eta_x=P_{N_x}h_{g\eta_x}P_{N_x}$ ($x\in U$), $h_{g\eta_x}$ ($x\notin U$). By (i), (ii) (with $\kappa=g\eta_x$, $|\kappa|\le|g|$) each $b^\eta_x$ is self-adjoint,
+bounded below, with compact resolvent and core the finite vectors. The tensor sum $\mathsf B_\eta$ is the self-adjoint operator diagonal in the product eigenbasis with
+eigenvalues $\sum_x\lambda^x_{a_x}$; it has compact resolvent since $\lambda^x_a\to\infty$ and each $b^\eta_x$ is bounded below; $\ee^{-t\mathsf B_\eta}=\bigotimes_x\ee^{-tb^\eta_x}$,
+so traces multiply; and by the standard theorem on tensor sums (Reed-Simon I, Thm.~VIII.33) the span of elementary tensors of cores is a core, on which $\mathsf B_\eta$ equals
+$\sum_xb_x^\eta$. Hence $B_U=\bigoplus_\eta1_{\mathcal K_\eta}\otimes\mathsf B_\eta$,
+$\operatorname{Tr}\ee^{-\beta B_U}=\sum_\eta\dim\mathcal K_\eta\prod_x\operatorname{Tr}\ee^{-\beta b^\eta_x}
+\le\dim\mathcal K\,c(\beta)^{|\Gamma|}$
+by (ii), and (iv)(a), (b) with $V=\mathcal V$ give the self-adjointness of $H_U$, the common core ($\mathcal V$ is bounded, graph norms are equivalent), compact resolvent and the
+trace comparison. For $\Phi\in\mathcal F_U$: $h_x$ changes only the level of oscillator $x$, so $\Pi_Uh_x\Phi=h_x\Phi$ for
+$x\notin U$ and $\Pi_Uh_x\Phi=P^{(x)}_{N_x}h_xP^{(x)}_{N_x}\Phi$ for $x\in U$,
+and $\mathcal V$ acts on $\mathcal K$ only; thus $\Pi_UH\Phi=H_U\Phi$; $U=\emptyset$ gives the closure of $H$. For (c), $\mathcal F_U=\mathcal F^\circ\otimes_{\rm alg}\mathcal F'$ for the finite
+vectors of $\mathcal K^\circ\otimes\mathcal G_x$ and $\mathcal K'\otimes\bigotimes_{y\in\Gamma'}\mathcal G_y$; by (a), (b) for the two data,
+$\tilde h_x$ and $H'_{U'}$ are self-adjoint with compact resolvent and
+cores $\mathcal F^\circ$, $\mathcal F'$. The tensor sum $\mathsf S=\tilde h_x\otimes1+1\otimes H'_{U'}$ is self-adjoint with core $\mathcal F_U$ (same theorem), and on $\varphi\otimes\varphi'$ equals
+$H_U-\mathcal V_x=B_U+1\otimes\mathcal V'$ since $h^{[U]}_x$ acts as $\tilde h_x$ and $h^{[U]}_y$ ($y\in\Gamma'$) as the corresponding operator of $\Gamma'$. Two self-adjoint operators
+agreeing on a common core coincide; so $\ee^{-\beta(H_U-\mathcal V_x)}=\ee^{-\beta\tilde h_x}\otimes\ee^{-\beta H'_{U'}}$ and the trace factorizes. Finally (iv)(b) with $B=H_U-\mathcal V_x$,
+$V=\mathcal V_x$ gives the inequality.
+\end{proof}

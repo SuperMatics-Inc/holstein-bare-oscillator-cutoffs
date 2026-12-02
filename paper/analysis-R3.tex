@@ -1,0 +1,143 @@
+\section{Pinsker's inequality for a finite-rank cutoff}\label{sec:entropy-appendix}
+
+Let $H$ be self-adjoint and bounded below, $\beta>0$, and let
+$\rho=e^{-\beta H}/\operatorname{Tr}e^{-\beta H}$ be a faithful trace-class
+Gibbs density. Let $\sigma$ be any finite-rank density of finite $H$ energy,
+where the energy expectation is understood in the quadratic-form sense.
+With natural logarithms and $0\log 0=0$, the relative entropy is
+\[
+ D(\sigma\|\rho)=\operatorname{Tr}(\sigma\log\sigma)
+                  +\operatorname{Tr}(\sigma(-\log\rho)).
+\]
+The first term is the sum over positive eigenvalues of $\sigma$ and is
+finite. The second is the nonnegative form expectation; it is finite
+because $-\log\rho=\beta H+\log\operatorname{Tr}e^{-\beta H}$.
+We prove
+\begin{equation}\label{eq:cutoff-pinsker}
+ \|\sigma-\rho\|_1^2\leq 2D(\sigma\|\rho).
+\end{equation}
+For quantum relative entropy see \cite{hiai}; for a finite-dimensional
+Pinsker bound see \cite{audenaert}.
+
+\paragraph{A finite-dimensional variational bound.}
+For a density $\nu$ and a faithful density $\tau$, diagonalize $\nu$ on
+its support as $\sum_i a_i |u_i\rangle\langle u_i|$ and set
+$b_i=\langle u_i,\tau u_i\rangle>0$. Scalar concavity of $\log$ applied
+to the spectral weights of $\tau$ in $u_i$ gives
+$\langle u_i,\log\tau\,u_i\rangle\leq\log b_i$. The scalar bound
+$-\log x\geq 1-x$ then gives
+\[
+ D(\nu\|\tau)\geq\sum_i a_i\log(a_i/b_i)
+ \geq\sum_i(a_i-b_i)\geq0,
+\]
+since $\sum_i a_i=1$ and $\sum_i b_i\leq1$. For a faithful density $\mu$
+and a self-adjoint matrix $B$, choose $\tau=e^{\log\mu+\lambda B}/F(\lambda)$,
+where $F(\lambda)=\operatorname{Tr}e^{\log\mu+\lambda B}$. Using
+$\log\tau=\log\mu+\lambda B-(\log F(\lambda))I$ proves
+\[
+ D(\nu\|\mu)\geq \lambda\operatorname{Tr}(\nu B)-\log F(\lambda).
+\]
+
+\paragraph{The trace-exponential bound.}
+We need only the following special case of the trace bound for a projection,
+in a form also valid for its compressions. For a self-adjoint matrix $L$,
+$0\leq B\leq I$ and $\lambda\geq0$,
+\begin{equation}\label{eq:binary-trace-exp}
+ \operatorname{Tr}e^{L+\lambda B}
+ \leq \operatorname{Tr}e^L+(e^\lambda-1)\operatorname{Tr}(Be^L).
+\end{equation}
+For a projection $B$, the right side is $\operatorname{Tr}(e^L e^{\lambda B})$,
+so this is the projection case of Golden-Thompson for $\lambda\geq0$.
+To prove it, put $X=L+\lambda B$ and $G(\lambda)=\operatorname{Tr}e^X$.
+Differentiating the norm-convergent exponential series gives
+\[
+ \frac{d}{d\lambda}e^X=\int_0^1 e^{(1-u)X}B e^{uX}\,du.
+\]
+Indeed the differentiated series has coefficient $1/(a+b+1)!$ on
+$X^a B X^b$, as does the integral by integrating
+$(1-u)^a u^b/(a!b!)$ by parts. Both expansions converge absolutely and
+locally uniformly in $\lambda$; in particular the differentiated power
+series is bounded in norm by $\|B\|\sum_{n\geq1}n\|X\|^{n-1}/n!$.
+Cyclicity gives $G'=\operatorname{Tr}(Be^X)$. In an eigenbasis of $X$
+with eigenvalues $x_i$, the derivative of this trace is
+\[
+ G''=\int_0^1\sum_{i,j}|B_{ij}|^2 e^{u x_i+(1-u)x_j}\,du
+ \leq\operatorname{Tr}(B^2e^X)\leq G'.
+\]
+The first inequality uses convexity of the scalar exponential: summing
+with $e^{u x_i+(1-u)x_j}$ replaced by $e^{x_i}$ or by $e^{x_j}$ gives
+$\operatorname{Tr}(B^2e^X)$ in either case. The second uses $B^2\leq B$
+by diagonalization and positivity of the diagonal entries of $B-B^2$
+in the eigenbasis of $X$. Thus $e^{-\lambda}G'(\lambda)$ is nonincreasing.
+Integrating $G'(\lambda)\leq e^\lambda G'(0)$ for $\lambda\geq0$ gives
+\eqref{eq:binary-trace-exp}. Applying it with $L=\log\mu$ in the
+variational bound gives
+\begin{equation}\label{eq:binary-variational}
+ D(\nu\|\mu)\geq \lambda\operatorname{Tr}(\nu B)
+ -\log\bigl(1+(e^\lambda-1)\operatorname{Tr}(\mu B)\bigr),
+ \qquad \lambda\geq0.
+\end{equation}
+
+\paragraph{Passage to the Gibbs density.}
+The faithful compact density $\rho$ has an orthonormal eigenbasis $e_j$
+with eigenvalues $r_j>0$. Let $Q_m$ project onto the first $m$ vectors
+(or the entire space once exhausted). Put $a_m=\operatorname{Tr}(Q_m\sigma)$,
+$b_m=\operatorname{Tr}(Q_m\rho)$ and, on $Q_m\mathcal H$, set
+\[
+ \sigma_m=Q_m\sigma Q_m/a_m,\qquad \rho_m=Q_m\rho Q_m/b_m .
+\]
+The masses increase to one by summing the diagonal entries, so $a_m>0$
+for all sufficiently large $m$, and $\rho_m$ is faithful there.
+When extended by zero, $\rho_m$ tends to $\rho$ in trace norm since
+$\|\rho_m-\rho\|_1\leq 2(1-b_m)$. Write
+$\sigma=\sum_{i=1}^r s_i|v_i\rangle\langle v_i|$ on its support.
+The rank-one trace norm is $\||v\rangle\langle w|\|_1=\|v\|\|w\|$,
+from its single possible nonzero singular value. It gives
+\[
+ \|Q_m\sigma Q_m-\sigma\|_1
+ \leq 2\sum_{i=1}^r s_i\|(I-Q_m)v_i\|\longrightarrow0.
+\]
+Normalization adds at most $1-a_m$, so $\sigma_m\to\sigma$ in trace norm.
+
+For the entropy term, both densities $\sigma_m,\sigma$ have rank at
+most $r$. On the finite span of their two ranges, their $k$th largest
+eigenvalues differ by at most $\|\sigma_m-\sigma\|$ for each $k\leq r$.
+Indeed the span of the top $k$ eigenvectors for one matrix intersects
+the span from the $k$th eigenvector to the last for the other. Comparing
+Rayleigh quotients on a unit vector in the intersection gives one
+direction of the bound, and exchanging the matrices gives the other.
+The operator norm is bounded by the trace norm, so continuity of
+$x\log x$ on $[0,1]$, including at zero, proves convergence of
+$\operatorname{Tr}(\sigma_m\log\sigma_m)$.
+For the energy term, diagonalization gives
+\[
+ \operatorname{Tr}(\sigma_m(-\log\rho_m))
+ = a_m^{-1}\sum_{j\leq m}(-\log r_j)\langle e_j,\sigma e_j\rangle+\log b_m
+ \longrightarrow \operatorname{Tr}(\sigma(-\log\rho)).
+\]
+Here the partial sums increase to the finite form expectation since
+$0<r_j\leq1$. Thus $D(\sigma_m\|\rho_m)\to D(\sigma\|\rho)$.
+
+\paragraph{Reduction to two probabilities.}
+If $\sigma=\rho$, \eqref{eq:cutoff-pinsker} is immediate. Otherwise let
+$P$ be the positive spectral projection of $\sigma-\rho$, and put
+$p=\operatorname{Tr}(\sigma P)$, $q=\operatorname{Tr}(\rho P)$. The
+difference has trace zero and has both positive and negative spectrum,
+so $P$ and $I-P$ are nonzero, $0<q<1$ by faithfulness, and
+$p-q=\frac12\|\sigma-\rho\|_1>0$. On $Q_m\mathcal H$ the compression
+$B=Q_m P Q_m$ satisfies $0\leq B\leq I$. Its expectations in $\sigma_m$
+and $\rho_m$ equal those of $P$ against the zero extensions and converge
+to $p,q$ by trace-norm convergence. Indeed for a self-adjoint trace-class
+$T$, diagonalizing $T$ gives $|\operatorname{Tr}(TP)|\leq\|T\|_1$.
+Taking $m\to\infty$ in \eqref{eq:binary-variational} for each fixed
+$\lambda\geq0$ gives
+\[
+ D(\sigma\|\rho)\geq \lambda p-\log(1-q+q e^\lambda).
+\]
+For $q<p<1$ choose $\lambda=\log[p(1-q)/(q(1-p))]$ to obtain the lower
+bound $d(p\|q)=p\log(p/q)+(1-p)\log((1-p)/(1-q))$. When $p=1$, taking
+$\lambda\to\infty$ gives $-\log q=d(1\|q)$. For fixed $q$, the function
+$d(u\|q)$ and its first derivative vanish at $u=q$, while its second
+derivative is $1/[u(1-u)]\geq4$ on $(0,1)$. Integrating twice gives
+$d(p\|q)\geq 2(p-q)^2$, extending to $p=1$ by continuity. Substitution of
+$p-q=\frac12\|\sigma-\rho\|_1$ proves \eqref{eq:cutoff-pinsker}.

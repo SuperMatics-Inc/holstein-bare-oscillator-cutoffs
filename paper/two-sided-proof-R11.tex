@@ -1,0 +1,159 @@
+\section{Proof of the two-sided cutoff bounds}\label{sec:two-sided-proof}
+\begin{proof}[Proof of Lemma~\ref{thm:two-sided}]
+We retain the notation of Appendix~\ref{sec:exp-modulus-proof}, including
+$h_*$, the normalized onsite paths, $L$ and $y$. In particular
+$y=G\ee^2L\le1/16$ throughout the stated hopping window. The proof
+below first sharpens the upper estimate, then proves the separate
+number-tail lower bound.
+
+\paragraph{A sharper long-arc estimate.}
+Set $u_0=\beta/2$, $r=\ee^{-b/2}$ and $z=\ee^{3b/8}$, so that
+$rz=\ee^{-b/8}<1$. The general displaced-oscillator generating identity
+proved in Appendix~\ref{sec:local-modulus-proof}, applied at time $u_0$,
+gives
+\begin{equation}\label{eq:two-sided-generating}
+ \Tr(z^n\ee^{-u_0h_*})=
+ \frac{\ee^{\gamma/2}}{1-rz}
+ \exp\!\left(\alpha^2\frac{(z-1)(1-r)}{1-rz}\right).
+\end{equation}
+For $u\in[u_0,\beta]$ and either
+$T=\mathbf1_{\{n=N,N+1\}}$ or $T=\mathbf1_{\{n>N\}}$, the diagonal
+Markov inequality and the same positive trace pairing as in
+\eqref{eq:exp-path-tail} yield
+\[
+ \Tr(T\ee^{-uh_*})\le z^{-N}\ee^{\gamma/2}
+ \Tr(z^n\ee^{-u_0h_*})
+ \le D_3\ee^{-3bN/8}.
+\]
+Here $\ee^{-(u-u_0)h_*}\le\ee^{\gamma/2}I$; $D_3$ is allowed to
+be larger than the displayed product by a factor $\ee^\gamma$.
+The unweighted trace is at most $F$. Splitting any piecewise-occupation
+path into two equal-time parts and using entrywise domination as in
+\eqref{eq:exp-domination} and the Hilbert-Schmidt inequality gives,
+for both the full and link-severed paths,
+\[
+ \norm{T K(u,0)}_1,\ \norm{K(u,0)T}_1
+ \le\sqrt{D_3F}\,\ee^{-3bN/16}.
+\]
+The same estimate applies with $K_0$ in place of $K$. The single-link
+Duhamel formula and the discarded-block estimate in
+\eqref{eq:exp-path-diff} therefore give, uniformly over all occupation
+paths,
+\[
+ \norm{K(\beta,0)-P K_0(\beta,0)P}_1
+ \le E_N^{(3)}:=B_3(1+\beta|g|\sqrt{N+1})\ee^{-3bN/16}.
+\]
+The unweighted path norms remain bounded by $F$. The normalization
+argument following \eqref{eq:exp-path-size} is unchanged, so the
+normalized path difference is at most $(1+F)E_N^{(3)}/4$. Since
+\[
+ (1+\beta|g|\sqrt{N+1})\ee^{-3bN/16}
+ \le(1+\beta|g|)(1+16/b)\ee^{-bN/8},
+\]
+this is bounded by $\delta_N^{(3)}/4$, where
+$\delta_N^{(3)}=A_3\ee^{-bN/8}$. The inequality uses
+$\sqrt{N+1}\le N+1$ and $(N+1)\ee^{-bN/16}\le1+16/b$.
+
+The word estimate in Appendix~\ref{sec:exp-modulus-proof} now holds with
+$\delta_N^{(3)}$ in place of $\delta_N$; in particular the marked
+word retains the factor $\norm O$. Define
+$\eta_3=2(s+1)C_0^s\delta_N^{(3)}$. The same simplex and surjection
+sums, rooted KP bound and Cauchy interpolation there yield
+\[
+ |\langle O\rangle_{T,N}-\langle O\rangle_{T,\infty}|
+ \le8D_s\eta_3\norm O
+ =K_3(s,d)\norm O\,\ee^{-bN/8}.
+\]
+This includes the case $\eta_3>1/8$ by the same $2\norm O$ positivity
+bound and the case $t=0$ by the empty root. No relative activity
+comparison is used.
+
+\paragraph{An inserted-site partition function.}
+Fix a site $x$ and put $Q=Q_{x,N}$. Let
+$h_q=\omega n+gq(b_x+b_x^*)$ and abbreviate
+\[
+ T_{\rm osc}=\Tr\ee^{-\beta h_*},\quad T_Q=\Tr(Q\ee^{-\beta h_*}),\quad
+ Z_{\rm osc}=\frac1{1-\ee^{-b}}.
+\]
+Let $Z_1$ be the ordinary onsite partition function and $Z_Q$ the
+onsite trace with $Q$ inserted. Oscillator parity conjugates the
+$q=1$ and $q=-1$ Hamiltonians to each other and commutes with $Q$;
+its variant with the appropriate sign of $g$ also conjugates each to
+$h_*$. The two $q=0$ electron states contribute the free oscillator
+trace. Thus
+\[
+ Z_Q=2T_Q+2\Tr(Q\ee^{-\beta\omega n})\ge2T_Q>0,
+ \qquad Z_1=2T_{\rm osc}+2Z_{\rm osc}\ge4.
+\]
+The positivity of $T_Q$ follows for example from its strictly positive
+number-basis diagonal heat entries.
+
+Consider a hopping word and the piecewise-constant occupation path at
+$x$, with arbitrarily many changes of $q$. The entrywise domination
+\eqref{eq:exp-domination}, multiplication of the positive majorant
+kernels and their semigroup property give
+\[
+ |\Tr(QK(\beta,0))|\le T_Q,\qquad
+ \frac{|\Tr(QK(\beta,0))|}{Z_Q}\le\frac12.
+\]
+At an ordinary site the corresponding normalized path trace has
+absolute value at most $F/4$, by \eqref{eq:exp-path-size}. After at
+most four initial electron-state choices per site, both kinds of sites
+have the common absolute majorant $\max\{2,F\}\le C_0$. This argument
+bounds individual signed fermionic words before their summation; it
+does not assert a positive fermion path measure.
+
+Let $\mathcal Z_Q(t)=\Tr(Q\ee^{-\beta H})$ and
+$\mathcal Z(t)=\Tr(\ee^{-\beta H})$. Normalize them respectively by
+$Z_Q Z_1^{|T|-1}$ and $Z_1^{|T|}$, and expand into occupied-edge
+polymers with the word shuffles of Appendix~\ref{sec:product-proofs}.
+Every polymer not meeting $x$ has the same activity in both gases.
+The common site majorant above and the surjection sum give, for either
+family and an $n$-edge polymer,
+\[
+ |z_\gamma|\le[C_0^2(\ee^{4\beta|t|}-1)]^n=(L/16)^n.
+\]
+The ordinary counting bound and $|V(\gamma)|\le2n$ imply
+\[
+ \sum_{\gamma\ni x}|z_\gamma|\ee^{|V(\gamma)|}
+ \le\sum_{n\ge1}(G\ee^2L)^n\le\frac1{15}.
+\]
+The KP criterion and the logarithm expansion in
+Appendix~\ref{sec:kp-appendix} apply to both activity families. Its
+rooted bound implies that the absolute sum of all logarithmic cluster
+weights whose union contains $x$ is at most the last one-site sum:
+assign each such cluster to an occurrence meeting $x$, which only
+overcounts, and then apply \eqref{eq:kp-root-bound} to that occurrence.
+This includes repeated types as separately labeled occurrences. All
+clusters avoiding $x$ cancel term by term between the two logarithms.
+Consequently
+\begin{equation}\label{eq:two-sided-log-ratio}
+ \left|\log\frac{\langle Q\rangle_{T,\infty,t}}
+                       {\langle Q\rangle_{T,\infty,0}}\right|
+ \le\frac2{15}.
+\end{equation}
+The logarithms are the analytic logarithms normalized at zero hopping.
+For real hopping both partition functions are strictly positive; by
+continuity and nonvanishing of the convergent expansions, these
+logarithms are their real logarithms. This argument uses finite-volume
+partition functions only.
+
+At zero hopping the two $q=0$ states alone give
+$2Z_{\rm osc}\ee^{-b(N+1)}$ to the inserted one-site trace, whereas
+$Z_1=2Z_{\rm osc}(1+\ee^\gamma)$. Hence
+\[
+ \langle Q\rangle_{T,\infty,0}\ge
+ \frac{\ee^{-b(N+1)}}{1+\ee^\gamma}.
+\]
+Combining this with \eqref{eq:two-sided-log-ratio} proves the stated
+lower bound. For $O=I-Q$, compression to the bare cutoff is the
+identity, so its cutoff/full expectation difference is exactly the
+full expectation of $Q$. This $O$ is even, onsite and of norm one;
+the upper bound with $s=1$ proves the other side of the supremum
+estimate.
+
+Finally, fix $N$ and pass each uniform finite-torus inequality to the
+paired even-torus limits of Theorem~\ref{thm:volume-limit}; the same
+fixed observable $Q$ is used in every volume. The constants do not
+depend on $N$. The empty-support difference is zero.
+\end{proof}

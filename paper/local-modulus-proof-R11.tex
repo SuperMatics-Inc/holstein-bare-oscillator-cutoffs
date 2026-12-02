@@ -1,0 +1,244 @@
+\section{Proof of the local bare-cutoff modulus}\label{sec:local-modulus-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:local-modulus}]
+\emph{A fixed-region tail estimate.}
+Let $Q$ be an induced nonempty subgraph of $T$, with $q=|Q|$ and with
+Hamiltonian $H_Q$ retaining only its internal edges. Connectivity of $Q$
+is not needed. Define
+\[
+ P=\prod_{x\in Q}\mathbf 1_{\{n_x\le N\}},\qquad
+ T_x=\mathbf 1_{\{n_x\in\{N,N+1\}\}},\qquad
+ W_x=g\sqrt{N+1}\,q_x
+   (|N\rangle\langle N+1|+|N+1\rangle\langle N|)_x.
+\]
+Set $W=\sum_{x\in Q}W_x$, $H_z=H_Q-(1-z)W$ for $0\le z\le1$, and
+$\rho_z=\ee^{-\beta H_z}/\Tr\ee^{-\beta H_z}$. Thus
+$W_x=T_xW_xT_x$ and $\norm{W_x}\le |g|\sqrt{N+1}$ since $\norm{q_x}=1$.
+At $z=0$ the oscillator links crossing $N$ are absent, so $P$ reduces
+$H_0$, and the restriction of $H_0$ to the range of $P$ is the bare-cutoff
+Hamiltonian.
+
+Use electron occupation and oscillator number bases. Let $J$ be the
+nonnegative electronic matrix obtained by summing the entrywise absolute
+values of the hopping terms. Its matrix is symmetric. For each edge,
+there are two spin labels and two directed monomials, each with at most
+one transition of modulus $|t|$ from a given configuration. Consequently
+its row sums, and hence its operator norm, are at most
+$4|t||E(Q)|\le2|t|\Delta q$. The oscillator off-diagonal matrix elements
+of $H_z$ are bounded in modulus by $|g|\sqrt{j+1}$ on the $j$ to $j+1$
+link, including the modified link. Its diagonal is
+$D=\omega\sum_{x\in Q}n_x$. On compressing each oscillator to $n_x\le K$,
+expand the heat operator about $D$ in time-ordered insertions of the
+negative off-diagonal part. Each matrix-entry sum has diagonal heat
+factors with nonnegative entries. Taking absolute values term by term
+bounds a diagonal entry by the corresponding entry of the heat operator
+of the compressed comparison Hamiltonian. Write $\mathfrak a$ for
+a generic one-mode annihilator and $n=\mathfrak a^*\mathfrak a$:
+\[
+ H_{\mathrm{cmp}}=\sum_{x\in Q}h_{*,x}-J,\qquad
+ h_* = \omega n-|g|(\mathfrak a+\mathfrak a^*).
+\]
+Indeed, the negative off-diagonal part of this comparison Hamiltonian
+has nonnegative entries and dominates every entry used in the absolute
+sum, with the same diagonal heat factors.
+
+For clarity, this comparison passes to the full spaces as follows.
+The oscillator-linear terms are infinitesimally number-form-bounded:
+$\norm{\mathfrak a\psi}^2=\langle\psi,n\psi\rangle$, so their expectations are
+bounded by a constant times $\norm\psi\norm{n^{1/2}\psi}$, and the
+inequality $2uv\le\eta u^2+v^2/\eta$ applies for each $\eta>0$.
+Hopping, $J$, and $W$ are bounded on the fixed finite region. The closed
+forms of both Hamiltonians, after a sufficiently large shift $c$, thus
+have norms equivalent to the form norm of $1+\sum_x n_x$ and are bounded
+below by $(\omega/2)\sum_x n_x$ minus a finite constant before shifting.
+The lower bound by $(\omega/2)\sum_x n_x$ minus a finite constant implies compact resolvent and summability of their
+heat eigenvalues by the min-max principle. Finite occupation projections
+approximate every vector in the form norm. For $H=H_z$ or $H_{\mathrm{cmp}}$,
+with $H+c\ge1$, the compressed resolvent at $-c$, extended by zero,
+is the form-orthogonal projection of $(H+c)^{-1}$ onto the compressed
+space for each input vector, by the variational resolvent equation.
+It therefore converges strongly to $(H+c)^{-1}$. Approximating the
+continuous function $x\mapsto\exp[-\beta(x^{-1}-c)]$ on $[0,1]$,
+with value zero at $0$, by polynomials vanishing at $0$ gives strong
+convergence of the zero-extended heat operators. This proves the
+full-space diagonal inequality without using a cutoff-dependent norm
+bound on the oscillator part.
+
+The electron and oscillator factors in $H_{\mathrm{cmp}}$ commute,
+and the electron trace is at most $4^q\ee^{2\beta|t|\Delta q}$.
+Summing the diagonal inequality gives
+\begin{equation}
+ \Tr(\mathbf 1_{\{n_x\ge N\}}\ee^{-\beta H_z})
+ \le 4^q\ee^{2\beta|t|\Delta q}
+     \bigl(\Tr\ee^{-\beta h_*}\bigr)^{q-1}
+     \Tr(\mathbf 1_{\{n\ge N\}}\ee^{-\beta h_*}).
+ \label{eq:local-modulus-comparison}
+\end{equation}
+For the lower trace bound, Jensen's inequality in the spectral measure
+of each basis vector gives a diagonal heat entry at least
+$\ee^{-\beta\langle H_z\rangle_{\mathrm{basis}}}$. The diagonal energies
+are precisely those of $D$. With $Z_{\mathrm{osc}}=(1-\ee^{-\beta\omega})^{-1}$,
+this gives $\Tr\ee^{-\beta H_z}\ge(4Z_{\mathrm{osc}})^q$; in particular,
+it is at least $\ee^{-2\beta|t|\Delta q}(4Z_{\mathrm{osc}})^q$.
+
+\emph{The displaced oscillator.}
+Put $q_0=\ee^{-\beta\omega}$ and $\gamma=|g|/\omega$. The displacement
+$D(\gamma)=\exp[\gamma(\mathfrak a^*-\mathfrak a)]$ satisfies
+$D(\gamma)^*\mathfrak aD(\gamma)=\mathfrak a+\gamma$. Completing the square gives
+$h_*=\omega D(\gamma)nD(\gamma)^*-g^2/\omega$ and
+$\Tr\ee^{-\beta h_*}=\ee^{\beta g^2/\omega}Z_{\mathrm{osc}}$.
+To obtain its number tail, let $\bar n=q_0/(1-q_0)$ and use normalized
+coherent vectors
+$|w\rangle=\ee^{-|w|^2/2}\sum_{j\ge0}w^j|j\rangle/\sqrt{j!}$.
+The mixture of $|w\rangle\langle w|$ against
+$(\pi\bar n)^{-1}\ee^{-|w|^2/\bar n}\,d^2w$ is the normalized thermal
+state: angular integration kills the off-diagonal entries, and the
+$j$th diagonal entry by radial integration is
+$\bar n^j/(1+\bar n)^{j+1}=(1-q_0)q_0^j$.
+Displacement sends $|w\rangle$ to $|\gamma+w\rangle$ up to phase. The
+coherent vector of amplitude $v$ has number generating function
+$\ee^{(\zeta-1)|v|^2}$. For $\zeta\ge1$ with $q_0\zeta<1$, completing the
+square in the Gaussian integral therefore gives
+\begin{align*}
+ \frac{\Tr(\zeta^n\ee^{-\beta h_*})}{Z_{\mathrm{osc}}}
+ &=\ee^{\beta g^2/\omega}\int_{\mathbb C}
+     \frac{\ee^{-|w|^2/\bar n+(\zeta-1)|\gamma+w|^2}}{\pi\bar n}\,d^2w\\
+ &=\ee^{\beta g^2/\omega}\frac{1-q_0}{1-q_0\zeta}
+     \exp\!\left[\alpha^2(\zeta-1)\frac{1-q_0}{1-q_0\zeta}\right].
+\end{align*}
+Here the trace with $\zeta^n$ means its nonnegative weighted diagonal
+sum. The coefficient of $-|w|^2$ after expanding the exponent is
+$\bar n^{-1}-(\zeta-1)>0$, which is exactly the convergence condition
+used in the integral. At $\zeta=\ee^h$ one has $q_0\zeta=\ee^{-h}$ and
+$(1-q_0)/(1-q_0\zeta)=1+\ee^{-h}$. Thus
+\[
+ \frac{\Tr(\ee^{hn}\ee^{-\beta h_*})}{Z_{\mathrm{osc}}}
+ =\ee^{\beta g^2/\omega}(1+\ee^{-h})
+      \exp[\alpha^2(\ee^h-\ee^{-h})].
+\]
+On the diagonal number distribution, the indicator of $n\ge N$ is
+bounded by $\ee^{-hN}\ee^{hn}$. Inserting this in
+\eqref{eq:local-modulus-comparison} and using the lower trace bound gives
+\[
+ \Tr(\rho_z\mathbf 1_{\{n_x\ge N\}})
+ \le (1+\ee^{-h})\exp[\alpha^2(\ee^h-\ee^{-h})]
+     \exp[(4\beta|t|\Delta+\beta g^2/\omega)q]\,\ee^{-hN}.
+\]
+For nonnegative $u$ one has $\ee^u\le 2^{2u}$, while
+$1+\ee^{-h}\le2$ and $h\kappa\ge2>\log 2$. With the integer ceilings
+in the statement, this proves
+\begin{equation}
+ \Tr(\rho_z\mathbf 1_{\{n_x\ge N\}})
+ \le \tau_q:=\min\{1,2^{a+B_1q-\lfloor N/\kappa\rfloor}\}.
+ \label{eq:local-modulus-tail}
+\end{equation}
+In particular it bounds both $\Tr(\rho_z T_x)$ and
+$\Tr(\rho_0\mathbf 1_{\{n_x>N\}})$.
+
+\emph{Cutting the oscillator links.}
+Since $W$ is bounded, the Duhamel expansion in a change of $z$ converges
+in trace norm: Schatten H\"older bounds an order-$j$ integrand by
+$\Tr(\ee^{-\beta H_z})\norm W^j$ when its heat gaps sum to $\beta$.
+Differentiating the normalized state and tracing the normalization term
+then gives
+\[
+ \frac{d\rho_z}{dz}=-\beta\int_0^1
+   \bigl(\rho_z^{1-u}W\rho_z^u-\rho_z\Tr(\rho_zW)\bigr)\,du.
+\]
+For $0\le u\le1/2$, write $\rho=\rho_z$. By $W_x=T_xW_xT_x$ and
+Schatten H\"older,
+\begin{align*}
+ \norm{\rho^{1-u}W_x\rho^u}_1
+ &\le\norm{W_x}\norm{\rho^{1-u}T_x}_{1/(1-u)}
+                     \norm{T_x\rho^u}_{1/u}\\
+ &\le \norm{W_x}\norm{\rho^{1/2-u}}_{1/(1/2-u)}
+                 \norm{\rho^{1/2}T_x}_2\norm{\rho^u}_{1/u}
+ =\norm{W_x}\sqrt{\Tr(\rho T_x)}.
+\end{align*}
+A zero denominator in a Schatten exponent means the operator norm.
+For $u\ge1/2$ apply the same estimate to the adjoint with $1-u$ in place
+of $u$. Also $|\Tr(\rho W_x)|\le\norm{W_x}\Tr(\rho T_x)$. Summing the
+sitewise bounds and integrating yields, since $\tau_q\le1$,
+\[
+ \norm{\rho_1-\rho_0}_1\le 2\beta q|g|\sqrt{N+1}\sqrt{\tau_q}.
+\]
+The cutoff Gibbs state $\sigma_N$, extended by zero to the full region,
+is the normalized $P$ block of $\rho_0$. The distance between $\rho_0$
+and this state is twice the complementary block mass, because the two
+blocks have orthogonal ranges. The commuting site projections give
+$1-P\le\sum_{x\in Q}\mathbf 1_{\{n_x>N\}}$, so
+\begin{equation}
+ \norm{\rho_1-\sigma_N}_1
+ \le 2\beta q|g|\sqrt{N+1}\sqrt{\tau_q}+2q\tau_q.
+ \label{eq:local-modulus-fixed}
+\end{equation}
+This also bounds the difference of the two $Q$ expectations after
+multiplication by $\norm O$, since testing against $O$ with the
+zero-extended state implements the required bare compression.
+
+\emph{Localizing to a common region.}
+In both cutoff conventions, take the same induced $Q$ to be the torus
+radius-$r$ neighborhood of $S$. Each torus ball has at most $(2r+1)^d$
+vertices by lifting paths to lattice displacements, so $q\le M$. Every
+edge with exactly one endpoint in $Q$ is at distance at least $r$ from
+$S$, where the distance to an edge is the minimum of its endpoint
+distances. Scale all such edges by a common parameter in $[0,1]$. At
+zero the Hamiltonian splits into its $Q$ and complement parts. These
+are even, and the decoupled Gibbs expectation of $O$ is the $Q$
+expectation, by factorization of the trace on the two factors.
+
+For each cut edge the derivative contribution is, up to sign, the
+integral from $0$ to $\beta$ of the two-time covariance with $V_e$.
+Lemma~\ref{lem:two-time} applies along the interpolation, for finite
+cutoffs and full Fock, since the edge magnitudes stay at most $|t|$.
+The exterior boundary of the two endpoints has cardinality at most
+$2\Delta$. Each one-spin hopping operator has norm at most $|t|$:
+without the factor $t$ it exchanges the two single-occupation states
+of its two modes and is zero on the empty and doubly occupied states.
+Thus $\norm{V_e}\le2|t|$. With the covariance coefficient $12$, the
+contribution is bounded by
+\[
+ 48\beta|t|\Delta\norm O\,2^{-\operatorname{dist}_T(S,e)}.
+\]
+By Lemma~\ref{lem:boundary-shell}, the number of edges at any distance
+$k\ge r\ge1$ is at most $\Delta|\partial S|(2k+1)^d$. Indeed a nearest
+endpoint is reached from $S$ by a shortest path whose first exterior
+vertex is a reduction of a lattice exterior neighbor. The remaining
+path has length $k-1$, so the endpoint lies in a ball of size at most
+$(2k-1)^d$ about that exterior vertex, and has at most $\Delta$ incident
+edges. This count allows wraparound and does not require $S$ to be
+connected. For $D_d=3^d d!4^{d+1}$, the shell sum satisfies
+\begin{align*}
+ \sum_{k\ge r}(2k+1)^d2^{-k}
+ &\le 3^d d!\,2^{-r/2}
+           \sum_{k\ge0}\binom{k+d}{d}(3/4)^k
+ =D_d\,2^{-r/2}.
+\end{align*}
+Here $(2k+1)^d\le3^d(k+1)^d$, $(k+1)^d\le d!\binom{k+d}{d}$, and
+$2^{-1/2}<3/4$. Integrating the edge scaling over $[0,1]$, each of the
+two torus-to-$Q$ errors is at most
+$48\beta|t|\Delta^2|\partial S|D_d\,2^{-r/2}\norm O$. If $Q=T$ these
+errors are zero. Since $\beta|t|\le1/4$, their sum is at most
+$C_d|\partial S|2^{-\lfloor r/2\rfloor}\norm O$.
+
+In \eqref{eq:local-modulus-tail}, $q\le M$ gives $\tau_q\le2^{-m}$.
+In \eqref{eq:local-modulus-fixed}, use $\beta|g|\le B$,
+$\sqrt{N+1}\le N+1$, and $2^{-m/2}\le2^{-\lfloor m/2\rfloor}$.
+The triangle inequality with the two localization errors now gives
+the three terms of \eqref{eq:local-modulus-epsilon}. Alternatively,
+the normalized expectations differ by at most $2\norm O$. Taking the
+minimum proves \eqref{eq:local-modulus-finite}.
+
+\emph{Rate and limit.}
+For fixed $S$ one has $M\le s3^d\sqrt N$ and
+$m=N/\kappa+O(\sqrt N)$ as $N\to\infty$. In particular for sufficiently
+large $N$, $m\ge N/(2\kappa)$, and the box terms are
+$O(N^{3/2}2^{-N/(4\kappa)})$ at fixed parameters. The localization term
+is at most $2C_d|\partial S|2^{-N^{1/(2d)}/2}$ since
+$\lfloor r/2\rfloor\ge N^{1/(2d)}/2-1$. Thus the displayed modulus
+vanishes at the stated rate. For each fixed $N$, take the even-torus
+limit of both expectations in \eqref{eq:local-modulus-finite}; the same
+observable embeds in all sufficiently large tori and the right side is
+unchanged. This gives the asserted bound for the limit states and,
+since the modulus vanishes, convergence of $\omega_N(O)$ to
+$\omega_\infty(O)$.
+\end{proof}
