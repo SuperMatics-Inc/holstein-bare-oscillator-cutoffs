@@ -11,6 +11,7 @@
  pdfauthor={Davis Rens}
 }
 \emergencystretch=2em
+\setcounter{totalnumber}{1}
 \definecolor{safeBlue}{HTML}{0072B2}
 \definecolor{safeOrange}{HTML}{D55E00}
 \definecolor{safeGreen}{HTML}{009E73}
@@ -37,7 +38,7 @@
 \newcommand{\ee}{\mathrm e}
 \title{Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model}
 \author{Davis Rens\thanks{Email: \href{mailto:davisrens@gmail.com}{davisrens@gmail.com}.}\\
-SuperMatics Inc., Berkeley, California, United States\\
+Independent researcher, Berkeley, California, United States\\
 \href{https://orcid.org/0000-0001-5839-5197}{ORCID: 0000-0001-5839-5197}}
 \date{}
 \begin{document}
@@ -50,11 +51,11 @@ We study what a finite bare oscillator basis does to local thermal predictions i
 
 \section{Introduction}
 \subsection{Why control a local phonon cutoff?}
-This paper asks how much a local thermal prediction can change when every phonon site is restricted to number states through $N$. The question matters for finite-temperature calculations that use a bare local oscillator basis: a small discarded weight at one site need not control a local observable in a large interacting system. In words, we prove explicit volume-uniform cutoff comparisons in stated hopping regions, identify the cutoff scale and theorem-specific matching-scale upper bounds, and establish separate correlation and thermodynamic-limit results under their printed hypotheses.
+This paper asks how much a local thermal prediction can change when every phonon site is restricted to number states through $N$. A small discarded weight at one site does not by itself bound the change in a local expectation uniformly in volume. We prove volume-uniform comparisons and identify a sharp cutoff scale under the stated hopping hypotheses. Clustering and thermodynamic limits have their own hypotheses.
 
-The Holstein model assigns an unbounded oscillator to every lattice site. Numerical calculations often replace each local oscillator by a finite set of number states: this is the standard finite local space used in exact diagonalization and in many density-matrix renormalization calculations. Some quantum Monte Carlo formulations handle phonons in a different representation, so their approximation is not necessarily a number-basis cutoff. Whenever a finite local oscillator space is used, however, the same practical question arises: how much can the omitted states change a thermal prediction?
+The Holstein model assigns an unbounded oscillator to every lattice site. The electron--oscillator coupling is $g$, the oscillator frequency is $\omega>0$, and the electron hopping amplitude is $t$. Numerical calculations often replace each local oscillator by a finite set of number states: this is the standard finite local space used in exact diagonalization and in many density-matrix renormalization calculations. Some quantum Monte Carlo formulations handle phonons in a different representation, so their approximation is not necessarily a number-basis cutoff. Whenever a finite local oscillator space is used, however, the same practical question arises: how much can the omitted states change a thermal prediction?
 
- A small discarded weight at one site is not by itself a uniform error estimate for a normalized local expectation in a large interacting system. The issue addressed here is therefore local and volume-uniform: compare the full Gibbs state with the state obtained by compressing the bare Hamiltonian to $n_x\le N$ at every site and only then exponentiating. This is not the same operation as projecting the already exponentiated heat kernel, and it is not the cutoff obtained after a full-Fock Lang--Firsov displacement. Figure~\ref{fig:cutoff-schematic} illustrates the lattice coupling and local number-state truncation; the theorem statements below specify the state, observables, and hypotheses precisely.
+The comparison is between the full Gibbs state and the state obtained by compressing the bare Hamiltonian to $n_x\le N$ at every site and only then exponentiating. Here $n_x$ is the oscillator number operator at site $x$. Compressing the bare Hamiltonian before exponentiation differs both from projecting an already exponentiated heat kernel and from imposing the cutoff after a full-Fock Lang--Firsov displacement. Figure~\ref{fig:cutoff-schematic} illustrates the lattice coupling and number-state truncation; the statements below give the precise states, observables, and hypotheses.
 
 
 \begin{figure}[tbp]
@@ -67,11 +68,12 @@ The Holstein model assigns an unbounded oscillator to every lattice site. Numeri
 The earlier Holstein results cited below concern correlation bounds for the untruncated oscillator Hamiltonian; they do not compare a bare number cutoff with the full Gibbs state. Our results keep that distinction explicit. They show both what can be certified uniformly in volume in stated hopping regions and what lower-bound obstruction remains at arbitrary hopping.
 
 \subsection{Results in plain language}
+Let $\beta>0$ be the inverse temperature. For $g\ne0$ and $N\ge1$, the sharp estimates use the scale
 \begin{equation}\label{eq:cutoff-scale}
  F_N=N^{-1/8}\exp\{-\beta\omega N+h\sqrt N\},
  \qquad h=2|g/\omega|\sinh(\beta\omega).
 \end{equation}
-This is the cutoff-error scale in the sharp estimates. Figure~\ref{fig:error-scale} shows the exact formula scale, theorem bounds, and effective rate for one illustrative parameter slice; none of these curves is a numerical simulation. Table~\ref{tab:results-map} summarizes the conclusions, their scope, and where their proofs appear, without merging their distinct hypotheses.
+Figure~\ref{fig:error-scale} shows the formula, theorem bounds and effective rate for one choice of parameters; the curves are not simulations. For nonzero coupling and any real hopping, Theorem~\ref{thm:all-hopping} gives a lower bound at this scale, uniform over the allowed tori, on the supremum of the cutoff error over even observables of norm at most one on a fixed nonempty support. Theorems~\ref{thm:sqrt-correction} and~\ref{thm:two-copy-window} prove matching-scale upper bounds in their respective sufficient hopping regions. At any real hopping, Theorem~\ref{thm:fg-asymptotic} gives the exact leading coefficient for this local supremum on each fixed finite simple graph, without uniformity in graph size. Table~\ref{tab:results-map} summarizes the results and points to their proofs.
 
 \begin{table}[tbp]
 \centering\small
@@ -101,16 +103,26 @@ Correlations and limits & Separate small-hopping and symmetry or mean hypotheses
 \end{figure}
 
 \subsection{Where the hypotheses apply}
-The small-hopping statements use several different dimensionless windows. Put $u=\beta|t|$, $b=\beta\omega$, and $\alpha=|g|/\omega$. Theorem~\ref{thm:local} ($u\le\beta t_1$) and the product, weak-bias, and product-clustering results (Theorems~\ref{thm:products}--\ref{thm:clustering}, with their stated $t_3$ or $t_6$ windows) assume $X=2\alpha^2\ge2$. By contrast, the Lang--Firsov comparison (Theorem~\ref{thm:lf}, $u\le\beta t_1$), the general local modulus, general clustering, and thermodynamic-limit results (Theorems~\ref{thm:local-modulus}, \ref{thm:general-clustering}, and~\ref{thm:volume-limit}, $u\le\beta t_*$), and the exponential bare-cutoff estimate (Theorem~\ref{thm:exp-modulus}, $u\le\beta t_9(b,\alpha,\Delta)$) hold for all real $g$. For $g\ne0$, the sharp upper bounds require $q_{\rm par}<1$ (Theorem~\ref{thm:sqrt-correction}), or $Q(u)<1$ for maximum degree at most two / $Q_\Delta<1$ for maximum degree $\Delta\ge3$ (Theorem~\ref{thm:two-copy-window}); the lower bound holds at every real $t$. The formal statements retain the exact definitions.
+The small-hopping statements use several different dimensionless windows. Put $u=\beta|t|$, $b=\beta\omega$, and $\alpha=|g|/\omega$, and let $\Delta$ denote the graph's maximum degree. Theorem~\ref{thm:local} ($u\le\beta t_1$) and the product, weak-bias, and product-clustering results (Theorems~\ref{thm:products}--\ref{thm:clustering}, with their stated $t_3$ or $t_6$ windows) assume $X=2\alpha^2\ge2$. By contrast, the Lang--Firsov comparison (Theorem~\ref{thm:lf}, $u\le\beta t_1$), the general local modulus, general clustering, and thermodynamic-limit results (Theorems~\ref{thm:local-modulus}, \ref{thm:general-clustering}, and~\ref{thm:volume-limit}, $u\le\beta t_*$), and the exponential bare-cutoff estimate (Theorem~\ref{thm:exp-modulus}, $u\le\beta t_9(b,\alpha,\Delta)$) hold for all real $g$. For $g\ne0$, the sharp upper bounds require $q_{\rm par}<1$ (Theorem~\ref{thm:sqrt-correction}), or $Q(u)<1$ for maximum degree at most two / $Q_\Delta<1$ for maximum degree $\Delta\ge3$ (Theorem~\ref{thm:two-copy-window}); the lower bound holds at every real $t$. The formal statements retain the exact definitions.
+
+Figure~\ref{fig:parameter-regions} compares sufficient hopping thresholds at one choice of $\beta,\omega,g$. None of the curves is a phase boundary.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/parameter-regions.pdf}
+\caption{Sufficient hopping thresholds at $\beta=\omega=g=1$, with $u=\beta\lvert t\rvert$ and maximum degree $\Delta$ ($\Delta=2d$ on the tori). Segments connect the sampled degrees as guides. Theorems~\ref{thm:local} and~\ref{thm:lf} start at $\Delta=4$ under their standing torus assumption. Theorem~\ref{thm:sqrt-correction} also gives an upper bound on finite simple graphs of maximum degree at most $\Delta$; its lower bound is for the allowed tori. Theorem~\ref{thm:two-copy-window}'s marker applies to finite simple graphs of maximum degree at most two. The $q_{\rm par}=1$ and $Q(u)=1$ endpoints are excluded; the other plotted endpoints are included. Theorem~\ref{thm:two-copy-window}'s $\Delta\ge3$ condition is omitted because its reported first crossings are not certified endpoints. All other theorem hypotheses still apply. Theorems~\ref{thm:bridge}, \ref{thm:all-hopping} and~\ref{thm:fg-asymptotic} have no small-hopping restriction but give different conclusions: a fixed-volume bridge for the transformed cutoff, a volume-uniform bare-cutoff lower bound on the allowed tori and a bare-cutoff asymptotic on each fixed finite simple graph, respectively.}
+\label{fig:parameter-regions}
+\end{figure}
 
 
 \par\medskip
 \subsection{Strategy of proof}
-Heat-kernel tails and linked-cluster bounds yield volume-uniform local comparisons. The occupation tail gives the square-root correction; parity and charge flow sharpen upper bounds, and an off-diagonal witness gives the all-hopping lower bound. Cavity and replica estimates extend results to graph asymptotics, products, clustering, and thermodynamic limits. The appendices give complete proofs.
+One-site heat-kernel tail estimates, combined with a linked-cluster expansion in the hopping, give volume-uniform cutoff comparisons. Parity and charge flow sharpen the upper bounds in explicit windows. An off-diagonal observable gives the lower bound at every hopping, and cavity partition ratios determine the fixed-graph coefficient. A two-replica expansion gives the clustering estimate; a two-time covariance bound controls changes in volume.
 
 
 \subsection{Reader's guide}
-Section~1 introduces the question and results; Section~2 fixes the model and states the bare-cutoff local comparison; Section~3 presents the headline theorems and limitations. The statement appendices give supplementary results and estimates, while the proof appendices contain the complete arguments.
+Section~2 defines the model and bare cutoff and states the first local comparison. Section~3 gives the main theorems and their limitations; each theorem points to its proof. Appendix~\ref{app:bridge-lf} gives the fixed-volume bridge proof. The next appendices collect supplementary results and obstructions; the longer proofs and supporting estimates begin in Appendix~\ref{sec:machinery}.
+
 
 
 \subsection{Relation to previous work and scope}
@@ -118,7 +130,7 @@ Quantum-contour and Duhamel polymer expansions for small quantum perturbations o
 
 The nearest numerical context is more specific than a blanket “phonon truncation” claim. Zhang, Jeckelmann, and White build optimized local phonon spaces from reduced density matrices and report finite-system energy comparisons; those are not volume-uniform finite-temperature error bounds for a bare number cutoff \cite{zhang}. Jeckelmann and Fehske's review distinguishes total-occupation exact-diagonalization cutoffs from optimized local DMRG spaces and discusses numerical convergence diagnostics, not a theorem of the type proved here \cite{jeckelmannfehske}. By contrast, Weber, Assaad, and Hohenadler's continuous-time QMC formulation integrates harmonic phonons into a retarded fermionic interaction and avoids a local oscillator-number cutoff \cite{weber}. These are the closest methodological contexts, not an exhaustive literature survey or a priority claim.
 
-For an even number of electrons on a finite graph, \cite{freericks} proves existence of a spin-singlet ground state for a broad class of electron--phonon Hamiltonians; it makes no thermodynamic-limit claim. For its half-filled static binary-nuclei model on hypercubic lattices, \cite{kennedy} proves low-temperature nuclear order in $d\ge2$ and sufficiently high-temperature exponential decay of nuclear correlations. For unbounded-spin systems on $L^2(\mathbb R^d)$ with scalar potentials, \cite{parkyoo} proves high-temperature uniqueness and clustering for bounded local observables; we assert neither a decay rate nor inclusion or exclusion of our model under its hypotheses. For bounded local terms, \cite{kliesch} proves high-temperature exponential clustering with a minimum-boundary prefactor, including a fermionic version, but explicitly excludes bosonic systems. Its norm-dependent estimate degenerates for oscillator cutoffs as the local energy norm grows like $\omega N$; ours is uniform in $N$ for bounded even observables at small hopping.
+For an even number of electrons on a finite graph, \cite{freericks} proves existence of a spin-singlet ground state for a broad class of electron--phonon Hamiltonians; it makes no thermodynamic-limit claim. For its half-filled static binary-nuclei model on hypercubic lattices, \cite{kennedy} proves low-temperature nuclear order in $d\ge2$ and sufficiently high-temperature exponential decay of nuclear correlations. For unbounded-spin systems on $L^2(\mathbb R^d)$ with scalar potentials, \cite{parkyoo} proves high-temperature uniqueness and clustering for bounded local observables; we assert neither a decay rate nor inclusion or exclusion of our model under its hypotheses. For bounded local terms, \cite{kliesch} proves high-temperature exponential clustering with a minimum-boundary prefactor, including a fermionic version, but \mbox{explicitly excludes} bosonic systems. Its norm-dependent estimate degenerates for oscillator cutoffs as the local energy norm grows like $\omega N$; ours is uniform in $N$ for bounded even observables at small hopping.
 
 The earlier Holstein preprints \cite{rensfrequency,rensceiling} treat equal-time onsite electronic pair correlations. At the particle-hole symmetric point (zero chemical potential relative to the half-filled oscillator coupling $q_x=n_{x\uparrow}+n_{x\downarrow}-1$, matching $\mu=0$ in \cite{rensfrequency,rensceiling}), these observables are even and onsite-centered, so our results include their correlations where our hypotheses hold. The cited theorems concern the original, untruncated oscillator Hamiltonian; neither establishes a comparison between oscillator cutoffs. Their detailed parameter regions and observables are distinct from the general even-observable cutoff, clustering, and thermodynamic conclusions proved here.
 
@@ -533,6 +545,7 @@ has zero covariance with every observable.
 \end{theorem}
 The exterior boundary factor measures the local interface, while distance gives the stated geometric decay; the proof is in Appendix~\ref{sec:general-clustering-proof}.
 
+
 \begin{theorem}[Volume limit and interchange of cutoffs]\label{thm:volume-limit}
 Fix an integer \(d\ge 1\), \(\beta,\omega>0\), \(g,t\in\mathbb R\), and the
 grand-canonical ensemble without chemical potential. Use the onsite and
@@ -581,9 +594,9 @@ D.R.\ directed the research and is responsible for the final work. Large-languag
 
 \section*{Statements and Declarations}
 \paragraph{Funding.}
-This work was supported by SuperMatics Inc., which employs the author and provided computing resources; no external grant was received.
+No external grant was received for this work.
 \paragraph{Competing interests.}
-The author is a founder of SuperMatics Inc., which develops software and computational intelligence for superconductivity and materials research.
+The author declares no competing interests.
 \paragraph{Data availability.}
 No experimental data were generated. Auxiliary finite-arithmetic checks and finite-cutoff numerical outputs are not inputs to the analytic proofs and are not included with this submission.
 \paragraph{Code availability.}
