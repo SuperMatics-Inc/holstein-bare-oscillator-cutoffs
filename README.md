@@ -1,6 +1,6 @@
 # Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model
 
-Davis Rens (GitHub: davrens101), SuperMatics Inc.
+Davis Rens (GitHub: davrens101), independent researcher, Berkeley, California.
 
 This paper studies how limiting the number of oscillator states affects local thermal predictions in the spinful Holstein model. It proves cutoff-error estimates, exponential clustering and thermodynamic-limit results under specified conditions, and distinguishes volume-uniform bounds from fixed-graph asymptotics.
 
@@ -14,7 +14,7 @@ The manuscript and its source files are in [`paper/`](paper/).
 
 ## How to cite
 
-Davis Rens, *Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model*, R26, https://doi.org/10.5281/zenodo.24738011.
+Davis Rens, *Bare Oscillator Cutoffs, Clustering and Thermodynamic Limits in the Holstein Model*, R27, https://doi.org/10.5281/zenodo.24738011.
 
 ## License
 
